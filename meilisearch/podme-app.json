@@ -5,9 +5,10 @@
   "Port": "7700",
   "Website": "https://www.meilisearch.com/",
   "Upstream": "meilisearch",
-  "UpstreamTag": "docker.io/getmeili/meilisearch:v1.13.3",
+  "UpstreamTag": "docker.io/getmeili/meilisearch:v1.55.0",
   "Env": {
     "MEILI_MASTER_KEY": "@generate:password",
+    "MEILI_NO_ANALYTICS": "true",
     "PGID": "1000",
     "PUID": "1000",
     "TZ": "Etc/UTC"

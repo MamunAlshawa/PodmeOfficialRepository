@@ -12,7 +12,7 @@ services:
     command:
       - "sh"
       - "-c"
-      - "umask 077; echo requirepass $REDIS_PASSWORD > /tmp/redis.conf; unset REDIS_PASSWORD; exec redis-server /tmp/redis.conf"
+      - "umask 077; if [ ! -s /data/users.acl ]; then hash=$(echo -n \"$REDIS_PASSWORD\" | sha256sum | cut -d\" \" -f1); echo \"user default on #$hash ~* &* +@all\" > /data/users.acl; fi; echo \"aclfile /data/users.acl\" > /data/redis.conf; chmod 600 /data/users.acl /data/redis.conf; unset REDIS_PASSWORD; exec redis-server /data/redis.conf"
     volumes:
       - podme-redis-data:/data
 volumes:

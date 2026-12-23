@@ -1,0 +1,24 @@
+{
+  "Version": "0.0.1",
+  "Description": "Karakeep is a self-hostable bookmark-everything app with AI tagging and full-text search.",
+  "AppNotes": "# Karakeep\n\nPodme runs Karakeep with its hidden headless Chrome helper and the shared\nMeilisearch service. Karakeep keeps its SQLite database and assets in\n`podme-karakeep-data`.\n\n- **First visit:** create the admin account in the Karakeep web UI.\n- **AI features:** optional OpenAI or Ollama settings are configured in the\n  web UI; no API key is required to start.\n",
+  "Port": "9462",
+  "Website": "https://karakeep.app/",
+  "Upstream": "karakeep",
+  "UpstreamTag": "ghcr.io/karakeep-app/karakeep:0.36.0",
+  "Requires": [
+    "meilisearch"
+  ],
+  "CustomEnv": true,
+  "Env": {
+    "BROWSER_WEB_URL": "http://127.0.0.1:9222",
+    "DATA_DIR": "/data",
+    "MEILI_ADDR": "@stack:meilisearch.url",
+    "MEILI_MASTER_KEY": "@stack:meilisearch.password",
+    "NEXTAUTH_SECRET": "@generate:hex64",
+    "NEXTAUTH_URL": "@url",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

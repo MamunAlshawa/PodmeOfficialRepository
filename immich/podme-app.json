@@ -1,0 +1,38 @@
+{
+  "Version": "0.0.1",
+  "Description": "Immich is a high performance self-hosted photo and video management solution.",
+  "AppNotes": "# Immich\n\nPodme runs Immich with its hidden machine-learning helper, the shared\nPostgreSQL service (with pgvector extensions provisioned by Podme), and the\nshared Valkey service. Uploads and cache live in Podme volumes.\n\n- **First visit:** create the admin account in the Immich web UI.\n- **Memory:** Immich recommends at least 6 GB RAM (4 GB with machine learning\n  disabled).\n",
+  "Port": "9461",
+  "Website": "https://immich.app/",
+  "Upstream": "immich",
+  "UpstreamTag": "ghcr.io/immich-app/immich-server:v4.0.1",
+  "Requires": [
+    "postgres",
+    "valkey"
+  ],
+  "PostgresExtensions": [
+    "vector",
+    "earthdistance",
+    "uuid-ossp",
+    "unaccent",
+    "cube",
+    "pg_trgm"
+  ],
+  "CustomEnv": true,
+  "Env": {
+    "DB_DATABASE_NAME": "@stack:postgres.database",
+    "DB_HOSTNAME": "@stack:postgres.host",
+    "DB_PASSWORD": "@stack:postgres.password",
+    "DB_PORT": "@stack:postgres.port",
+    "DB_USERNAME": "@stack:postgres.user",
+    "DB_VECTOR_EXTENSION": "pgvector",
+    "IMMICH_CONFIG_MACHINE_LEARNING_URLS": "http://127.0.0.1:3003",
+    "PGID": "1000",
+    "PUID": "1000",
+    "REDIS_HOSTNAME": "@stack:valkey.host",
+    "REDIS_PASSWORD": "@stack:valkey.password",
+    "REDIS_PORT": "@stack:valkey.port",
+    "REDIS_USERNAME": "@stack:valkey.user",
+    "TZ": "Etc/UTC"
+  }
+}

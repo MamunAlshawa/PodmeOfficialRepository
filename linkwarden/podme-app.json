@@ -17,6 +17,7 @@
     "meilisearch",
     "postgres"
   ],
+  "CustomEnv": true,
   "Env": {
     "ALLOW_PRIVATE_NETWORK_ACCESS": "false",
     "AUTH_SECRET": "@generate:hex64",

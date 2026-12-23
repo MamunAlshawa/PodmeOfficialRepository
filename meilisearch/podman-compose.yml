@@ -1,7 +1,7 @@
 name: meilisearch
 services:
   meilisearch:
-    image: docker.io/getmeili/meilisearch:v1.13.3
+    image: docker.io/getmeili/meilisearch:v1.55.0
     container_name: meilisearch
     restart: unless-stopped
     environment:
@@ -9,6 +9,7 @@ services:
       PGID: ${PGID}
       TZ: ${TZ}
       MEILI_MASTER_KEY: ${MEILI_MASTER_KEY}
+      MEILI_NO_ANALYTICS: ${MEILI_NO_ANALYTICS}
     volumes:
       - podme-meilisearch-meili_data:/meili_data
 volumes:

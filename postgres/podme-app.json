@@ -4,8 +4,8 @@
   "NoRoute": true,
   "Port": "5432",
   "Website": "https://www.postgresql.org/",
-  "Upstream": "linuxserver",
-  "UpstreamTag": "docker.io/library/postgres:18.7-alpine",
+  "Upstream": "pgvector",
+  "UpstreamTag": "docker.io/pgvector/pgvector:0.8.7-pg18",
   "Env": {
     "PGID": "1000",
     "POSTGRES_PASSWORD": "@generate:password",

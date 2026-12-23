@@ -339,9 +339,10 @@ apps:
   # Shared database services. Each is installed once and every app that
   # needs that engine gets its own database/user/password inside it.
   - name: postgres
-    image: docker.io/library/postgres
-    tag: 18.7-alpine
-    ref: 18.7-alpine
+    image: docker.io/pgvector/pgvector
+    upstream: pgvector
+    tag: 0.8.7-pg18
+    ref: 0.8.7-pg18
     port: 5432
     containerPort: 5432
     noRoute: true
@@ -382,7 +383,7 @@ apps:
     command:
       - "sh"
       - "-c"
-      - 'umask 077; echo requirepass $REDIS_PASSWORD > /tmp/redis.conf; unset REDIS_PASSWORD; exec redis-server /tmp/redis.conf'
+      - 'umask 077; if [ ! -s /data/users.acl ]; then hash=$(echo -n "$REDIS_PASSWORD" | sha256sum | cut -d" " -f1); echo "user default on #$hash ~* &* +@all" > /data/users.acl; fi; echo "aclfile /data/users.acl" > /data/redis.conf; chmod 600 /data/users.acl /data/redis.conf; unset REDIS_PASSWORD; exec redis-server /data/redis.conf'
   - name: valkey
     image: docker.io/valkey/valkey
     tag: 9.2.2-alpine
@@ -399,12 +400,12 @@ apps:
     command:
       - "sh"
       - "-c"
-      - 'umask 077; echo requirepass $VALKEY_PASSWORD > /tmp/valkey.conf; unset VALKEY_PASSWORD; exec valkey-server /tmp/valkey.conf'
+      - 'umask 077; if [ ! -s /data/users.acl ]; then hash=$(echo -n "$VALKEY_PASSWORD" | sha256sum | cut -d" " -f1); echo "user default on #$hash ~* &* +@all" > /data/users.acl; fi; echo "aclfile /data/users.acl" > /data/valkey.conf; chmod 600 /data/users.acl /data/valkey.conf; unset VALKEY_PASSWORD; exec valkey-server /data/valkey.conf'
   - name: meilisearch
     image: docker.io/getmeili/meilisearch
     upstream: meilisearch
-    tag: v1.13.3
-    ref: v1.13.3
+    tag: v1.55.0
+    ref: v1.55.0
     port: 7700
     containerPort: 7700
     noRoute: true
@@ -415,6 +416,7 @@ apps:
       - /meili_data
     env:
       MEILI_MASTER_KEY: "@generate:password"
+      MEILI_NO_ANALYTICS: "true"
   - name: adguardhome-sync
     tag: v0.9.6-ls182
     port: 9300
@@ -1796,6 +1798,7 @@ apps:
     upstream: linkwarden
     tag: v2.18.0
     ref: v2.18.0
+    customEnv: true
     port: 9460
     containerPort: 3000
     website: https://linkwarden.app/
@@ -1814,3 +1817,73 @@ apps:
       - key: ALLOW_PRIVATE_NETWORK_ACCESS
         label: Allow private network access
         description: Allow Linkwarden to archive URLs on private or LAN addresses.
+  - name: immich
+    image: ghcr.io/immich-app/immich-server
+    upstream: immich
+    tag: v4.0.1
+    ref: v4.0.1
+    customEnv: true
+    port: 9461
+    containerPort: 2283
+    website: https://immich.app/
+    description: "Immich is a high performance self-hosted photo and video management solution."
+    logo: https://raw.githubusercontent.com/immich-app/immich/v4.0.1/design/immich-logo.png
+    volumePaths:
+      - /data
+      - /cache
+    postgresExtensions:
+      - vector
+      - earthdistance
+      - uuid-ossp
+      - unaccent
+      - cube
+      - pg_trgm
+    env:
+      DB_HOSTNAME: "@stack:postgres.host"
+      DB_PORT: "@stack:postgres.port"
+      DB_USERNAME: "@stack:postgres.user"
+      DB_PASSWORD: "@stack:postgres.password"
+      DB_DATABASE_NAME: "@stack:postgres.database"
+      DB_VECTOR_EXTENSION: pgvector
+      REDIS_HOSTNAME: "@stack:valkey.host"
+      REDIS_PORT: "@stack:valkey.port"
+      REDIS_USERNAME: "@stack:valkey.user"
+      REDIS_PASSWORD: "@stack:valkey.password"
+      IMMICH_CONFIG_MACHINE_LEARNING_URLS: "http://127.0.0.1:3003"
+    helpers:
+      - name: machine-learning
+        image: ghcr.io/immich-app/immich-machine-learning
+        tag: v4.0.1
+        volumePaths:
+          - /cache
+  - name: karakeep
+    image: ghcr.io/karakeep-app/karakeep
+    upstream: karakeep
+    tag: 0.36.0
+    ref: 0.36.0
+    customEnv: true
+    port: 9462
+    containerPort: 3000
+    website: https://karakeep.app/
+    description: "Karakeep is a self-hostable bookmark-everything app with AI tagging and full-text search."
+    logo: https://raw.githubusercontent.com/karakeep-app/karakeep/v0.36.0/apps/browser-extension/public/logo.png
+    volumePaths:
+      - /data
+    env:
+      DATA_DIR: /data
+      NEXTAUTH_URL: "@url"
+      NEXTAUTH_SECRET: "@generate:hex64"
+      MEILI_ADDR: "@stack:meilisearch.url"
+      MEILI_MASTER_KEY: "@stack:meilisearch.password"
+      BROWSER_WEB_URL: "http://127.0.0.1:9222"
+    helpers:
+      - name: chrome
+        image: ghcr.io/karakeep-app/karakeep-chrome
+        tag: 151.0.7922.47-r1
+        init: true
+        command:
+          - --disable-gpu
+          - --disable-dev-shm-usage
+          - --hide-scrollbars
+          - --disable-blink-features=AutomationControlled
+          - --window-size=1440,900
