@@ -1,0 +1,16 @@
+name: zen
+services:
+  zen:
+    image: lscr.io/linuxserver/zen:1.24.2b-ls90
+    container_name: zen
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9458:3000"
+    volumes:
+      - podme-zen-config:/config
+volumes:
+  podme-zen-config:

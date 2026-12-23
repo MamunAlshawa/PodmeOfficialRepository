@@ -1,0 +1,16 @@
+name: audacity
+services:
+  audacity:
+    image: lscr.io/linuxserver/audacity:4.0.2-ls289
+    container_name: audacity
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9304:3000"
+    volumes:
+      - podme-audacity-config:/config
+volumes:
+  podme-audacity-config:

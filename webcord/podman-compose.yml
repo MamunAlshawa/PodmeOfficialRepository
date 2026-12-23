@@ -1,0 +1,16 @@
+name: webcord
+services:
+  webcord:
+    image: lscr.io/linuxserver/webcord:v4.14.0-ls210
+    container_name: webcord
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9446:3000"
+    volumes:
+      - podme-webcord-config:/config
+volumes:
+  podme-webcord-config:

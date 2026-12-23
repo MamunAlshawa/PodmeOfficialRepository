@@ -1,0 +1,27 @@
+{
+  "Version": "0.0.1",
+  "Description": "manyfold is an open source, self-hosted web application for managing a collection of 3D models, particularly focused…",
+  "AppNotes": "# Manyfold\n\nPodme connects Manyfold to the shared Valkey service and keeps the default\nSQLite database at `/config/manyfold.sqlite3`. A generated secret key is saved\nin the app config.\n",
+  "Port": "9378",
+  "Website": "https://github.com/manyfold3d/manyfold/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/manyfold:v0.154.2-ls176",
+  "Mounts": [
+    {
+      "Target": "/libraries",
+      "Label": "Libraries folder",
+      "Description": "Location of your 3D model libraries.",
+      "Required": true
+    }
+  ],
+  "Requires": [
+    "valkey"
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "REDIS_URL": "@stack:valkey.url",
+    "SECRET_KEY_BASE": "@generate:hex128",
+    "TZ": "Etc/UTC"
+  }
+}

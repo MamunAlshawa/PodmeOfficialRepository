@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[shadPS4] is an early PlayStation 4 emulator for Windows, Linux and macOS written in C++.",
+  "Port": "9423",
+  "Website": "https://shadps4.net/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/shadps4:shadPS4QtLauncher-2026-11-06-ecc85072dae45c05628934fdb6b3aa036e9f1d4b-ls55",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

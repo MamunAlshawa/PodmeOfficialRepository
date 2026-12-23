@@ -1,0 +1,22 @@
+{
+  "Version": "0.0.1",
+  "Description": "phpmyadmin is a free software tool written in PHP, intended to handle the administration of MySQL over the Web.",
+  "AppNotes": "# phpMyAdmin\n\nPodme points phpMyAdmin at the shared MariaDB service\n(`mariadb:3306` on Podme's network) and creates a `podme_phpmyadmin` database and\nuser.\n\n- **Login:** use `DB_USERNAME` and `DB_PASSWORD` from **Credentials**.\n- **Other databases:** use that app's `DB_USERNAME` and `DB_PASSWORD` from its\n  credentials dialog.\n- **Root login:** MariaDB root is socket-only inside its container, so root\n  cannot sign in over the network.\n",
+  "Port": "9403",
+  "Website": "https://github.com/phpmyadmin/phpmyadmin/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/phpmyadmin:5.2.3-ls260",
+  "Requires": [
+    "mariadb"
+  ],
+  "Env": {
+    "DB_DATABASE": "@stack:mariadb.database",
+    "DB_PASSWORD": "@stack:mariadb.password",
+    "DB_USERNAME": "@stack:mariadb.user",
+    "PGID": "1000",
+    "PMA_HOST": "@stack:mariadb.host",
+    "PMA_PORT": "@stack:mariadb.port",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

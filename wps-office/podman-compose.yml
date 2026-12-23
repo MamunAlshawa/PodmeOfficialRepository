@@ -1,0 +1,16 @@
+name: wps-office
+services:
+  wps-office:
+    image: lscr.io/linuxserver/wps-office:12.1.2.29183-1-ls197
+    container_name: wps-office
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9453:3000"
+    volumes:
+      - podme-wps-office-config:/config
+volumes:
+  podme-wps-office-config:

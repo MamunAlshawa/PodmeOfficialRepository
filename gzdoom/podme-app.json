@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[GZDoom] is a feature centric port for all Doom engine games, based on ZDoom, adding an OpenGL renderer and powerful…",
+  "Port": "9347",
+  "Website": "https://gzdoom.app/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/gzdoom:g4.14.2-ls84",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

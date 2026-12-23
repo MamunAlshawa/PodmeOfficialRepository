@@ -1,0 +1,16 @@
+name: rustdesk
+services:
+  rustdesk:
+    image: lscr.io/linuxserver/rustdesk:1.5.3-ls134
+    container_name: rustdesk
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9420:3000"
+    volumes:
+      - podme-rustdesk-config:/config
+volumes:
+  podme-rustdesk-config:

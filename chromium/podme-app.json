@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Chromium] is an open-source browser project that aims to build a safer, faster, and more stable way for all users…",
+  "Port": "9319",
+  "Website": "https://www.chromium.org/chromium-projects/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/chromium:075b0b99-ls64",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

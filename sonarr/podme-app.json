@@ -1,0 +1,27 @@
+{
+  "Version": "0.0.1",
+  "Description": "sonarr (formerly NZBdrone) is a PVR for usenet and bittorrent users.",
+  "Port": "9103",
+  "Website": "https://sonarr.tv/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/sonarr:4.0.20.3014-ls6",
+  "Mounts": [
+    {
+      "Target": "/tv",
+      "Label": "TV library",
+      "Description": "Location of TV library on disk (See note in Application setup)",
+      "Required": true
+    },
+    {
+      "Target": "/downloads",
+      "Label": "Downloads folder",
+      "Description": "Location of download managers output directory (See note in Application setup)",
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

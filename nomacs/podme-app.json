@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "nomacs is a free, open source image viewer, which supports multiple platforms.",
+  "Port": "9391",
+  "Website": "https://github.com/nomacs/nomacs",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/nomacs:3.22.4-ls7",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

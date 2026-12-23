@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[LM Studio] can run local AI models like gpt-oss, Llama, Gemma, Qwen, and DeepSeek privately on your computer.",
+  "Port": "9374",
+  "Website": "https://lmstudio.ai/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/lm-studio:2026-11-13-ls52",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

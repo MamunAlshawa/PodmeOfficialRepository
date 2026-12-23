@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Bitcoin Knots] can be used as a desktop client for regular payments or as a full node server utility for merchants…",
+  "Port": "9309",
+  "Website": "https://bitcoinknots.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/bitcoin-knots:29.5knots20260508-resolute2-ls6",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

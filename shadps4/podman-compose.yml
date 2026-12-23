@@ -1,0 +1,16 @@
+name: shadps4
+services:
+  shadps4:
+    image: lscr.io/linuxserver/shadps4:shadPS4QtLauncher-2026-11-06-ecc85072dae45c05628934fdb6b3aa036e9f1d4b-ls55
+    container_name: shadps4
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9423:3000"
+    volumes:
+      - podme-shadps4-config:/config
+volumes:
+  podme-shadps4-config:

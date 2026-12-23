@@ -1,0 +1,16 @@
+name: obsidian
+services:
+  obsidian:
+    image: lscr.io/linuxserver/obsidian:v1.15.1-ls153
+    container_name: obsidian
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9394:3000"
+    volumes:
+      - podme-obsidian-config:/config
+volumes:
+  podme-obsidian-config:

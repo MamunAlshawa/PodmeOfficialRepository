@@ -1,0 +1,21 @@
+{
+  "Version": "0.0.1",
+  "Description": "nzbget is a usenet downloader, written in C++ and designed with performance in mind to achieve maximum download…",
+  "Port": "9392",
+  "Website": "http://nzbget.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/nzbget:v26.3-ls272",
+  "Mounts": [
+    {
+      "Target": "/downloads",
+      "Label": "Downloads folder",
+      "Description": "Location of downloads on disk.",
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

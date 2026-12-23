@@ -1,0 +1,16 @@
+name: healthchecks
+services:
+  healthchecks:
+    image: lscr.io/linuxserver/healthchecks:v5.0.3-ls371
+    container_name: healthchecks
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9350:8000"
+    volumes:
+      - podme-healthchecks-config:/config
+volumes:
+  podme-healthchecks-config:

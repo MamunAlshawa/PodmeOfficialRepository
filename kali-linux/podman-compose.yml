@@ -1,0 +1,16 @@
+name: kali-linux
+services:
+  kali-linux:
+    image: lscr.io/linuxserver/kali-linux:e9bd8cdf-ls139
+    container_name: kali-linux
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9361:3000"
+    volumes:
+      - podme-kali-linux-config:/config
+volumes:
+  podme-kali-linux-config:

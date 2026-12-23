@@ -1,0 +1,16 @@
+name: sealskin
+services:
+  sealskin:
+    image: lscr.io/linuxserver/sealskin:0.4.2-ls70
+    container_name: sealskin
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9422:8443"
+    volumes:
+      - podme-sealskin-config:/config
+volumes:
+  podme-sealskin-config:

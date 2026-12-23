@@ -1,0 +1,16 @@
+name: orcaslicer
+services:
+  orcaslicer:
+    image: lscr.io/linuxserver/orcaslicer:v2.5.1-ls51
+    container_name: orcaslicer
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9398:3000"
+    volumes:
+      - podme-orcaslicer-config:/config
+volumes:
+  podme-orcaslicer-config:

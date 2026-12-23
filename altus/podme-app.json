@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Altus] is an Electron-based WhatsApp client with themes and multiple account support.",
+  "Port": "9301",
+  "Website": "https://github.com/amanharwara/altus",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/altus:5.8.2-ls162",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

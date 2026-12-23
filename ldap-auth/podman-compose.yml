@@ -1,0 +1,16 @@
+name: ldap-auth
+services:
+  ldap-auth:
+    image: lscr.io/linuxserver/ldap-auth:3.4.8-ls15
+    container_name: ldap-auth
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9369:9000"
+    volumes:
+      - podme-ldap-auth-config:/config
+volumes:
+  podme-ldap-auth-config:

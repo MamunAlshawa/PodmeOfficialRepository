@@ -1,0 +1,20 @@
+{
+  "Version": "0.0.1",
+  "Description": "your_spotify is a self-hosted application that tracks what you listen and offers you a dashboard to explore…",
+  "AppNotes": "# your_spotify\n\nPodme connects your_spotify to the shared MongoDB service. You still need a\nSpotify developer application client ID and secret; pass them with\n`--env SPOTIFY_PUBLIC=... --env SPOTIFY_SECRET=...` when installing.\n",
+  "Port": "9457",
+  "Website": "https://github.com/Yooooomi/your_spotify",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/your_spotify:1.20.0-ls172",
+  "Requires": [
+    "mongo"
+  ],
+  "Env": {
+    "APP_URL": "@url",
+    "CORS": "@url",
+    "MONGO_ENDPOINT": "@stack:mongo.url",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

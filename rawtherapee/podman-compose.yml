@@ -1,0 +1,16 @@
+name: rawtherapee
+services:
+  rawtherapee:
+    image: lscr.io/linuxserver/rawtherapee:5.13-ls112
+    container_name: rawtherapee
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9415:3000"
+    volumes:
+      - podme-rawtherapee-config:/config
+volumes:
+  podme-rawtherapee-config:

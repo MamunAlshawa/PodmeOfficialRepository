@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Zen Browser] is a free and open-source fork of Mozilla Firefox with a focus on privacy, customizability and design.",
+  "Port": "9458",
+  "Website": "https://zen-browser.app/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/zen:1.24.2b-ls90",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

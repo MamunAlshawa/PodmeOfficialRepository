@@ -1,0 +1,16 @@
+name: msedge
+services:
+  msedge:
+    image: lscr.io/linuxserver/msedge:157.0.4341.60-1-ls217
+    container_name: msedge
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9385:3000"
+    volumes:
+      - podme-msedge-config:/config
+volumes:
+  podme-msedge-config:

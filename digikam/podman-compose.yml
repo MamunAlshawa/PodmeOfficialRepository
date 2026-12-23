@@ -1,0 +1,16 @@
+name: digikam
+services:
+  digikam:
+    image: lscr.io/linuxserver/digikam:9.1.0-ls335
+    container_name: digikam
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9325:3000"
+    volumes:
+      - podme-digikam-config:/config
+volumes:
+  podme-digikam-config:

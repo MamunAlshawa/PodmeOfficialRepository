@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "dokuwiki is a simple to use and highly versatile Open Source wiki software that doesn't require a database.",
+  "Port": "9328",
+  "Website": "https://www.dokuwiki.org/dokuwiki/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/dokuwiki:2026-07-14c-ls334",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

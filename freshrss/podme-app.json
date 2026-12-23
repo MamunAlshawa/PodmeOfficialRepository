@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "freshrss is a free, self-hostable aggregator for rss feeds.",
+  "Port": "9342",
+  "Website": "https://freshrss.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/freshrss:1.30.4-ls331",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

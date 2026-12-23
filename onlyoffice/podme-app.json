@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[ONLYOFFICE] provides a full range of tools to create, edit and collaborate on text documents, spreadsheets,…",
+  "Port": "9395",
+  "Website": "https://www.onlyoffice.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/onlyoffice:v10.0.0-ls72",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

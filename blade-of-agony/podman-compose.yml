@@ -1,0 +1,16 @@
+name: blade-of-agony
+services:
+  blade-of-agony:
+    image: lscr.io/linuxserver/blade-of-agony:v3.1-ls29
+    container_name: blade-of-agony
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9310:3000"
+    volumes:
+      - podme-blade-of-agony-config:/config
+volumes:
+  podme-blade-of-agony-config:

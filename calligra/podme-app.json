@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Calligra] is an office and graphic art suite by KDE.",
+  "Port": "9316",
+  "Website": "https://calligra.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/calligra:3.2.1-ls138",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

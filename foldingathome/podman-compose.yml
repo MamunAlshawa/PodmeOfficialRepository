@@ -1,0 +1,16 @@
+name: foldingathome
+services:
+  foldingathome:
+    image: lscr.io/linuxserver/foldingathome:8.5.6-ls222
+    container_name: foldingathome
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9340:7396"
+    volumes:
+      - podme-foldingathome-config:/config
+volumes:
+  podme-foldingathome-config:

@@ -1,0 +1,16 @@
+name: intellij-idea
+services:
+  intellij-idea:
+    image: lscr.io/linuxserver/intellij-idea:2026.3-ls43
+    container_name: intellij-idea
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9358:3000"
+    volumes:
+      - podme-intellij-idea-config:/config
+volumes:
+  podme-intellij-idea-config:

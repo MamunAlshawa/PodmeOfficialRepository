@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Folding@home] is a distributed computing project for simulating protein dynamics, including the process of protein…",
+  "Port": "9340",
+  "Website": "https://foldingathome.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/foldingathome:8.5.6-ls222",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

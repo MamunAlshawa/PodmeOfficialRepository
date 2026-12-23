@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[darktable] is an open source photography workflow application and raw developer.",
+  "Port": "9324",
+  "Website": "https://www.darktable.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/darktable:25.6.2-1-ls233",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

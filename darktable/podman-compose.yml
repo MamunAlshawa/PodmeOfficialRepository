@@ -1,0 +1,16 @@
+name: darktable
+services:
+  darktable:
+    image: lscr.io/linuxserver/darktable:25.6.2-1-ls233
+    container_name: darktable
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9324:3000"
+    volumes:
+      - podme-darktable-config:/config
+volumes:
+  podme-darktable-config:

@@ -1,0 +1,16 @@
+name: krita
+services:
+  krita:
+    image: lscr.io/linuxserver/krita:5.3.4.1-ls157
+    container_name: krita
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9367:3000"
+    volumes:
+      - podme-krita-config:/config
+volumes:
+  podme-krita-config:

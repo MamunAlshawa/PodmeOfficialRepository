@@ -1,0 +1,23 @@
+name: lychee
+services:
+  lychee:
+    image: lscr.io/linuxserver/lychee:v7.13.0-ls86
+    container_name: lychee
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      APP_URL: ${APP_URL}
+      DB_CONNECTION: ${DB_CONNECTION}
+      DB_DATABASE: ${DB_DATABASE}
+      DB_HOST: ${DB_HOST}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_PORT: ${DB_PORT}
+      DB_USERNAME: ${DB_USERNAME}
+    ports:
+      - "127.0.0.1:9376:80"
+    volumes:
+      - podme-lychee-config:/config
+volumes:
+  podme-lychee-config:

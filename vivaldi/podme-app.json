@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Vivaldi] is a Norwegian freeware, cross-platform web browser with a built-in email client developed by Vivaldi…",
+  "Port": "9441",
+  "Website": "https://vivaldi.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/vivaldi:8.3.4191.30-1-ls83",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

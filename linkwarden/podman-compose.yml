@@ -1,0 +1,22 @@
+name: linkwarden
+services:
+  linkwarden:
+    image: ghcr.io/linkwarden/linkwarden:v2.18.0
+    container_name: linkwarden
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      ALLOW_PRIVATE_NETWORK_ACCESS: ${ALLOW_PRIVATE_NETWORK_ACCESS}
+      AUTH_SECRET: ${AUTH_SECRET}
+      AUTH_URL: ${AUTH_URL}
+      DATABASE_URL: ${DATABASE_URL}
+      MEILI_HOST: ${MEILI_HOST}
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY}
+    ports:
+      - "127.0.0.1:9460:3000"
+    volumes:
+      - podme-linkwarden-data:/data/data
+volumes:
+  podme-linkwarden-data:

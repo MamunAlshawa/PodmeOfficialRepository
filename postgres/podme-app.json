@@ -1,0 +1,16 @@
+{
+  "Version": "0.0.1",
+  "Description": "PostgreSQL is a powerful, open source object-relational database system.",
+  "NoRoute": true,
+  "Port": "5432",
+  "Website": "https://www.postgresql.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "docker.io/library/postgres:18.7-alpine",
+  "Env": {
+    "PGID": "1000",
+    "POSTGRES_PASSWORD": "@generate:password",
+    "POSTGRES_USER": "postgres",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

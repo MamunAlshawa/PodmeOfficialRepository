@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[ArtCraft] is a suite of open source creative applications written in Rust.",
+  "Port": "9322",
+  "Website": "https://getartcraft.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/craft-apps:v0.23.1-ls19",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

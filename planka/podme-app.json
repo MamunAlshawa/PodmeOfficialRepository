@@ -1,0 +1,25 @@
+{
+  "Version": "0.0.1",
+  "Description": "planka is an elegant open source project tracking tool.",
+  "AppNotes": "# Planka\n\nPodme creates the Planka database in the shared PostgreSQL service. The default\nadmin account is created on first start.\n\n- **Admin username:** `admin`\n- **Admin email:** `admin@example.com`\n- **Admin password:** open **Credentials** for Planka.\n",
+  "Port": "9406",
+  "Website": "https://github.com/plankanban/planka/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/planka:v2.3.1-ls84",
+  "Requires": [
+    "postgres"
+  ],
+  "Env": {
+    "BASE_URL": "@url",
+    "DATABASE_URL": "@stack:postgres.url",
+    "DEFAULT_ADMIN_EMAIL": "admin@example.com",
+    "DEFAULT_ADMIN_NAME": "Administrator",
+    "DEFAULT_ADMIN_PASSWORD": "@generate:password",
+    "DEFAULT_ADMIN_USERNAME": "admin",
+    "PGID": "1000",
+    "PUID": "1000",
+    "SECRET_KEY": "@generate:hex128",
+    "TRUST_PROXY": "true",
+    "TZ": "Etc/UTC"
+  }
+}

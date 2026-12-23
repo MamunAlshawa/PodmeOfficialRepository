@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Webstation] is a web native emulation focused LXQt desktop based on Ubuntu.",
+  "Port": "9447",
+  "Website": "https://github.com/linuxserver/docker-webstation",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/webstation:dbdfe410-ls47",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "Version": "0.0.1",
+  "Description": "[QDirStat] Qt-based directory statistics: KDirStat without any KDE -- from the author of the original KDirStat.",
+  "Port": "9413",
+  "Website": "https://github.com/shundhammer/qdirstat",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/qdirstat:2.0-ls250",
+  "Mounts": [
+    {
+      "Target": "/data",
+      "Label": "Data folder",
+      "Description": "Data you want to analyze disk usage information of.",
+      "ReadOnly": true,
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

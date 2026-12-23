@@ -1,0 +1,16 @@
+name: changedetection-io
+services:
+  changedetection-io:
+    image: lscr.io/linuxserver/changedetection.io:0.70.2-ls325
+    container_name: changedetection-io
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9317:5000"
+    volumes:
+      - podme-changedetection-io-config:/config
+volumes:
+  podme-changedetection-io-config:

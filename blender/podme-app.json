@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Blender] is a free and open-source 3D computer graphics software toolset used for creating animated films, visual…",
+  "Port": "9311",
+  "Website": "https://www.blender.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/blender:5.3.0-ls247",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

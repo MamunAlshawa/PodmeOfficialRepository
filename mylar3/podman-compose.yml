@@ -1,0 +1,16 @@
+name: mylar3
+services:
+  mylar3:
+    image: lscr.io/linuxserver/mylar3:v0.11.0-ls280
+    container_name: mylar3
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9387:8090"
+    volumes:
+      - podme-mylar3-config:/config
+volumes:
+  podme-mylar3-config:

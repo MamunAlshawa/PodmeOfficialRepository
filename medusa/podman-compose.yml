@@ -1,0 +1,16 @@
+name: medusa
+services:
+  medusa:
+    image: lscr.io/linuxserver/medusa:v1.0.27-ls298
+    container_name: medusa
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9381:8081"
+    volumes:
+      - podme-medusa-config:/config
+volumes:
+  podme-medusa-config:

@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "pwndrop is a self-deployable file hosting service for sending out red teaming payloads or securely sharing your…",
+  "Port": "9409",
+  "Website": "https://github.com/kgretzky/pwndrop",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/pwndrop:1.0.1-ls170",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

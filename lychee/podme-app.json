@@ -1,0 +1,31 @@
+{
+  "Version": "0.0.1",
+  "Description": "lychee is a free photo-management tool, which runs on your server or web-space.",
+  "Port": "9376",
+  "Website": "https://lycheeorg.github.io/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/lychee:v7.13.0-ls86",
+  "Mounts": [
+    {
+      "Target": "/pictures",
+      "Label": "Pictures folder",
+      "Description": "Where lychee will store uploaded images.",
+      "Required": true
+    }
+  ],
+  "Requires": [
+    "mariadb"
+  ],
+  "Env": {
+    "APP_URL": "@url",
+    "DB_CONNECTION": "mysql",
+    "DB_DATABASE": "@stack:mariadb.database",
+    "DB_HOST": "@stack:mariadb.host",
+    "DB_PASSWORD": "@stack:mariadb.password",
+    "DB_PORT": "@stack:mariadb.port",
+    "DB_USERNAME": "@stack:mariadb.user",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

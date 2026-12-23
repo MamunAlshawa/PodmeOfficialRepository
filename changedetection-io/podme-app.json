@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "changedetection.io provides free, open-source web page monitoring, notification and change detection.",
+  "Port": "9317",
+  "Website": "https://github.com/dgtlmoon/changedetection.io",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/changedetection.io:0.70.2-ls325",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

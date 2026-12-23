@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Remmina] is a remote desktop client written in GTK, aiming to be useful for system administrators and travellers,…",
+  "Port": "9416",
+  "Website": "https://remmina.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/remmina:1.4.43dfsg-0ubuntu0.26.04.2-ls233",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

@@ -1,0 +1,16 @@
+name: kavita
+services:
+  kavita:
+    image: lscr.io/linuxserver/kavita:v0.9.1.4-ls133
+    container_name: kavita
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9117:5000"
+    volumes:
+      - podme-kavita-config:/config
+volumes:
+  podme-kavita-config:

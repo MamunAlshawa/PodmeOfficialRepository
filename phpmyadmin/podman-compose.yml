@@ -1,0 +1,21 @@
+name: phpmyadmin
+services:
+  phpmyadmin:
+    image: lscr.io/linuxserver/phpmyadmin:5.2.3-ls260
+    container_name: phpmyadmin
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      DB_DATABASE: ${DB_DATABASE}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_USERNAME: ${DB_USERNAME}
+      PMA_HOST: ${PMA_HOST}
+      PMA_PORT: ${PMA_PORT}
+    ports:
+      - "127.0.0.1:9403:80"
+    volumes:
+      - podme-phpmyadmin-config:/config
+volumes:
+  podme-phpmyadmin-config:

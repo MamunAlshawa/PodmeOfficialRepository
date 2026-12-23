@@ -1,0 +1,16 @@
+name: xemu
+services:
+  xemu:
+    image: lscr.io/linuxserver/xemu:v0.8.134-ls95
+    container_name: xemu
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9455:3000"
+    volumes:
+      - podme-xemu-config:/config
+volumes:
+  podme-xemu-config:

@@ -1,0 +1,16 @@
+name: piwigo
+services:
+  piwigo:
+    image: lscr.io/linuxserver/piwigo:16.5.0-ls367
+    container_name: piwigo
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9405:80"
+    volumes:
+      - podme-piwigo-config:/config
+volumes:
+  podme-piwigo-config:

@@ -1,0 +1,16 @@
+name: kasm
+services:
+  kasm:
+    image: lscr.io/linuxserver/kasm:1.19.0-ls158
+    container_name: kasm
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9362:3000"
+    volumes:
+      - podme-kasm-config:/config
+volumes:
+  podme-kasm-config:

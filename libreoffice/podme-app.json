@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[LibreOffice] is a free and powerful office suite, and a successor to OpenOffice.org (commonly known as OpenOffice).",
+  "Port": "9370",
+  "Website": "https://www.libreoffice.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/libreoffice:25.8.7.3-r0-ls11",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

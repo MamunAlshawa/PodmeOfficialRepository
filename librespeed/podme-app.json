@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "librespeed is a very lightweight Speedtest implemented in Javascript, using XMLHttpRequest and Web Workers.",
+  "Port": "9371",
+  "Website": "https://github.com/librespeed/speedtest",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/librespeed:v6.3.1-ls301",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

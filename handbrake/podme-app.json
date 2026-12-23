@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[HandBrake] is an open-source tool, built by volunteers, for converting video from nearly any format to a selection…",
+  "Port": "9349",
+  "Website": "https://handbrake.fr/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/handbrake:1.11.2-ls52",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

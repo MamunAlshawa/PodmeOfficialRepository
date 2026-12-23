@@ -1,0 +1,16 @@
+name: apprise-api
+services:
+  apprise-api:
+    image: lscr.io/linuxserver/apprise-api:v2.1.0-ls270
+    container_name: apprise-api
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9302:8000"
+    volumes:
+      - podme-apprise-api-config:/config
+volumes:
+  podme-apprise-api-config:

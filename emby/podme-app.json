@@ -1,0 +1,22 @@
+{
+  "Version": "0.0.1",
+  "Description": "emby organizes video, music, live TV, and photos from personal media libraries and streams them to smart TVs,…",
+  "Port": "9101",
+  "Website": "https://emby.media/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/emby:4.10.2.0-ls309",
+  "Mounts": [
+    {
+      "Target": "/media",
+      "Label": "Media folder",
+      "Description": "Movies, shows, music and photos",
+      "ReadOnly": true,
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

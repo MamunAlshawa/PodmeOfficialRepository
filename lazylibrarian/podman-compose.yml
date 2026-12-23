@@ -1,0 +1,16 @@
+name: lazylibrarian
+services:
+  lazylibrarian:
+    image: lscr.io/linuxserver/lazylibrarian:c7d6bc6b-ls400
+    container_name: lazylibrarian
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9368:5299"
+    volumes:
+      - podme-lazylibrarian-config:/config
+volumes:
+  podme-lazylibrarian-config:

@@ -1,0 +1,21 @@
+{
+  "Version": "0.0.1",
+  "Description": "piwigo is a photo gallery software for the web that comes with powerful features to publish and manage your…",
+  "Port": "9405",
+  "Website": "http://piwigo.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/piwigo:16.5.0-ls367",
+  "Mounts": [
+    {
+      "Target": "/gallery",
+      "Label": "Gallery folder",
+      "Description": "Image storage for Piwigo",
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

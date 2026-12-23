@@ -1,0 +1,16 @@
+name: grav
+services:
+  grav:
+    image: lscr.io/linuxserver/grav:2.2.30-ls299
+    container_name: grav
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9346:80"
+    volumes:
+      - podme-grav-config:/config
+volumes:
+  podme-grav-config:

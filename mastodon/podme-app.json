@@ -1,0 +1,30 @@
+{
+  "Version": "0.0.1",
+  "Description": "mastodon is a free, open-source social network server based on ActivityPub where users can follow friends and…",
+  "AppNotes": "# Mastodon\n\nPodme creates the Mastodon database in the shared PostgreSQL service, gives it\na user on the shared Redis service, and generates the Rails secrets the\ncontainer needs to start.\n",
+  "Port": "9379",
+  "Website": "https://github.com/mastodon/mastodon/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/mastodon:v4.7.5-ls222",
+  "Requires": [
+    "postgres",
+    "redis"
+  ],
+  "Env": {
+    "ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY": "@generate:base64-raw-32",
+    "ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT": "@generate:base64-raw-32",
+    "ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY": "@generate:base64-raw-32",
+    "DB_HOST": "@stack:postgres.host",
+    "DB_NAME": "@stack:postgres.database",
+    "DB_PASS": "@stack:postgres.password",
+    "DB_PORT": "@stack:postgres.port",
+    "DB_USER": "@stack:postgres.user",
+    "LOCAL_DOMAIN": "@domain",
+    "OTP_SECRET": "@generate:base32",
+    "PGID": "1000",
+    "PUID": "1000",
+    "REDIS_URL": "@stack:redis.url",
+    "SECRET_KEY_BASE": "@generate:hex128",
+    "TZ": "Etc/UTC"
+  }
+}

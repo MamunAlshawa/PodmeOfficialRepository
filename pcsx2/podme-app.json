@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[PCSX2] is an open source PS2 Emulator.",
+  "Port": "9401",
+  "Website": "https://pcsx2.net/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/pcsx2:2.8.2-ls90",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

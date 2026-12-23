@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[PyCharm] offers out-of-the-box support for Python, databases, Jupyter, Git, Conda, PyTorch, TensorFlow, Hugging…",
+  "Port": "9410",
+  "Website": "https://www.jetbrains.com/pycharm/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/pycharm:2026.3-ls62",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

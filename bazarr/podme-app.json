@@ -1,0 +1,27 @@
+{
+  "Version": "0.0.1",
+  "Description": "bazarr is a companion application to Sonarr and Radarr.",
+  "Port": "9106",
+  "Website": "https://www.bazarr.media/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/bazarr:v1.6.2-ls374",
+  "Mounts": [
+    {
+      "Target": "/movies",
+      "Label": "Movie library",
+      "Description": "Location of your movies",
+      "Required": true
+    },
+    {
+      "Target": "/tv",
+      "Label": "TV library",
+      "Description": "Location of your TV Shows",
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

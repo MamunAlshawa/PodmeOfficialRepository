@@ -1,0 +1,16 @@
+name: calibre-web
+services:
+  calibre-web:
+    image: lscr.io/linuxserver/calibre-web:0.6.27-ls411
+    container_name: calibre-web
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9118:8083"
+    volumes:
+      - podme-calibre-web-config:/config
+volumes:
+  podme-calibre-web-config:

@@ -1,0 +1,16 @@
+name: mame
+services:
+  mame:
+    image: lscr.io/linuxserver/mame:0.289dfsg1-0-ls82
+    container_name: mame
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9377:3000"
+    volumes:
+      - podme-mame-config:/config
+volumes:
+  podme-mame-config:

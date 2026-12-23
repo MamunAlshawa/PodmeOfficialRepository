@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[xemu] is a free and open-source application that emulates the original Microsoft Xbox game console, enabling people…",
+  "Port": "9455",
+  "Website": "https://xemu.app/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/xemu:v0.8.134-ls95",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

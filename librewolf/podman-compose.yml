@@ -1,0 +1,16 @@
+name: librewolf
+services:
+  librewolf:
+    image: lscr.io/linuxserver/librewolf:160.0-1-ls206
+    container_name: librewolf
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9372:3000"
+    volumes:
+      - podme-librewolf-config:/config
+volumes:
+  podme-librewolf-config:

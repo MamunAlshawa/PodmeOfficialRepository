@@ -1,0 +1,16 @@
+name: minisatip
+services:
+  minisatip:
+    image: lscr.io/linuxserver/minisatip:v2.0.197-ls746
+    container_name: minisatip
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9383:8875"
+    volumes:
+      - podme-minisatip-config:/config
+volumes:
+  podme-minisatip-config:

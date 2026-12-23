@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[UltiMaker Cura] is free, easy-to-use 3D printing software trusted by millions of users.",
+  "Port": "9323",
+  "Website": "https://ultimaker.com/software/ultimaker-cura/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/cura:5.14.0-ls165",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

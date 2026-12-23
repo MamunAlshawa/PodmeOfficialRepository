@@ -1,0 +1,16 @@
+name: joplin
+services:
+  joplin:
+    image: lscr.io/linuxserver/joplin:v3.7.22-ls76
+    container_name: joplin
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9360:3000"
+    volumes:
+      - podme-joplin-config:/config
+volumes:
+  podme-joplin-config:

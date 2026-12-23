@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "yaak is a desktop API client for organizing and executing REST, GraphQL, and gRPC requests.",
+  "Port": "9456",
+  "Website": "https://yaak.app/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/yaak:v2026.9.1-ls30",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

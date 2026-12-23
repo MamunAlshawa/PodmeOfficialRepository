@@ -1,0 +1,22 @@
+{
+  "Version": "0.0.1",
+  "Description": "[HedgeDoc] gives you access to all your files wherever you are.",
+  "Port": "9351",
+  "Website": "https://hedgedoc.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/hedgedoc:1.12.0-ls213",
+  "Requires": [
+    "mariadb"
+  ],
+  "Env": {
+    "CMD_DOMAIN": "@domain",
+    "DB_HOST": "@stack:mariadb.host",
+    "DB_NAME": "@stack:mariadb.database",
+    "DB_PASS": "@stack:mariadb.password",
+    "DB_PORT": "@stack:mariadb.port",
+    "DB_USER": "@stack:mariadb.user",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

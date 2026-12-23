@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[MediaElch] is a MediaManager for Kodi.",
+  "Port": "9380",
+  "Website": "https://github.com/Komet/MediaElch",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/mediaelch:v2.12.0-ls156",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

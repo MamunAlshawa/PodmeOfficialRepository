@@ -1,0 +1,16 @@
+name: radarr
+services:
+  radarr:
+    image: lscr.io/linuxserver/radarr:7.0.3.10918-ls328
+    container_name: radarr
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9104:7878"
+    volumes:
+      - podme-radarr-config:/config
+volumes:
+  podme-radarr-config:

@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "shotcut is a free, open source, cross-platform video editor.",
+  "Port": "9424",
+  "Website": "https://www.shotcut.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/shotcut:v26.11.15-ls151",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

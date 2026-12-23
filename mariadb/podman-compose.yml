@@ -1,0 +1,15 @@
+name: mariadb
+services:
+  mariadb:
+    image: lscr.io/linuxserver/mariadb:11.8.10-r0-ls242
+    container_name: mariadb
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - podme-mariadb-config:/config
+volumes:
+  podme-mariadb-config:

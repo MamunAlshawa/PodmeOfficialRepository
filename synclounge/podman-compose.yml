@@ -1,0 +1,16 @@
+name: synclounge
+services:
+  synclounge:
+    image: lscr.io/linuxserver/synclounge:5.2.35-ls183
+    container_name: synclounge
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9433:8088"
+    volumes:
+      - podme-synclounge-config:/config
+volumes:
+  podme-synclounge-config:

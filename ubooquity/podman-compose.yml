@@ -1,0 +1,16 @@
+name: ubooquity
+services:
+  ubooquity:
+    image: lscr.io/linuxserver/ubooquity:3.1.0-ls99
+    container_name: ubooquity
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9438:2203"
+    volumes:
+      - podme-ubooquity-config:/config
+volumes:
+  podme-ubooquity-config:

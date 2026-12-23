@@ -1,0 +1,16 @@
+name: retroarch
+services:
+  retroarch:
+    image: lscr.io/linuxserver/retroarch:1.22.2ppa1.1-1ubuntu24.04.1-ls98
+    container_name: retroarch
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9418:3000"
+    volumes:
+      - podme-retroarch-config:/config
+volumes:
+  podme-retroarch-config:

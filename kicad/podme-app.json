@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[KiCad] - A Cross Platform and Open Source Electronics Design Automation Suite.",
+  "Port": "9365",
+  "Website": "https://www.kicad.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/kicad:10.0.3-r0-ls156",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

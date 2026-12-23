@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Wireshark] is the world’s foremost and widely-used network protocol analyzer.",
+  "Port": "9452",
+  "Website": "https://www.wireshark.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/wireshark:4.6.9-r0-ls334",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

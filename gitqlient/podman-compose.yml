@@ -1,0 +1,16 @@
+name: gitqlient
+services:
+  gitqlient:
+    image: lscr.io/linuxserver/gitqlient:v1.6.3-ls157
+    container_name: gitqlient
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9345:3000"
+    volumes:
+      - podme-gitqlient-config:/config
+volumes:
+  podme-gitqlient-config:

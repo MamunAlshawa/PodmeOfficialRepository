@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[WPS Office] is a lightweight, feature-rich comprehensive office suite with high compatibility.",
+  "Port": "9453",
+  "Website": "https://www.wps.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/wps-office:12.1.2.29183-1-ls197",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

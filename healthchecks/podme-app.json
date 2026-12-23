@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "healthchecks is a watchdog for your cron jobs.",
+  "Port": "9350",
+  "Website": "https://github.com/healthchecks/healthchecks",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/healthchecks:v5.0.3-ls371",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "Version": "0.0.1",
+  "Description": "MongoDB is a general purpose, document-based, distributed database.",
+  "NoRoute": true,
+  "Port": "27017",
+  "Website": "https://www.mongodb.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "docker.io/library/mongo:8.0.40-noble",
+  "Env": {
+    "MONGO_INITDB_ROOT_PASSWORD": "@generate:password",
+    "MONGO_INITDB_ROOT_USERNAME": "root",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

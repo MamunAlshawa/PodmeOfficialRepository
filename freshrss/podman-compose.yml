@@ -1,0 +1,16 @@
+name: freshrss
+services:
+  freshrss:
+    image: lscr.io/linuxserver/freshrss:1.30.4-ls331
+    container_name: freshrss
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9342:80"
+    volumes:
+      - podme-freshrss-config:/config
+volumes:
+  podme-freshrss-config:

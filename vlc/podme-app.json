@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[VLC Media Player] is a free and open source cross-platform multimedia player and framework that delivers dependable…",
+  "Port": "9442",
+  "Website": "https://www.videolan.org/vlc/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/vlc:3.0.24-ls50",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

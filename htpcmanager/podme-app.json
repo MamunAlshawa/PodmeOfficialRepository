@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "htpcmanager is a front end for many htpc related applications.",
+  "Port": "9356",
+  "Website": "https://github.com/HTPC-Manager/HTPC-Manager",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/htpcmanager:26a641bf-ls305",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

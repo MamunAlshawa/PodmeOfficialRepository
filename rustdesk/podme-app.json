@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[RustDesk] is a full-featured open source remote control alternative for self-hosting and security with minimal…",
+  "Port": "9420",
+  "Website": "https://rustdesk.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/rustdesk:1.5.3-ls134",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

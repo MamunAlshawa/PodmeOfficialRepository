@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[PairDrop] is a sublime alternative to AirDrop that works on all platforms.",
+  "Port": "9400",
+  "Website": "https://github.com/schlagmichdoch/PairDrop",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/pairdrop:v1.11.2-ls150",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

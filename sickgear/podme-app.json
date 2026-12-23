@@ -1,0 +1,27 @@
+{
+  "Version": "0.0.1",
+  "Description": "[SickGear] provides management of TV shows and/or Anime, it detects new episodes, links downloader apps, and more..",
+  "Port": "9425",
+  "Website": "https://github.com/sickgear/sickgear",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/sickgear:release_3.36.12-ls351",
+  "Mounts": [
+    {
+      "Target": "/tv",
+      "Label": "TV library",
+      "Description": "where you store your tv shows",
+      "Required": true
+    },
+    {
+      "Target": "/downloads",
+      "Label": "Downloads folder",
+      "Description": "your downloads folder for post processing (must not be download in progress)",
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

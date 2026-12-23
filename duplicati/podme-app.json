@@ -1,0 +1,26 @@
+{
+  "Version": "0.0.1",
+  "Description": "duplicati is a backup client that securely stores encrypted, incremental, compressed backups on local storage, cloud…",
+  "Port": "9333",
+  "Website": "https://www.duplicati.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/duplicati:v2.4.1.0_stable_2026-10-29-ls318",
+  "Mounts": [
+    {
+      "Target": "/backups",
+      "Label": "Backups folder",
+      "Description": "Path to store local backups."
+    },
+    {
+      "Target": "/source",
+      "Label": "Source folder",
+      "Description": "Path to source for files to backup.",
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

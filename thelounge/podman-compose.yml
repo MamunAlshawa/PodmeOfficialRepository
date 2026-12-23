@@ -1,0 +1,16 @@
+name: thelounge
+services:
+  thelounge:
+    image: lscr.io/linuxserver/thelounge:v4.5.2-ls235
+    container_name: thelounge
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9436:9000"
+    volumes:
+      - podme-thelounge-config:/config
+volumes:
+  podme-thelounge-config:

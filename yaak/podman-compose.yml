@@ -1,0 +1,16 @@
+name: yaak
+services:
+  yaak:
+    image: lscr.io/linuxserver/yaak:v2026.9.1-ls30
+    container_name: yaak
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9456:3000"
+    volumes:
+      - podme-yaak-config:/config
+volumes:
+  podme-yaak-config:

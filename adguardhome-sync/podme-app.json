@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "adguardhome-sync is a tool to synchronize AdGuardHome config to replica instances.",
+  "Port": "9300",
+  "Website": "https://github.com/bakito/adguardhome-sync/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/adguardhome-sync:v0.9.6-ls182",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

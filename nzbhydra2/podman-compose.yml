@@ -1,0 +1,16 @@
+name: nzbhydra2
+services:
+  nzbhydra2:
+    image: lscr.io/linuxserver/nzbhydra2:v9.3.1-ls115
+    container_name: nzbhydra2
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9393:5076"
+    volumes:
+      - podme-nzbhydra2-config:/config
+volumes:
+  podme-nzbhydra2-config:

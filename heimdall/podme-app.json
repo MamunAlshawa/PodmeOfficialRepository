@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "heimdall is a way to organise all those links to your most used web sites and web applications in a simple way.",
+  "Port": "9352",
+  "Website": "https://heimdall.site",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/heimdall:v2.8.4-ls373",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

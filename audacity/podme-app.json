@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Audacity] is an easy-to-use, multi-track audio editor and recorder.",
+  "Port": "9304",
+  "Website": "https://www.audacityteam.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/audacity:4.0.2-ls289",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

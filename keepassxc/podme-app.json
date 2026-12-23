@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[KeePassXC] is a free and open-source password manager.",
+  "Port": "9364",
+  "Website": "https://keepassxc.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/keepassxc:2.7.12-r1-ls136",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

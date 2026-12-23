@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Helium] is a Chromium-based web browser made for people, with love.",
+  "Port": "9353",
+  "Website": "https://helium.computer/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/helium:0.21.3.1-ls61",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "Version": "0.0.1",
+  "Description": "netbox is an IP address management (IPAM) and data center infrastructure management (DCIM) tool.",
+  "AppNotes": "# NetBox\n\nPodme creates the NetBox database in the shared PostgreSQL service and gives it\na user on the shared Redis service. Migrations and the superuser are applied on\nfirst start.\n\n- **Admin user:** `admin`\n- **Admin email:** `admin@example.com`\n- **Admin password:** open **Credentials** for NetBox.\n",
+  "Port": "9389",
+  "Website": "https://github.com/netbox-community/netbox",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/netbox:v4.7.5-ls392",
+  "Requires": [
+    "postgres",
+    "redis"
+  ],
+  "Env": {
+    "ALLOWED_HOST": "@domain",
+    "DB_HOST": "@stack:postgres.host",
+    "DB_NAME": "@stack:postgres.database",
+    "DB_PASSWORD": "@stack:postgres.password",
+    "DB_PORT": "@stack:postgres.port",
+    "DB_USER": "@stack:postgres.user",
+    "PGID": "1000",
+    "PUID": "1000",
+    "REDIS_HOST": "@stack:redis.host",
+    "REDIS_PASSWORD": "@stack:redis.password",
+    "REDIS_PORT": "@stack:redis.port",
+    "REDIS_USERNAME": "@stack:redis.user",
+    "SECRET_KEY": "@generate:hex128",
+    "SUPERUSER_EMAIL": "admin@example.com",
+    "SUPERUSER_PASSWORD": "@generate:password",
+    "TZ": "Etc/UTC"
+  }
+}

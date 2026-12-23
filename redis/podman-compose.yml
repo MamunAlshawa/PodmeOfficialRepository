@@ -1,0 +1,19 @@
+name: redis
+services:
+  redis:
+    image: docker.io/library/redis:8.8.6-alpine
+    container_name: redis
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    command:
+      - "sh"
+      - "-c"
+      - "umask 077; echo requirepass $REDIS_PASSWORD > /tmp/redis.conf; unset REDIS_PASSWORD; exec redis-server /tmp/redis.conf"
+    volumes:
+      - podme-redis-data:/data
+volumes:
+  podme-redis-data:

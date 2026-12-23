@@ -1,0 +1,16 @@
+name: nomacs
+services:
+  nomacs:
+    image: lscr.io/linuxserver/nomacs:3.22.4-ls7
+    container_name: nomacs
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9391:3000"
+    volumes:
+      - podme-nomacs-config:/config
+volumes:
+  podme-nomacs-config:

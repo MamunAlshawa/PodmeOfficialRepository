@@ -1,0 +1,16 @@
+name: librespeed
+services:
+  librespeed:
+    image: lscr.io/linuxserver/librespeed:v6.3.1-ls301
+    container_name: librespeed
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9371:80"
+    volumes:
+      - podme-librespeed-config:/config
+volumes:
+  podme-librespeed-config:

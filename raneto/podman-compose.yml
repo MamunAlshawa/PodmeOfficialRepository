@@ -1,0 +1,16 @@
+name: raneto
+services:
+  raneto:
+    image: lscr.io/linuxserver/raneto:0.18.1-ls216
+    container_name: raneto
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9414:3000"
+    volumes:
+      - podme-raneto-config:/config
+volumes:
+  podme-raneto-config:

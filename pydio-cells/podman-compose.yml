@@ -1,0 +1,16 @@
+name: pydio-cells
+services:
+  pydio-cells:
+    image: lscr.io/linuxserver/pydio-cells:v5.1.1-ls218
+    container_name: pydio-cells
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9411:8080"
+    volumes:
+      - podme-pydio-cells-config:/config
+volumes:
+  podme-pydio-cells-config:

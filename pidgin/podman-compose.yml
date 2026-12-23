@@ -1,0 +1,16 @@
+name: pidgin
+services:
+  pidgin:
+    image: lscr.io/linuxserver/pidgin:2.14.14-r0-ls277
+    container_name: pidgin
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9404:3000"
+    volumes:
+      - podme-pidgin-config:/config
+volumes:
+  podme-pidgin-config:

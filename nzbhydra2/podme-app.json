@@ -1,0 +1,20 @@
+{
+  "Version": "0.0.1",
+  "Description": "nzbhydra2 is a meta search application for NZB indexers, the spiritual successor to NZBmegasearcH, and an evolution…",
+  "Port": "9393",
+  "Website": "https://github.com/theotherp/nzbhydra2",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/nzbhydra2:v9.3.1-ls115",
+  "Mounts": [
+    {
+      "Target": "/downloads",
+      "Label": "Downloads folder",
+      "Description": "NZB download folder."
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[GIMP] is a free and open-source raster graphics editor used for image manipulation (retouching) and image editing,…",
+  "Port": "9343",
+  "Website": "https://www.gimp.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/gimp:cfec26e3-ls156",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

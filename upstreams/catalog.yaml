@@ -1,0 +1,1816 @@
+# Catalogue source for the Podme store.
+#
+# One entry per user-facing app. Everything else in this repository is generated
+# from this file by `podmecli store gen`; edit here, then rerun the tool.
+# LinuxServer.io apps default to linuxserver/<name>; other pinned official
+# images set image: and upstream: explicitly.
+#
+# port:          host port Caddy proxies to; unique across the store
+# containerPort: port the image serves its web UI on
+# ref:           git tag in the upstream image repo; the metadata the entry was
+#                taken from (lsN counters differ between git and Docker tags)
+upstream: linuxserver
+catalog: https://api.linuxserver.io/api/v1/images
+defaults:
+  tz: Etc/UTC
+  # LSIO images expect a real user: php-fpm refuses a root pool. Files in the
+  # volume end up owned by a subuid; use podman unshare to edit them.
+  puid: "1000"
+  pgid: "1000"
+apps:
+  - name: plex
+    tag: 1.43.5.11079-b3b13e506-ls334
+    ref: 1.43.5.11079-b3b13e506-ls334
+    port: 9100
+    containerPort: 32400
+    website: https://plex.tv
+    description: "plex organizes video, music and photos from personal media libraries and streams them to smart TVs, streaming boxes…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/plex-logo.png
+    mounts:
+      - target: /media
+        label: "Media folder"
+        description: "Movies, shows, music and photos"
+        readOnly: true
+        required: true
+  - name: emby
+    tag: 4.10.2.0-ls309
+    ref: 4.10.2.0-ls309
+    port: 9101
+    containerPort: 8096
+    website: https://emby.media/
+    description: "emby organizes video, music, live TV, and photos from personal media libraries and streams them to smart TVs,…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/emby-logo.png
+    mounts:
+      - target: /media
+        label: "Media folder"
+        description: "Movies, shows, music and photos"
+        readOnly: true
+        required: true
+  - name: jellyfin
+    tag: 12.4ubu2604-ls61
+    ref: 12.4ubu2604-ls61
+    port: 9102
+    containerPort: 8096
+    website: https://github.com/jellyfin/jellyfin
+    description: "jellyfin is a Free Software Media System that puts you in control of managing and streaming your media."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/jellyfin-logo.png
+    mounts:
+      - target: /media
+        label: "Media folder"
+        description: "Movies, shows, music and photos"
+        readOnly: true
+        required: true
+  - name: sonarr
+    tag: 4.0.20.3014-ls6
+    ref: 4.0.20.3014-ls329
+    port: 9103
+    containerPort: 8989
+    website: https://sonarr.tv/
+    description: "sonarr (formerly NZBdrone) is a PVR for usenet and bittorrent users."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/sonarr-icon.png
+    mounts:
+      - target: /tv
+        label: "TV library"
+        description: "Location of TV library on disk (See note in Application setup)"
+        required: true
+      - target: /downloads
+        label: "Downloads folder"
+        description: "Location of download managers output directory (See note in Application setup)"
+        required: true
+  - name: radarr
+    tag: 7.0.3.10918-ls328
+    ref: 7.0.3.10918-ls328
+    port: 9104
+    containerPort: 7878
+    website: https://github.com/Radarr/Radarr
+    description: "radarr - A fork of Sonarr to work with movies à la Couchpotato."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/radarr.png
+    mounts:
+      - target: /movies
+        label: "Movie library"
+        description: "Location of Movie library on disk (See note in Application setup)"
+        required: true
+      - target: /downloads
+        label: "Downloads folder"
+        description: "Location of download managers output directory (See note in Application setup)"
+        required: true
+  - name: lidarr
+    tag: 3.1.6.5079-ls50
+    ref: 3.1.6.5079-ls50
+    port: 9105
+    containerPort: 8686
+    website: https://github.com/lidarr/Lidarr
+    description: "lidarr is a music collection manager for Usenet and BitTorrent users."
+    logo: https://github.com/lidarr/Lidarr/raw/develop/Logo/400.png
+    mounts:
+      - target: /music
+        label: "Music library"
+        description: "Music files (See note in Application setup)."
+        required: true
+      - target: /downloads
+        label: "Downloads folder"
+        description: "Path to your download folder for music (See note in Application setup)."
+        required: true
+  - name: bazarr
+    tag: v1.6.2-ls374
+    ref: v1.6.2-ls374
+    port: 9106
+    containerPort: 6767
+    website: https://www.bazarr.media/
+    description: "bazarr is a companion application to Sonarr and Radarr."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/bazarr.png
+    mounts:
+      - target: /movies
+        label: "Movie library"
+        description: "Location of your movies"
+        required: true
+      - target: /tv
+        label: "TV library"
+        description: "Location of your TV Shows"
+        required: true
+  - name: prowlarr
+    tag: 3.1.0.5799-ls170
+    ref: 3.1.0.5799-ls170
+    port: 9107
+    containerPort: 9696
+    website: https://github.com/Prowlarr/Prowlarr
+    description: "prowlarr is a indexer manager/proxy built on the popular arr .net/reactjs base stack to integrate with your various…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/prowlarr-banner.png
+  - name: tautulli
+    tag: v2.19.1-ls253
+    ref: v2.19.1-ls253
+    port: 9108
+    containerPort: 8181
+    website: http://tautulli.com
+    description: "tautulli is a python based web application for monitoring, analytics and notifications for Plex Media Server."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/tautulli-icon.png
+  - name: ombi
+    tag: v4.53.10-ls278
+    ref: v4.53.10-ls278
+    port: 9109
+    containerPort: 3579
+    website: https://ombi.io
+    description: "ombi allows you to host your own Plex Request and user management system."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/ombi.png
+  - name: qbittorrent
+    tag: 5.3.1_v2.1.3-ls490
+    ref: 5.3.1_v2.1.3-ls490
+    port: 9110
+    containerPort: 8080
+    website: https://www.qbittorrent.org/
+    description: "The qbittorrent is a bittorrent client programmed in C++ / Qt that uses libtorrent (sometimes called…"
+    logo: https://github.com/linuxserver/docker-templates/raw/master/linuxserver.io/img/qbittorrent-icon.png
+    mounts:
+      - target: /downloads
+        label: "Downloads folder"
+        description: "Location of downloads on disk."
+        required: true
+  - name: sabnzbd
+    tag: 5.1.3-ls283
+    ref: 5.1.3-ls283
+    port: 9111
+    containerPort: 8080
+    website: http://sabnzbd.org/
+    description: "sabnzbd makes Usenet as simple and streamlined as possible by automating everything we can."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/sabnzbd-icon.png
+    mounts:
+      - target: /incomplete-downloads
+        label: "Incomplete downloads"
+        description: "Local path for incomplete-downloads."
+      - target: /downloads
+        label: "Downloads folder"
+        description: "Local path for finished downloads."
+        required: true
+  - name: transmission
+    tag: 4.1.4-r0-ls371
+    ref: 4.1.4-r0-ls371
+    port: 9112
+    containerPort: 9091
+    website: https://www.transmissionbt.com/
+    description: "transmission is designed for easy, powerful use."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/transmission.png
+    mounts:
+      - target: /downloads
+        label: "Downloads folder"
+        description: "Local path for downloads."
+        required: true
+      - target: /watch
+        label: "Watch folder"
+        description: "Watch folder for torrent files."
+  - name: deluge
+    tag: 2.2.0-ls388
+    ref: 2.2.0-ls388
+    port: 9113
+    containerPort: 8112
+    website: http://deluge-torrent.org/
+    description: "deluge is a lightweight, Free Software, cross-platform BitTorrent client."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/deluge-logo.png
+    mounts:
+      - target: /downloads
+        label: "Downloads folder"
+        description: "torrent download directory"
+        required: true
+  - name: audiosilo
+    tag: v2.6.0-ls14
+    ref: v2.6.0-ls14
+    port: 9114
+    containerPort: 8080
+    website: https://audiosilo.app
+    description: "[AudioSilo] is a self-hosted audiobook server."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/audiosilo-logo.png
+    mounts:
+      - target: /audiobooks
+        label: "Audiobooks folder"
+        description: "Audiobooks location, read-only (the server never writes to your books). Add it as a library in the admin console."
+        readOnly: true
+        required: true
+  - name: airsonic-advanced
+    tag: 11.1.4-ls199
+    ref: 11.1.4-ls199
+    port: 9115
+    containerPort: 4040
+    website: https://github.com/kagemomiji/airsonic-advanced
+    description: "airsonic-advanced is a free, web-based media streamer, providing ubiquitious access to your music."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/airsonic-banner.png
+    mounts:
+      - target: /music
+        label: "Music library"
+        description: "Location of music."
+        readOnly: true
+        required: true
+      - target: /playlists
+        label: "Playlists folder"
+        description: "Location for playlists to be saved to."
+      - target: /podcasts
+        label: "Podcasts folder"
+        description: "Location of podcasts."
+      - target: /media
+        label: "Media folder"
+        description: "Location of other media."
+        readOnly: true
+  - name: mstream
+    tag: v6.35.0-ls48
+    ref: v6.35.0-ls48
+    port: 9116
+    containerPort: 3000
+    website: https://mstream.io/
+    description: "mstream is a personal music streaming server."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/mstream-icon.png
+    mounts:
+      - target: /music
+        label: "Music library"
+        description: "Music location"
+        readOnly: true
+        required: true
+  - name: kavita
+    tag: v0.9.1.4-ls133
+    ref: v0.9.1.4-ls133
+    port: 9117
+    containerPort: 5000
+    website: https://github.com/Kareadita/Kavita
+    description: "kavita is a fast, feature rich, cross platform reading server."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/kavita-logo.png
+    mounts:
+      - target: /data
+        label: "Data folder"
+        description: "Media library containing manga, comics and books."
+        readOnly: true
+        required: true
+  - name: calibre-web
+    tag: 0.6.27-ls411
+    ref: 0.6.27-ls411
+    port: 9118
+    containerPort: 8083
+    website: https://github.com/janeczku/calibre-web
+    description: "calibre-web is a web app providing a clean interface for browsing, reading and downloading eBooks using an existing…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/calibre-web-icon.png
+    mounts:
+      - target: /books
+        label: "Books folder"
+        description: "Where your preexisting calibre database is located."
+        required: true
+  - name: tvheadend
+    tag: 8837853a-ls288
+    ref: 8837853a-ls288
+    port: 9119
+    containerPort: 9981
+    website: https://www.tvheadend.org/
+    description: "tvheadend works as a proxy server: is a TV streaming server and recorder for Linux, FreeBSD and Android supporting…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/tvheadend-big.png
+    mounts:
+      - target: /recordings
+        label: "Recordings folder"
+        description: "Where you want the PVR to store recordings."
+        required: true
+  - name: nextcloud
+    # php-fpm refuses to run its pool as root.
+    puid: "1000"
+    pgid: "1000"
+    tag: 35.0.3-ls4
+    ref: 35.0.3-ls4
+    port: 9120
+    containerPort: 80
+    website: https://nextcloud.com/
+    description: "nextcloud gives you access to all your files wherever you are."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/nextcloud-icon.png
+    env:
+      NEXTCLOUD_ADMIN_PASSWORD: "@generate:password"
+      DB_HOST: "@stack:mariadb.host"
+      DB_PORT: "@stack:mariadb.port"
+      DB_USERNAME: "@stack:mariadb.user"
+      DB_PASSWORD: "@stack:mariadb.password"
+      DB_DATABASE: "@stack:mariadb.database"
+    volumePaths:
+      - /config
+      - /data
+  - name: mariadb
+    tag: 11.8.10-r0-ls242
+    ref: 11.8.10-r0-ls242
+    port: 3306
+    containerPort: 3306
+    noRoute: true
+    website: https://mariadb.org/
+    description: "mariadb is a community-developed fork of MySQL."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/mariadb-logo.png
+    volumePaths:
+      - /config
+    env:
+      MYSQL_ROOT_PASSWORD: "@generate:password"
+  # Shared database services. Each is installed once and every app that
+  # needs that engine gets its own database/user/password inside it.
+  - name: postgres
+    image: docker.io/library/postgres
+    tag: 18.7-alpine
+    ref: 18.7-alpine
+    port: 5432
+    containerPort: 5432
+    noRoute: true
+    website: https://www.postgresql.org/
+    description: "PostgreSQL is a powerful, open source object-relational database system."
+    volumePaths:
+      - /var/lib/postgresql
+    env:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "@generate:password"
+  - name: mongo
+    image: docker.io/library/mongo
+    tag: 8.0.40-noble
+    ref: 8.0.40-noble
+    port: 27017
+    containerPort: 27017
+    noRoute: true
+    website: https://www.mongodb.com/
+    description: "MongoDB is a general purpose, document-based, distributed database."
+    volumePaths:
+      - /data/db
+    env:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: "@generate:password"
+  - name: redis
+    image: docker.io/library/redis
+    tag: 8.8.6-alpine
+    ref: 8.8.6-alpine
+    port: 6379
+    containerPort: 6379
+    noRoute: true
+    website: https://redis.io/
+    description: "Redis is an in-memory data store used as a database, cache and message broker."
+    volumePaths:
+      - /data
+    env:
+      REDIS_PASSWORD: "@generate:password"
+    command:
+      - "sh"
+      - "-c"
+      - 'umask 077; echo requirepass $REDIS_PASSWORD > /tmp/redis.conf; unset REDIS_PASSWORD; exec redis-server /tmp/redis.conf'
+  - name: valkey
+    image: docker.io/valkey/valkey
+    tag: 9.2.2-alpine
+    ref: 9.2.2-alpine
+    port: 6380
+    containerPort: 6379
+    noRoute: true
+    website: https://valkey.io/
+    description: "Valkey is an open source high-performance key/value store forked from Redis."
+    volumePaths:
+      - /data
+    env:
+      VALKEY_PASSWORD: "@generate:password"
+    command:
+      - "sh"
+      - "-c"
+      - 'umask 077; echo requirepass $VALKEY_PASSWORD > /tmp/valkey.conf; unset VALKEY_PASSWORD; exec valkey-server /tmp/valkey.conf'
+  - name: meilisearch
+    image: docker.io/getmeili/meilisearch
+    upstream: meilisearch
+    tag: v1.13.3
+    ref: v1.13.3
+    port: 7700
+    containerPort: 7700
+    noRoute: true
+    website: https://www.meilisearch.com/
+    description: "Meilisearch is a search engine that provides fast, relevant search out of the box."
+    logo: https://www.meilisearch.com/logo.png
+    volumePaths:
+      - /meili_data
+    env:
+      MEILI_MASTER_KEY: "@generate:password"
+  - name: adguardhome-sync
+    tag: v0.9.6-ls182
+    port: 9300
+    containerPort: 8080
+    website: "https://github.com/bakito/adguardhome-sync/"
+    description: "adguardhome-sync is a tool to synchronize AdGuardHome config to replica instances."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/adguardhomesync-icon.png
+  - name: altus
+    tag: 5.8.2-ls162
+    port: 9301
+    containerPort: 3000
+    website: "https://github.com/amanharwara/altus"
+    description: "[Altus] is an Electron-based WhatsApp client with themes and multiple account support."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/altus-logo.png
+  - name: apprise-api
+    tag: v2.1.0-ls270
+    port: 9302
+    containerPort: 8000
+    website: "https://github.com/caronc/apprise-api"
+    description: "apprise-api Takes advantage of [Apprise](https://github.com/caronc/apprise) through your network with a…"
+    logo: https://raw.githubusercontent.com/caronc/apprise-api/master/apprise_api/static/logo.png
+    mounts:
+      - target: /attachments
+        label: "Attachments folder"
+        description: "Temporary storage for attachments when sent with notifications."
+  - name: ardour
+    tag: 2026-11-13-ls120
+    port: 9303
+    containerPort: 3000
+    website: "https://ardour.org/"
+    description: "[Ardour] is an open source, collaborative effort of a worldwide team including musicians, programmers, and…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/ardour-logo.png
+  - name: audacity
+    tag: 4.0.2-ls289
+    port: 9304
+    containerPort: 3000
+    website: "https://www.audacityteam.org/"
+    description: "[Audacity] is an easy-to-use, multi-track audio editor and recorder."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/audacity-logo.png
+  - name: azahar
+    tag: 12126.2-1-ls50
+    port: 9305
+    containerPort: 3000
+    website: "https://azahar-emu.org/"
+    description: "[Azahar] is an open-source 3DS emulator based on Citra."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/azahar-logo.png
+  - name: babybuddy
+    tag: v2.11.0-ls259
+    port: 9306
+    containerPort: 8000
+    website: "https://github.com/babybuddy/babybuddy"
+    description: "babybuddy is a buddy for babies!"
+    logo: https://github.com/linuxserver/docker-templates/raw/master/linuxserver.io/img/babybuddy-logo.png
+  - name: bambustudio
+    tag: v02.09.01.70-ls179
+    port: 9307
+    containerPort: 3000
+    website: "https://bambulab.com/en/download/studio"
+    description: "[Bambu Studio] is an open-source, cutting-edge, feature-rich slicing software."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/bambustudio-logo.png
+  - name: beets
+    tag: 2.14.1-ls360
+    port: 9308
+    containerPort: 8337
+    website: "http://beets.io/"
+    description: "beets is a music library manager and not, for the most part, a music player."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/beets-icon.png
+    mounts:
+      - target: /music
+        label: "Music library"
+        description: "Music library"
+        required: true
+      - target: /downloads
+        label: "Downloads folder"
+        description: "Non processed music"
+  - name: bitcoin-knots
+    tag: 29.5knots20260508-resolute2-ls6
+    port: 9309
+    containerPort: 3000
+    website: "https://bitcoinknots.org/"
+    description: "[Bitcoin Knots] can be used as a desktop client for regular payments or as a full node server utility for merchants…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/bitcoin-knots-logo.png
+  - name: blade-of-agony
+    tag: v3.1-ls29
+    port: 9310
+    containerPort: 3000
+    website: "https://boa.realm667.com/"
+    description: "[Wolfenstein: Blade of Agony] is a story-driven WWII shooter inspired by Wolfenstein and Doom."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/boa-logo.png
+  - name: blender
+    tag: 5.3.0-ls247
+    port: 9311
+    containerPort: 3000
+    website: "https://www.blender.org/"
+    description: "[Blender] is a free and open-source 3D computer graphics software toolset used for creating animated films, visual…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/blender-logo.png
+  - name: boinc
+    tag: 8.2.8dfsg202512070716ubuntu24.04.1-ls142
+    port: 9312
+    containerPort: 8080
+    website: "https://boinc.berkeley.edu/"
+    description: "[BOINC] is a platform for high-throughput computing on a large scale (thousands or millions of computers)."
+    logo: https://raw.githubusercontent.com/BOINC/boinc/master/doc/logo/boinc_logo_black.jpg
+  - name: bookstack
+    tag: v26.09.3-ls298
+    port: 9313
+    containerPort: 80
+    website: "https://codeberg.org/bookstack/bookstack"
+    description: "bookstack is a free and open source Wiki designed for creating beautiful documentation."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/bookstack-logo.png
+    env:
+      APP_URL: "@url"
+      APP_KEY: "@generate:base64-32"
+      DB_HOST: "@stack:mariadb.host"
+      DB_PORT: "@stack:mariadb.port"
+      DB_USERNAME: "@stack:mariadb.user"
+      DB_PASSWORD: "@stack:mariadb.password"
+      DB_DATABASE: "@stack:mariadb.database"
+  - name: brave
+    tag: 1.99.57-ls146
+    port: 9314
+    containerPort: 3000
+    website: "https://brave.com/"
+    description: "[The Brave browser] is a fast, private and secure web browser for PC, Mac and mobile."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/brave-logo.png
+  - name: calibre
+    tag: v9.18.0-ls432
+    port: 9315
+    containerPort: 8080
+    website: "https://calibre-ebook.com/"
+    description: "calibre is a powerful and easy to use e-book manager."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/calibre-logo.png
+  - name: calligra
+    tag: 3.2.1-ls138
+    port: 9316
+    containerPort: 3000
+    website: "https://calligra.org/"
+    description: "[Calligra] is an office and graphic art suite by KDE."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/calligra-logo.png
+  - name: changedetection-io
+    image: changedetection.io
+    tag: 0.70.2-ls325
+    port: 9317
+    containerPort: 5000
+    website: "https://github.com/dgtlmoon/changedetection.io"
+    description: "changedetection.io provides free, open-source web page monitoring, notification and change detection."
+    logo: https://github.com/linuxserver/docker-templates/raw/master/linuxserver.io/img/changedetection-icon.png
+  - name: chrome
+    tag: 157.0.8103.78-1-ls140
+    port: 9318
+    containerPort: 3000
+    website: "https://www.google.com/chrome/"
+    description: "[Chrome] is the official web browser from Google, built to be fast, secure, and customizable."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/chrome-logo.png
+  - name: chromium
+    tag: 075b0b99-ls64
+    port: 9319
+    containerPort: 3000
+    website: "https://www.chromium.org/chromium-projects/"
+    description: "[Chromium] is an open-source browser project that aims to build a safer, faster, and more stable way for all users…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/chromium-logo.png
+  - name: code-server
+    tag: 4.145.2-ls377
+    port: 9320
+    containerPort: 8443
+    website: "https://coder.com"
+    description: "code-server is VS Code running on a remote server, accessible through the browser."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/code-server-banner.png
+  - name: cops
+    tag: 4.6.1-ls20
+    port: 9321
+    containerPort: 80
+    website: "https://github.com/mikespub-org/seblucas-cops"
+    description: "cops by Sébastien Lucas, now maintained by MikesPub, stands for Calibre OPDS (and HTML) Php Server."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/cops-icon.png
+    mounts:
+      - target: /books
+        label: "Books folder"
+        description: "Calibre metadata.db location."
+        readOnly: true
+        required: true
+  - name: craft-apps
+    tag: v0.23.1-ls19
+    port: 9322
+    containerPort: 3000
+    website: "https://getartcraft.com/"
+    description: "[ArtCraft] is a suite of open source creative applications written in Rust."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/artcraft-logo.png
+  - name: cura
+    tag: 5.14.0-ls165
+    port: 9323
+    containerPort: 3000
+    website: "https://ultimaker.com/software/ultimaker-cura/"
+    description: "[UltiMaker Cura] is free, easy-to-use 3D printing software trusted by millions of users."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/cura-logo.png
+  - name: darktable
+    tag: 25.6.2-1-ls233
+    port: 9324
+    containerPort: 3000
+    website: "https://www.darktable.org/"
+    description: "[darktable] is an open source photography workflow application and raw developer."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/darktable-logo.png
+  - name: digikam
+    tag: 9.1.0-ls335
+    port: 9325
+    containerPort: 3000
+    website: "https://www.digikam.org/"
+    description: "[digiKam]: Professional Photo Management with the Power of Open Source"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/digikam.png
+  - name: diskover
+    tag: v2.3.5-ls252
+    port: 9326
+    containerPort: 80
+    website: "https://github.com/diskoverdata/diskover-community"
+    description: "diskover is an open source file system indexer that uses Elasticsearch to index and manage data across heterogeneous…"
+    logo: https://raw.githubusercontent.com/diskoverdata/diskover-community/master/diskover-web/public/images/diskover.png
+    mounts:
+      - target: /data
+        label: "Data folder"
+        description: "Default mount point to crawl"
+        readOnly: true
+        required: true
+  - name: dogwalk
+    tag: 2508f138-ls60
+    port: 9327
+    containerPort: 3000
+    website: "https://studio.blender.org/projects/dogwalk/"
+    description: "[DOGWALK] is Blender Studio's long awaited second game project, focused on creating a bite-sized interactive…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/dogwalk-logo.png
+  - name: dokuwiki
+    tag: 2026-07-14c-ls334
+    port: 9328
+    containerPort: 80
+    website: "https://www.dokuwiki.org/dokuwiki/"
+    description: "dokuwiki is a simple to use and highly versatile Open Source wiki software that doesn't require a database."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/dokuwiki-icon.png
+  - name: dolphin
+    tag: 2609b-ls90
+    port: 9329
+    containerPort: 3000
+    website: "https://dolphin-emu.org/"
+    description: "[Dolphin Emulator] lets you play GameCube and Wii games with various graphical enhancements and other features are…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/dolphin-logo.png
+  - name: dosbox-staging
+    tag: v0.83.1-ls51
+    port: 9330
+    containerPort: 3000
+    website: "https://www.dosbox-staging.org/"
+    description: "[DOSBox Staging] is a modern continuation of DOSBox a free and open-source emulator that enables the execution of…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/dosbox-logo.png
+  - name: doublecommander
+    tag: 9d9541b7-ls332
+    port: 9331
+    containerPort: 3000
+    website: "https://doublecmd.sourceforge.io/"
+    description: "[Double Commander] is a free cross platform open source file manager with two panels side by side."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/doublecommander-icon.png
+    mounts:
+      - target: /data
+        label: "Data folder"
+        description: "Host data directories, mount as many as needed."
+  - name: duckstation
+    tag: latest-ls87
+    port: 9332
+    containerPort: 3000
+    website: "https://duckstation.org/"
+    description: "[DuckStation] is a PS1 Emulator aiming for the best accuracy and game support."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/duckstation-logo.png
+  - name: duplicati
+    tag: v2.4.1.0_stable_2026-10-29-ls318
+    port: 9333
+    containerPort: 8200
+    website: "https://www.duplicati.com/"
+    description: "duplicati is a backup client that securely stores encrypted, incremental, compressed backups on local storage, cloud…"
+    logo: https://github.com/linuxserver/docker-templates/raw/master/linuxserver.io/img/duplicati-icon.png
+    mounts:
+      - target: /backups
+        label: "Backups folder"
+        description: "Path to store local backups."
+      - target: /source
+        label: "Source folder"
+        description: "Path to source for files to backup."
+        required: true
+  - name: eden
+    tag: v0.2.1-ls36
+    port: 9334
+    containerPort: 3000
+    website: "https://eden-emu.dev/"
+    description: "[Eden] is an experimental open-source emulator for the Nintendo Switch, built with performance and stability in mind."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/eden-logo.png
+  - name: ferdium
+    tag: v7.2.3-ls167
+    port: 9335
+    containerPort: 3000
+    website: "https://ferdium.org/"
+    description: "[Ferdium] is a desktop app that helps you organize how you use your favourite apps by combining them into one…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/ferdium-logo.png
+  - name: filezilla
+    tag: 3.69.6-1-ls44
+    port: 9336
+    containerPort: 3000
+    website: "https://filezilla-project.org/"
+    description: "[FIleZilla] Client is a fast and reliable cross-platform FTP, FTPS and SFTP client with lots of useful features and…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/filezilla-logo.png
+  - name: firefox
+    tag: 1160.0build1-1xtradeb1.2404.1-ls137
+    port: 9337
+    containerPort: 3000
+    website: "https://www.mozilla.org/en-US/firefox/"
+    description: "[Firefox] Browser, also known as Mozilla Firefox or simply Firefox, is a free and open-source web browser developed…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/firefox-logo.png
+  - name: flexget
+    tag: v3.22.13-ls398
+    port: 9338
+    containerPort: 5050
+    website: "http://flexget.com/"
+    description: "flexget is a multipurpose automation tool for all of your media."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/flexget-banner.png
+    mounts:
+      - target: /data
+        label: "Data folder"
+        description: "Default path for downloads."
+  - name: flycast
+    tag: v2.7-ls84
+    port: 9339
+    containerPort: 3000
+    website: "https://github.com/flyinghead/flycast"
+    description: "[Flycast] is a multi-platform Sega Dreamcast, Naomi, Naomi 2, and Atomiswave emulator derived from reicast."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/flycast-logo.png
+  - name: foldingathome
+    tag: 8.5.6-ls222
+    port: 9340
+    containerPort: 7396
+    website: "https://foldingathome.org/"
+    description: "[Folding@home] is a distributed computing project for simulating protein dynamics, including the process of protein…"
+    logo: https://foldingathome.org/wp-content/uploads/2016/09/folding-at-home-logo.png
+  - name: freecad
+    tag: 1.1.4-ls159
+    port: 9341
+    containerPort: 3000
+    website: "https://www.freecad.org/"
+    description: "[FreeCAD] is a general-purpose parametric 3D computer-aided design (CAD) modeler and a building information modeling…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/freecad-logo.png
+  - name: freshrss
+    tag: 1.30.4-ls331
+    port: 9342
+    containerPort: 80
+    website: "https://freshrss.org/"
+    description: "freshrss is a free, self-hostable aggregator for rss feeds."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/freshrss-banner.png
+  - name: gimp
+    tag: cfec26e3-ls156
+    port: 9343
+    containerPort: 3000
+    website: "https://www.gimp.org/"
+    description: "[GIMP] is a free and open-source raster graphics editor used for image manipulation (retouching) and image editing,…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/gimp-logo.png
+  - name: github-desktop
+    tag: release-3.4.13-linux1-ls228
+    port: 9344
+    containerPort: 3000
+    website: "https://desktop.github.com/"
+    description: "[Github Desktop] is an open source Electron-based GitHub app."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/github-desktop-icon.png
+  - name: gitqlient
+    tag: v1.6.3-ls157
+    port: 9345
+    containerPort: 3000
+    website: "https://github.com/francescmm/GitQlient"
+    description: "[GitQlient] is a multi-platform Git client originally forked from QGit."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/gitqlient-icon.png
+  - name: grav
+    tag: 2.2.30-ls299
+    port: 9346
+    containerPort: 80
+    website: "https://github.com/getgrav/grav/"
+    description: "grav is a Fast, Simple, and Flexible, file-based Web-platform."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/grav-logo.png
+  - name: gzdoom
+    tag: g4.14.2-ls84
+    port: 9347
+    containerPort: 3000
+    website: "https://gzdoom.app/"
+    description: "[GZDoom] is a feature centric port for all Doom engine games, based on ZDoom, adding an OpenGL renderer and powerful…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/gzdoom-logo.png
+  - name: habridge
+    tag: v5.4.1-ls233
+    port: 9348
+    containerPort: 8080
+    website: "https://github.com/bwssytems/ha-bridge/"
+    description: "habridge emulates Philips Hue API to other home automation gateways such as an Amazon Echo/Dot Gen 1 (gen 2 has…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/habridge-logo.png
+  - name: handbrake
+    tag: 1.11.2-ls52
+    port: 9349
+    containerPort: 3000
+    website: "https://handbrake.fr/"
+    description: "[HandBrake] is an open-source tool, built by volunteers, for converting video from nearly any format to a selection…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/handbrake-logo.png
+  - name: healthchecks
+    tag: v5.0.3-ls371
+    port: 9350
+    containerPort: 8000
+    website: "https://github.com/healthchecks/healthchecks"
+    description: "healthchecks is a watchdog for your cron jobs."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/healthchecks-logo.png
+  - name: hedgedoc
+    tag: 1.12.0-ls213
+    port: 9351
+    containerPort: 3000
+    website: "https://hedgedoc.org/"
+    description: "[HedgeDoc] gives you access to all your files wherever you are."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/hedgedoc-banner.png
+    env:
+      DB_HOST: "@stack:mariadb.host"
+      DB_PORT: "@stack:mariadb.port"
+      DB_USER: "@stack:mariadb.user"
+      DB_PASS: "@stack:mariadb.password"
+      DB_NAME: "@stack:mariadb.database"
+      CMD_DOMAIN: "@domain"
+  - name: heimdall
+    tag: v2.8.4-ls373
+    port: 9352
+    containerPort: 80
+    website: "https://heimdall.site"
+    description: "heimdall is a way to organise all those links to your most used web sites and web applications in a simple way."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/heimdall-banner.png
+  - name: helium
+    tag: 0.21.3.1-ls61
+    port: 9353
+    containerPort: 3000
+    website: "https://helium.computer/"
+    description: "[Helium] is a Chromium-based web browser made for people, with love."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/helium-logo.png
+  - name: hishtory-server
+    tag: v0.335-ls167
+    port: 9354
+    containerPort: 8080
+    website: "https://github.com/ddworken/hishtory"
+    description: "[hiSHtory] is a better shell history."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/hishtory-server-icon.png
+  - name: homeassistant
+    tag: 2026.11.2-ls266
+    port: 9355
+    containerPort: 8123
+    website: "https://www.home-assistant.io/"
+    description: "[Home Assistant Core] - Open source home automation that puts local control and privacy first."
+    logo: https://github.com/home-assistant/home-assistant.io/raw/next/source/images/favicon-192x192-full.png
+  - name: htpcmanager
+    tag: 26a641bf-ls305
+    port: 9356
+    containerPort: 8085
+    website: "https://github.com/HTPC-Manager/HTPC-Manager"
+    description: "htpcmanager is a front end for many htpc related applications."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/htpcmanager-icon.png
+  - name: inkscape
+    tag: 1.4.2-r8-ls109
+    port: 9357
+    containerPort: 3000
+    website: "https://inkscape.org/"
+    description: "[Inkscape] is professional quality vector graphics software which runs on Linux, Mac OS X and Windows desktop computers."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/inkscape-logo.png
+  - name: intellij-idea
+    tag: 2026.3-ls43
+    port: 9358
+    containerPort: 3000
+    website: "https://www.jetbrains.com/idea/"
+    description: "[IntelliJ IDEA] helps you write code faster with tools that eliminate tedious tasks and let you focus on what…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/intellij-idea-logo.png
+  - name: jackett
+    tag: v0.24.3073-ls38
+    port: 9359
+    containerPort: 9117
+    website: "https://github.com/Jackett/Jackett"
+    description: "jackett works as a proxy server: it translates queries from apps (Sonarr, SickRage, CouchPotato, Mylar, etc) into…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/jackett-banner.png
+    mounts:
+      - target: /downloads
+        label: "Downloads folder"
+        description: "Path to torrent blackhole."
+  - name: joplin
+    tag: v3.7.22-ls76
+    port: 9360
+    containerPort: 3000
+    website: "https://joplinapp.org/"
+    description: "[Joplin] is a free, open source note taking and to-do application, which can handle a large number of notes…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/joplin-logo.png
+  - name: kali-linux
+    tag: e9bd8cdf-ls139
+    port: 9361
+    containerPort: 3000
+    website: "https://github.com/linuxserver/docker-kali-linux"
+    description: "kali-linux - is an Advanced Penetration Testing Linux distribution used for Penetration Testing, Ethical Hacking and…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/kali-logo.png
+  - name: kasm
+    tag: 1.19.0-ls158
+    port: 9362
+    containerPort: 3000
+    website: "https://www.kasmweb.com/?utm_campaign=LinuxServer&utm_source=listing"
+    description: "kasm Workspaces is a docker container streaming platform for delivering browser-based access to desktops,…"
+    logo: https://kasm-ci.s3.amazonaws.com/kasm_wide.png
+  - name: kdenlive
+    tag: 26.08.3-1-ls233
+    port: 9363
+    containerPort: 3000
+    website: "https://kdenlive.org/"
+    description: "[Kdenlive] is a powerful free and open source cross-platform video editing program made by the KDE community."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/kdenlive-logo.png
+  - name: keepassxc
+    tag: 2.7.12-r1-ls136
+    port: 9364
+    containerPort: 3000
+    website: "https://keepassxc.org/"
+    description: "[KeePassXC] is a free and open-source password manager."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/keepassxc-logo.png
+  - name: kicad
+    tag: 10.0.3-r0-ls156
+    port: 9365
+    containerPort: 3000
+    website: "https://www.kicad.org/"
+    description: "[KiCad] - A Cross Platform and Open Source Electronics Design Automation Suite."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/kicad-logo.png
+  - name: kimai
+    tag: 2.72.0-ls214
+    port: 9366
+    containerPort: 80
+    website: "https://kimai.org/"
+    description: "kimai is a professional grade time-tracking application, free and open-source."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/kimai-logo.png
+    env:
+      APP_SECRET: "@generate:hex64"
+      DATABASE_URL: "@stack:mariadb.url"
+      TRUSTED_HOSTS: "@domain"
+  - name: krita
+    tag: 5.3.4.1-ls157
+    port: 9367
+    containerPort: 3000
+    website: "https://krita.org/en/"
+    description: "[Krita] is a professional FREE and open source painting program."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/krita-logo.png
+  - name: lazylibrarian
+    tag: c7d6bc6b-ls400
+    port: 9368
+    containerPort: 5299
+    website: "https://lazylibrarian.gitlab.io/"
+    description: "lazylibrarian is a program to follow authors and grab metadata for all your digital reading needs."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/lazylibrarian-icon.png
+    mounts:
+      - target: /downloads
+        label: "Downloads folder"
+        description: "Download location"
+        required: true
+      - target: /books
+        label: "Books folder"
+        description: "Books location"
+        required: true
+  - name: ldap-auth
+    tag: 3.4.8-ls15
+    port: 9369
+    containerPort: 9000
+    website: "https://github.com/nginxinc/nginx-ldap-auth"
+    description: "ldap-auth software is for authenticating users who request protected resources from servers proxied by nginx."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/ldap-auth-logo.png
+  - name: libreoffice
+    tag: 25.8.7.3-r0-ls11
+    port: 9370
+    containerPort: 3000
+    website: "https://www.libreoffice.org/"
+    description: "[LibreOffice] is a free and powerful office suite, and a successor to OpenOffice.org (commonly known as OpenOffice)."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/libreoffice-logo.png
+  - name: librespeed
+    tag: v6.3.1-ls301
+    port: 9371
+    containerPort: 80
+    website: "https://github.com/librespeed/speedtest"
+    description: "librespeed is a very lightweight Speedtest implemented in Javascript, using XMLHttpRequest and Web Workers."
+    logo: https://raw.githubusercontent.com/librespeed/speedtest/master/.logo/logo3.png
+  - name: librewolf
+    tag: 160.0-1-ls206
+    port: 9372
+    containerPort: 3000
+    website: "https://librewolf.net/"
+    description: "[LibreWolf] is a custom and independent version of Firefox, with the primary goals of privacy, security and user…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/librewolf-logo.png
+  - name: limnoria
+    tag: 2026.10.4-ls279
+    port: 9373
+    containerPort: 8080
+    website: "https://github.com/ProgVal/limnoria"
+    description: "limnoria A robust, full-featured, and user/programmer-friendly Python IRC bot, with many existing plugins."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/limnoria-icon.png
+  - name: lm-studio
+    tag: 2026-11-13-ls52
+    port: 9374
+    containerPort: 3000
+    website: "https://lmstudio.ai/"
+    description: "[LM Studio] can run local AI models like gpt-oss, Llama, Gemma, Qwen, and DeepSeek privately on your computer."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/lmstudio-logo.png
+  - name: lollypop
+    tag: 1.4.45-r1-ls88
+    port: 9375
+    containerPort: 3000
+    website: "https://wiki.gnome.org/Apps/Lollypop"
+    description: "[Lollypop] is a lightweight modern music player designed to work excellently on the GNOME desktop environment."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/lollypop-icon.png
+  - name: lychee
+    tag: v7.13.0-ls86
+    port: 9376
+    containerPort: 80
+    website: "https://lycheeorg.github.io/"
+    description: "lychee is a free photo-management tool, which runs on your server or web-space."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/lychee-icon.png
+    mounts:
+      - target: /pictures
+        label: "Pictures folder"
+        description: "Where lychee will store uploaded images."
+        required: true
+    env:
+      DB_CONNECTION: "mysql"
+      DB_HOST: "@stack:mariadb.host"
+      DB_PORT: "@stack:mariadb.port"
+      DB_USERNAME: "@stack:mariadb.user"
+      DB_PASSWORD: "@stack:mariadb.password"
+      DB_DATABASE: "@stack:mariadb.database"
+      APP_URL: "@url"
+  - name: mame
+    tag: 0.289dfsg1-0-ls82
+    port: 9377
+    containerPort: 3000
+    website: "https://www.mamedev.org/"
+    description: "[MAME] is a free and open-source emulator designed to emulate the hardware of arcade games, video game consoles, old…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/mame-logo.png
+    mounts:
+      - target: /mame
+        label: "MAME folder"
+        description: "MAME directory containing artwork, roms, and assets."
+        readOnly: true
+  - name: manyfold
+    tag: v0.154.2-ls176
+    port: 9378
+    containerPort: 3214
+    website: "https://github.com/manyfold3d/manyfold/"
+    description: "manyfold is an open source, self-hosted web application for managing a collection of 3D models, particularly focused…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/manyfold-logo.png
+    mounts:
+      - target: /libraries
+        label: "Libraries folder"
+        description: "Location of your 3D model libraries."
+        required: true
+    env:
+      REDIS_URL: "@stack:valkey.url"
+      SECRET_KEY_BASE: "@generate:hex128"
+
+  - name: mastodon
+    tag: v4.7.5-ls222
+    port: 9379
+    containerPort: 80
+    website: "https://github.com/mastodon/mastodon/"
+    description: "mastodon is a free, open-source social network server based on ActivityPub where users can follow friends and…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/mastodon-banner.png
+    env:
+      LOCAL_DOMAIN: "@domain"
+      DB_HOST: "@stack:postgres.host"
+      DB_PORT: "@stack:postgres.port"
+      DB_USER: "@stack:postgres.user"
+      DB_NAME: "@stack:postgres.database"
+      DB_PASS: "@stack:postgres.password"
+      REDIS_URL: "@stack:redis.url"
+      SECRET_KEY_BASE: "@generate:hex128"
+      OTP_SECRET: "@generate:base32"
+      ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY: "@generate:base64-raw-32"
+      ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY: "@generate:base64-raw-32"
+      ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT: "@generate:base64-raw-32"
+
+  - name: mediaelch
+    tag: v2.12.0-ls156
+    port: 9380
+    containerPort: 3000
+    website: "https://github.com/Komet/MediaElch"
+    description: "[MediaElch] is a MediaManager for Kodi."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/mediaelch-logo.png
+  - name: medusa
+    tag: v1.0.27-ls298
+    port: 9381
+    containerPort: 8081
+    website: "https://pymedusa.com/"
+    description: "medusa is an automatic Video Library Manager for TV Shows."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/medusa-icon.png
+    mounts:
+      - target: /downloads
+        label: "Downloads folder"
+        description: "Download location"
+        required: true
+      - target: /tv
+        label: "TV library"
+        description: "TV Shows location"
+        required: true
+  - name: melonds
+    tag: 1.1-ls44
+    port: 9382
+    containerPort: 3000
+    website: "https://melonds.kuribo64.net/"
+    description: "[melonDS] aims at providing fast and accurate Nintendo DS emulation."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/melonds-logo.png
+  - name: minisatip
+    tag: v2.0.197-ls746
+    port: 9383
+    containerPort: 8875
+    website: "https://github.com/catalinii/minisatip"
+    description: "minisatip is a multi-threaded satip server version 1.2 that runs under Linux and it was tested with DVB-S, DVB-S2,…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/minisatip-icon.png
+  - name: modrinth
+    tag: v0.23.3-ls125
+    port: 9384
+    containerPort: 3000
+    website: "https://modrinth.com/"
+    description: "[Modrinth App] is a unique, open source launcher that allows you to play your favorite mods, and keep them up to…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/modrinth-logo.png
+  - name: msedge
+    tag: 157.0.4341.60-1-ls217
+    port: 9385
+    containerPort: 3000
+    website: "https://www.microsoft.com/edge"
+    description: "[Microsoft Edge] is a cross-platform web browser developed by Microsoft and based on Chromium."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/edge-logo.png
+  - name: mullvad-browser
+    tag: 16.0.1-ls211
+    port: 9386
+    containerPort: 3000
+    website: "https://mullvad.net/en/browser"
+    description: "The [Mullvad Browser] is a privacy-focused web browser developed in a collaboration between Mullvad VPN and the Tor…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/mullvad-browser-logo.png
+  - name: mylar3
+    tag: v0.11.0-ls280
+    port: 9387
+    containerPort: 8090
+    website: "https://github.com/MylarComics/mylar3"
+    description: "mylar3 is an automated Comic Book downloader (cbr/cbz) for use with NZB and torrents written in python."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/mylar-icon.png
+    mounts:
+      - target: /comics
+        label: "Comics folder"
+        description: "Map to your comics folder."
+        required: true
+      - target: /downloads
+        label: "Downloads folder"
+        description: "Map to your downloads folder."
+        required: true
+  - name: mysql-workbench
+    tag: 8.0.47-ls90
+    port: 9388
+    containerPort: 3000
+    website: "https://www.mysql.com/products/workbench/"
+    description: "[MySQL Workbench] is a unified visual tool for database architects, developers, and DBAs."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/mysql-workbench-icon.png
+  - name: netbox
+    tag: v4.7.5-ls392
+    port: 9389
+    containerPort: 8000
+    website: "https://github.com/netbox-community/netbox"
+    description: "netbox is an IP address management (IPAM) and data center infrastructure management (DCIM) tool."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/netbox-logo.png
+    env:
+      ALLOWED_HOST: "@domain"
+      DB_NAME: "@stack:postgres.database"
+      DB_USER: "@stack:postgres.user"
+      DB_PASSWORD: "@stack:postgres.password"
+      DB_HOST: "@stack:postgres.host"
+      DB_PORT: "@stack:postgres.port"
+      REDIS_HOST: "@stack:redis.host"
+      REDIS_PORT: "@stack:redis.port"
+      REDIS_USERNAME: "@stack:redis.user"
+      REDIS_PASSWORD: "@stack:redis.password"
+      SECRET_KEY: "@generate:hex128"
+      SUPERUSER_EMAIL: "admin@example.com"
+      SUPERUSER_PASSWORD: "@generate:password"
+
+  - name: nginx
+    tag: 1.30.6-r0-ls384
+    port: 9390
+    containerPort: 80
+    website: "https://nginx.org/"
+    description: "nginx is an HTTP web server, reverse proxy, content cache, load balancer, TCP/UDP proxy server, and mail proxy server."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/nginx-banner.png
+  - name: nomacs
+    tag: 3.22.4-ls7
+    port: 9391
+    containerPort: 3000
+    website: "https://github.com/nomacs/nomacs"
+    description: "nomacs is a free, open source image viewer, which supports multiple platforms."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/nomacs-logo.png
+  - name: nzbget
+    tag: v26.3-ls272
+    port: 9392
+    containerPort: 6789
+    website: "http://nzbget.com/"
+    description: "nzbget is a usenet downloader, written in C++ and designed with performance in mind to achieve maximum download…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/nzbget-banner.png
+    mounts:
+      - target: /downloads
+        label: "Downloads folder"
+        description: "Location of downloads on disk."
+        required: true
+  - name: nzbhydra2
+    tag: v9.3.1-ls115
+    port: 9393
+    containerPort: 5076
+    website: "https://github.com/theotherp/nzbhydra2"
+    description: "nzbhydra2 is a meta search application for NZB indexers, the spiritual successor to NZBmegasearcH, and an evolution…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/hydra-icon.png
+    mounts:
+      - target: /downloads
+        label: "Downloads folder"
+        description: "NZB download folder."
+  - name: obsidian
+    tag: v1.15.1-ls153
+    port: 9394
+    containerPort: 3000
+    website: "https://obsidian.md"
+    description: "[Obsidian] is a note-taking app that lets you create, link, and organize your notes on your device, with hundreds of…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/obsidian-logo.png
+  - name: onlyoffice
+    tag: v10.0.0-ls72
+    port: 9395
+    containerPort: 3000
+    website: "https://www.onlyoffice.com/"
+    description: "[ONLYOFFICE] provides a full range of tools to create, edit and collaborate on text documents, spreadsheets,…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/onlyoffice-logo.png
+  - name: openshot
+    tag: 4.1.1dfsg21883202611021623ubuntu26.04.1-ls98
+    port: 9396
+    containerPort: 3000
+    website: "https://openshot.org/"
+    description: "[OpenShot] Video Editor is an award-winning free and open-source video editor for Linux, Mac, and Windows, and is…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/openshot-logo.png
+  - name: opera
+    tag: 140.0.6074.18-ls304
+    port: 9397
+    containerPort: 3000
+    website: "https://www.opera.com/"
+    description: "[Opera] is a multi-platform web browser developed by its namesake company Opera."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/opera-icon.png
+  - name: orcaslicer
+    tag: v2.5.1-ls51
+    port: 9398
+    containerPort: 3000
+    website: "https://github.com/SoftFever/OrcaSlicer"
+    description: "[Orca Slicer] is an open source slicer for FDM printers."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/orcaslicer-logo.png
+  - name: oscam
+    tag: 11989-ls31
+    port: 9399
+    containerPort: 8888
+    website: "https://git.streamboard.tv/common/oscam"
+    description: "oscam is an Open Source Conditional Access Module software used for descrambling DVB transmissions using smart cards."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/oscam-logo.png
+  - name: pairdrop
+    tag: v1.11.2-ls150
+    port: 9400
+    containerPort: 3000
+    website: "https://github.com/schlagmichdoch/PairDrop"
+    description: "[PairDrop] is a sublime alternative to AirDrop that works on all platforms."
+    logo: https://raw.githubusercontent.com/schlagmichdoch/PairDrop/master/public/images/android-chrome-512x512.png
+  - name: pcsx2
+    tag: 2.8.2-ls90
+    port: 9401
+    containerPort: 3000
+    website: "https://pcsx2.net/"
+    description: "[PCSX2] is an open source PS2 Emulator."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/pcsx2-logo.png
+  - name: pelorus
+    tag: 0.2.4-ls21
+    port: 9402
+    containerPort: 3000
+    website: "https://github.com/linuxserver/pelorus"
+    description: "[Pelorus] is an AI navigator for Selkies-powered Linux desktops."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/pelorus-logo.png
+  - name: phpmyadmin
+    tag: 5.2.3-ls260
+    port: 9403
+    containerPort: 80
+    website: "https://github.com/phpmyadmin/phpmyadmin/"
+    description: "phpmyadmin is a free software tool written in PHP, intended to handle the administration of MySQL over the Web."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/phpmyadmin-logo.png
+    env:
+      PMA_HOST: "@stack:mariadb.host"
+      PMA_PORT: "@stack:mariadb.port"
+      DB_USERNAME: "@stack:mariadb.user"
+      DB_PASSWORD: "@stack:mariadb.password"
+      DB_DATABASE: "@stack:mariadb.database"
+  - name: pidgin
+    tag: 2.14.14-r0-ls277
+    port: 9404
+    containerPort: 3000
+    website: "https://pidgin.im/"
+    description: "[Pidgin] is a chat program which lets you log into accounts on multiple chat networks simultaneously."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/pidgin-logo.png
+  - name: piwigo
+    tag: 16.5.0-ls367
+    port: 9405
+    containerPort: 80
+    website: "http://piwigo.org/"
+    description: "piwigo is a photo gallery software for the web that comes with powerful features to publish and manage your…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/piwigo-banner.png
+    mounts:
+      - target: /gallery
+        label: "Gallery folder"
+        description: "Image storage for Piwigo"
+        required: true
+  - name: planka
+    tag: v2.3.1-ls84
+    port: 9406
+    containerPort: 1337
+    website: "https://github.com/plankanban/planka/"
+    description: "planka is an elegant open source project tracking tool."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/planka-logo.png
+    env:
+      BASE_URL: "@url"
+      DATABASE_URL: "@stack:postgres.url"
+      SECRET_KEY: "@generate:hex128"
+      DEFAULT_ADMIN_EMAIL: "admin@example.com"
+      DEFAULT_ADMIN_USERNAME: "admin"
+      DEFAULT_ADMIN_PASSWORD: "@generate:password"
+      DEFAULT_ADMIN_NAME: "Administrator"
+      TRUST_PROXY: "true"
+
+  - name: ppsspp
+    tag: 1.20.4-4-ls46
+    port: 9407
+    containerPort: 3000
+    website: "https://www.ppsspp.org/"
+    description: "[PPSSPP] is a free and open-source PSP emulator for Windows, macOS, Linux, iOS, Android, Nintendo Wii U, Nintendo…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/ppsspp-logo.png
+  - name: projectsend
+    tag: r2098-ls8
+    port: 9408
+    containerPort: 80
+    website: "http://www.projectsend.org"
+    description: "projectsend is a self-hosted application that lets you upload files and assign them to specific clients that you…"
+    logo: http://www.projectsend.org/wp-content/themes/projectsend/img/screenshots.png
+    mounts:
+      - target: /data
+        label: "Data folder"
+        description: "Where to store files to share."
+        required: true
+    env:
+      DB_HOST: "@stack:mariadb.host"
+      DB_PORT: "@stack:mariadb.port"
+      DB_USERNAME: "@stack:mariadb.user"
+      DB_PASSWORD: "@stack:mariadb.password"
+      DB_DATABASE: "@stack:mariadb.database"
+      PROJECTSEND_ADMIN_PASSWORD: "@generate:password"
+      PROJECTSEND_ENCRYPTION_KEY: "@generate:base64-raw-32"
+
+  - name: pwndrop
+    tag: 1.0.1-ls170
+    port: 9409
+    containerPort: 8080
+    website: "https://github.com/kgretzky/pwndrop"
+    description: "pwndrop is a self-deployable file hosting service for sending out red teaming payloads or securely sharing your…"
+    logo: https://raw.githubusercontent.com/kgretzky/pwndrop/master/media/pwndrop-logo-512.png
+  - name: pycharm
+    tag: 2026.3-ls62
+    port: 9410
+    containerPort: 3000
+    website: "https://www.jetbrains.com/pycharm/"
+    description: "[PyCharm] offers out-of-the-box support for Python, databases, Jupyter, Git, Conda, PyTorch, TensorFlow, Hugging…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/pycharm-logo.png
+  - name: pydio-cells
+    tag: v5.1.1-ls218
+    port: 9411
+    containerPort: 8080
+    website: "https://pydio.com/"
+    description: "pydio-cells is the nextgen file sharing platform for organizations."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/pydio-cells-icon.png
+  - name: pyload-ng
+    tag: 0.5.0b3.dev102-ls263
+    port: 9412
+    containerPort: 8000
+    website: "https://pyload.net/"
+    description: "[pyLoad] is a Free and Open Source download manager written in Python and designed to be extremely lightweight,…"
+    logo: https://github.com/linuxserver/docker-templates/raw/master/linuxserver.io/img/pyload-logo.png
+    mounts:
+      - target: /downloads
+        label: "Downloads folder"
+        description: "Destination of pyLoad downloads"
+        required: true
+  - name: qdirstat
+    tag: 2.0-ls250
+    port: 9413
+    containerPort: 3000
+    website: "https://github.com/shundhammer/qdirstat"
+    description: "[QDirStat] Qt-based directory statistics: KDirStat without any KDE -- from the author of the original KDirStat."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/qdirstat-logo.png
+    mounts:
+      - target: /data
+        label: "Data folder"
+        description: "Data you want to analyze disk usage information of."
+        readOnly: true
+        required: true
+  - name: raneto
+    tag: 0.18.1-ls216
+    port: 9414
+    containerPort: 3000
+    website: "http://raneto.com/"
+    description: "raneto - is an open source Knowledgebase platform that uses static Markdown files to power your Knowledgebase."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/raneto-logo.png
+  - name: rawtherapee
+    tag: 5.13-ls112
+    port: 9415
+    containerPort: 3000
+    website: "https://rawtherapee.com/"
+    description: "[RawTherapee] is a free, cross-platform raw image processing program!"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/rawtherapee-logo.png
+  - name: remmina
+    tag: 1.4.43dfsg-0ubuntu0.26.04.2-ls233
+    port: 9416
+    containerPort: 3000
+    website: "https://remmina.org/"
+    description: "[Remmina] is a remote desktop client written in GTK, aiming to be useful for system administrators and travellers,…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/remmina-icon.png
+  - name: resilio-sync
+    tag: 3.1.2.1076-1-ls267
+    port: 9417
+    containerPort: 8888
+    website: "https://www.resilio.com/individuals/"
+    description: "resilio-sync (formerly BitTorrent Sync) uses the BitTorrent protocol to sync files and folders between all of your…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/resilio-sync-logo.png
+    mounts:
+      - target: /downloads
+        label: "Downloads folder"
+        description: "Folder for downloads/cache."
+      - target: /sync
+        label: "Sync folder"
+        description: "Sync folders root."
+        required: true
+  - name: retroarch
+    tag: 1.22.2ppa1.1-1ubuntu24.04.1-ls98
+    port: 9418
+    containerPort: 3000
+    website: "https://retroarch.com/"
+    description: "[RetroArch] is a frontend for emulators, game engines and media players."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/retroarch-logo.png
+  - name: rpcs3
+    tag: build-fb6737b1c8306ceeccb53b7fa051acfc9e641cd7-ls13
+    port: 9419
+    containerPort: 3000
+    website: "https://rpcs3.net/"
+    description: "[RPCS3] is a multi-platform open-source Sony PlayStation 3 emulator and debugger written in C++ for Windows, Linux,…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/rpcs3-logo.png
+  - name: rustdesk
+    tag: 1.5.3-ls134
+    port: 9420
+    containerPort: 3000
+    website: "https://rustdesk.com/"
+    description: "[RustDesk] is a full-featured open source remote control alternative for self-hosting and security with minimal…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/rustdesk-logo.png
+  - name: scummvm
+    tag: v2026.4.0-ls41
+    port: 9421
+    containerPort: 3000
+    website: "https://www.scummvm.org/"
+    description: "[ScummVM] is a program which allows you to run certain classic graphical adventure and role-playing games, provided…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/scummvm-logo.png
+  - name: sealskin
+    tag: 0.4.2-ls70
+    port: 9422
+    containerPort: 8443
+    website: "https://github.com/selkies-project/sealskin/"
+    description: "[Sealskin] is a self-hosted browser isolation and remote application streaming platform."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/sealskin-logo.png
+  - name: shadps4
+    tag: shadPS4QtLauncher-2026-11-06-ecc85072dae45c05628934fdb6b3aa036e9f1d4b-ls55
+    port: 9423
+    containerPort: 3000
+    website: "https://shadps4.net/"
+    description: "[shadPS4] is an early PlayStation 4 emulator for Windows, Linux and macOS written in C++."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/shadps4-logo.png
+  - name: shotcut
+    tag: v26.11.15-ls151
+    port: 9424
+    containerPort: 3000
+    website: "https://www.shotcut.org/"
+    description: "shotcut is a free, open source, cross-platform video editor."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/shotcut-logo.png
+  - name: sickgear
+    tag: release_3.36.12-ls351
+    port: 9425
+    containerPort: 8081
+    website: "https://github.com/sickgear/sickgear"
+    description: "[SickGear] provides management of TV shows and/or Anime, it detects new episodes, links downloader apps, and more.."
+    logo: https://raw.githubusercontent.com/wiki/SickGear/SickGear.Wiki/images/SickGearLogo.png
+    mounts:
+      - target: /tv
+        label: "TV library"
+        description: "where you store your tv shows"
+        required: true
+      - target: /downloads
+        label: "Downloads folder"
+        description: "your downloads folder for post processing (must not be download in progress)"
+        required: true
+  - name: signal
+    tag: 8.35.0-ls105
+    port: 9426
+    containerPort: 3000
+    website: "https://signal.org/"
+    description: "[Signal] is a messaging app with privacy at its core."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/signal-logo.png
+  - name: smokeping
+    tag: 2.9.0-r0-ls190
+    port: 9427
+    containerPort: 80
+    website: "https://oss.oetiker.ch/smokeping/"
+    description: "smokeping keeps track of your network latency."
+    logo: https://github.com/linuxserver/docker-templates/raw/master/linuxserver.io/img/smokeping-logo.png
+  - name: speedtest-tracker
+    tag: v1.15.1-ls181
+    port: 9428
+    containerPort: 80
+    website: "https://github.com/alexjustesen/speedtest-tracker"
+    description: "speedtest-tracker is a self-hosted internet performance tracking application that runs speedtest checks against…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/speedtest-tracker-logo.png
+    env:
+      APP_KEY: "@generate:base64-32"
+      APP_URL: "@url"
+  - name: spotube
+    tag: v6.0.0-ls29
+    port: 9429
+    containerPort: 3000
+    website: "https://spotube.krtirtho.dev/"
+    description: "[Spotube] is an open source, cross-platform Spotify client compatible across multiple platforms utilizing Spotify's…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/spotube-logo.png
+  - name: sqlitebrowser
+    tag: 3.13.1-r1-ls232
+    port: 9430
+    containerPort: 3000
+    website: "https://sqlitebrowser.org/"
+    description: "[DB Browser for SQLite] is a high quality, visual, open source tool to create, design, and edit database files…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/sqlitebrowser-banner.png
+  - name: steam
+    tag: 0007b177-ls48
+    port: 9431
+    containerPort: 3000
+    website: "https://store.steampowered.com/"
+    description: "[Steam] is the ultimate destination for playing, discussing, and creating games."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/steam-logo.png
+  - name: swag
+    tag: 5.10.0-ls500
+    port: 9432
+    containerPort: 443
+    website: "https://linuxserver.io"
+    description: "SWAG - Secure Web Application Gateway (formerly known as letsencrypt, no relation to Let's Encrypt™) sets up an…"
+    logo: https://github.com/linuxserver/docker-templates/raw/master/linuxserver.io/img/swag.gif
+  - name: synclounge
+    tag: 5.2.35-ls183
+    port: 9433
+    containerPort: 8088
+    website: "https://github.com/samcm/synclounge"
+    description: "synclounge is a third party tool that allows you to watch Plex in sync with your friends/family, wherever you are."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/synclounge-banner.png
+  - name: syncthing
+    tag: v2.1.7-ls237
+    port: 9434
+    containerPort: 8384
+    website: "https://syncthing.net"
+    description: "syncthing replaces proprietary sync and cloud services with something open, trustworthy and decentralized."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/syncthing-banner.png
+    mounts:
+      - target: /data
+        label: "Sync folder"
+        description: "Folder to sync with other devices"
+        required: true
+  - name: telegram
+    tag: 7.4.4-ls92
+    port: 9435
+    containerPort: 3000
+    website: "https://telegram.org/"
+    description: "[Telegram] is a cloud-based mobile and desktop messaging app."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/telegram-logo.png
+  - name: thelounge
+    tag: v4.5.2-ls235
+    port: 9436
+    containerPort: 9000
+    website: "https://thelounge.github.io/"
+    description: "thelounge (a fork of shoutIRC) is a web IRC client that you host on your own server."
+    logo: https://raw.githubusercontent.com/thelounge/thelounge/master/client/img/logo-vertical-transparent-bg.svg?sanitize=true
+  - name: thunderbird
+    tag: 1140.17.0build3-0ubuntu0.24.04.1mt1-ls60
+    port: 9437
+    containerPort: 3000
+    website: "https://www.thunderbird.net/"
+    description: "[Thunderbird] is a free and open-source personal information manager primarily used as an e-mail client with a…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/thunderbird-logo.png
+  - name: ubooquity
+    tag: 3.1.0-ls99
+    port: 9438
+    containerPort: 2203
+    website: "https://vaemendis.net/ubooquity/"
+    description: "ubooquity is a free, lightweight and easy-to-use home server for your comics and ebooks."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/ubooquity-banner.png
+    mounts:
+      - target: /books
+        label: "Books folder"
+        description: "Location of books."
+        readOnly: true
+        required: true
+      - target: /comics
+        label: "Comics folder"
+        description: "Location of comics."
+        readOnly: true
+        required: true
+      - target: /files
+        label: "Raw files folder"
+        description: "Location of raw files."
+        readOnly: true
+  - name: ungoogled-chromium
+    tag: 156.0.8078.79-1-ls200
+    port: 9439
+    containerPort: 3000
+    website: "https://github.com/ungoogled-software/ungoogled-chromium"
+    description: "[Ungoogled Chromium] is Google Chromium, sans dependency on Google web services."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/ungoogled-chromium-logo.png
+  - name: unifi-network-application
+    tag: 10.6.109-ls154
+    port: 9440
+    containerPort: 8443
+    website: "https://ui.com/"
+    description: "The unifi-network-application software is a powerful, enterprise wireless software engine ideal for high-density…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/unifi-banner.png
+    env:
+      MONGO_USER: "@stack:mongo.user"
+      MONGO_PASS: "@stack:mongo.password"
+      MONGO_HOST: "@stack:mongo.host"
+      MONGO_PORT: "@stack:mongo.port"
+      MONGO_DBNAME: "@stack:mongo.database"
+      MONGO_AUTHSOURCE: "@stack:mongo.authsource"
+
+  - name: vivaldi
+    tag: 8.3.4191.30-1-ls83
+    port: 9441
+    containerPort: 3000
+    website: "https://vivaldi.com/"
+    description: "[Vivaldi] is a Norwegian freeware, cross-platform web browser with a built-in email client developed by Vivaldi…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/vivaldi-logo.png
+  - name: vlc
+    tag: 3.0.24-ls50
+    port: 9442
+    containerPort: 3000
+    website: "https://www.videolan.org/vlc/"
+    description: "[VLC Media Player] is a free and open source cross-platform multimedia player and framework that delivers dependable…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/vlc-logo.png
+  - name: vscode
+    tag: 1.145.3-ls33
+    port: 9443
+    containerPort: 3000
+    website: "https://code.visualstudio.com/"
+    description: "[VS Code] is an integrated development environment developed by Microsoft."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/vscode-logo.png
+  - name: vscodium
+    tag: 1.143.17232-ls298
+    port: 9444
+    containerPort: 3000
+    website: "https://vscodium.com/"
+    description: "[VSCodium] is a community-driven, freely-licensed binary distribution of Microsoft’s editor VS Code."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/vscodium-icon.png
+  - name: vscodium-web
+    tag: 1.143.17232-ls48
+    port: 9445
+    containerPort: 8000
+    website: "https://vscodium.com/"
+    description: "vscodium-web is a community-driven, freely-licensed binary distribution of the remote host web component of…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/vscodium-icon.png
+  - name: webcord
+    tag: v4.14.0-ls210
+    port: 9446
+    containerPort: 3000
+    website: "https://github.com/SpacingBat3/WebCord"
+    description: "[WebCord] can be summarized as a pack of security and privacy hardenings, Discord features reimplementations,…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/webcord-icon.png
+  - name: webstation
+    tag: dbdfe410-ls47
+    port: 9447
+    containerPort: 3000
+    website: "https://github.com/linuxserver/docker-webstation"
+    description: "[Webstation] is a web native emulation focused LXQt desktop based on Ubuntu."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/webstation-logo.png
+  - name: webtop
+    tag: 2dc8aec0-ls326
+    port: 9448
+    containerPort: 3000
+    website: "https://github.com/linuxserver/docker-webtop"
+    description: "webtop - Alpine, Ubuntu, Fedora, and Arch based containers containing full desktop environments in officially…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/webtop-logo.png
+  - name: weixin
+    tag: 80cf79b7-ls53
+    port: 9449
+    containerPort: 3000
+    website: "https://weixin.qq.com/"
+    description: "[Weixin] (WeChat) is an instant messaging, social media, and mobile payment app developed by Tencent."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/weixin-logo.png
+  - name: wikijs
+    tag: v2.5.317-ls232
+    port: 9450
+    containerPort: 3000
+    website: "https://github.com/Requarks/wiki"
+    description: "wikijs A modern, lightweight and powerful wiki app built on NodeJS."
+    logo: https://static.requarks.io/logo/wikijs-full.svg
+  - name: winegui
+    tag: v4.5.2-ls40
+    port: 9451
+    containerPort: 3000
+    website: "https://gitlab.melroy.org/melroy/winegui"
+    description: "[WineGUI] is a user-interface friendly Wine manager that provides a graphical frontend for creating and managing…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/winegui-logo.png
+  - name: wireshark
+    tag: 4.6.9-r0-ls334
+    port: 9452
+    containerPort: 3000
+    website: "https://www.wireshark.org/"
+    description: "[Wireshark] is the world’s foremost and widely-used network protocol analyzer."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/wireshark-icon.png
+  - name: wps-office
+    tag: 12.1.2.29183-1-ls197
+    port: 9453
+    containerPort: 3000
+    website: "https://www.wps.com/"
+    description: "[WPS Office] is a lightweight, feature-rich comprehensive office suite with high compatibility."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/wps-office-icon.png
+  - name: xbackbone
+    tag: 3.8.2-ls249
+    port: 9454
+    containerPort: 80
+    website: "https://github.com/SergiX44/XBackBone"
+    description: "xbackbone is a simple, self-hosted, lightweight PHP file manager that support the instant sharing tool ShareX and…"
+    logo: https://raw.githubusercontent.com/SergiX44/XBackBone/master/docs/img/xbackbone.png
+  - name: xemu
+    tag: v0.8.134-ls95
+    port: 9455
+    containerPort: 3000
+    website: "https://xemu.app/"
+    description: "[xemu] is a free and open-source application that emulates the original Microsoft Xbox game console, enabling people…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/xemu-logo.png
+  - name: yaak
+    tag: v2026.9.1-ls30
+    port: 9456
+    containerPort: 3000
+    website: "https://yaak.app/"
+    description: "yaak is a desktop API client for organizing and executing REST, GraphQL, and gRPC requests."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/yaak-logo.png
+  - name: your-spotify
+    image: your_spotify
+    tag: 1.20.0-ls172
+    port: 9457
+    containerPort: 80
+    website: "https://github.com/Yooooomi/your_spotify"
+    description: "your_spotify is a self-hosted application that tracks what you listen and offers you a dashboard to explore…"
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/your_spotify-logo.png
+    env:
+      APP_URL: "@url"
+      CORS: "@url"
+      MONGO_ENDPOINT: "@stack:mongo.url"
+
+  - name: zen
+    tag: 1.24.2b-ls90
+    port: 9458
+    containerPort: 3000
+    website: "https://zen-browser.app/"
+    description: "[Zen Browser] is a free and open-source fork of Mozilla Firefox with a focus on privacy, customizability and design."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/zen-logo.png
+  - name: zotero
+    tag: 10.0.8-ls159
+    port: 9459
+    containerPort: 3000
+    website: "https://www.zotero.org/"
+    description: "[Zotero] is a free, easy-to-use tool to help you collect, organize, annotate, cite, and share research."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/zotero-icon.png
+  - name: linkwarden
+    image: ghcr.io/linkwarden/linkwarden
+    upstream: linkwarden
+    tag: v2.18.0
+    ref: v2.18.0
+    port: 9460
+    containerPort: 3000
+    website: https://linkwarden.app/
+    description: "Linkwarden is a self-hosted, open-source collaborative bookmark manager to collect, read, annotate, and fully preserve what matters, all in one place."
+    logo: https://raw.githubusercontent.com/linkwarden/linkwarden/v2.18.0/assets/logo.png
+    volumePaths:
+      - /data/data
+    env:
+      AUTH_URL: "@url"
+      AUTH_SECRET: "@generate:hex64"
+      DATABASE_URL: "@stack:postgres.url"
+      MEILI_HOST: "@stack:meilisearch.url"
+      MEILI_MASTER_KEY: "@stack:meilisearch.password"
+      ALLOW_PRIVATE_NETWORK_ACCESS: "false"
+    envFields:
+      - key: ALLOW_PRIVATE_NETWORK_ACCESS
+        label: Allow private network access
+        description: Allow Linkwarden to archive URLs on private or LAN addresses.

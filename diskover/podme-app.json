@@ -1,0 +1,22 @@
+{
+  "Version": "0.0.1",
+  "Description": "diskover is an open source file system indexer that uses Elasticsearch to index and manage data across heterogeneous…",
+  "Port": "9326",
+  "Website": "https://github.com/diskoverdata/diskover-community",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/diskover:v2.3.5-ls252",
+  "Mounts": [
+    {
+      "Target": "/data",
+      "Label": "Data folder",
+      "Description": "Default mount point to crawl",
+      "ReadOnly": true,
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

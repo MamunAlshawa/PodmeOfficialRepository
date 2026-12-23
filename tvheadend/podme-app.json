@@ -1,0 +1,21 @@
+{
+  "Version": "0.0.1",
+  "Description": "tvheadend works as a proxy server: is a TV streaming server and recorder for Linux, FreeBSD and Android supporting…",
+  "Port": "9119",
+  "Website": "https://www.tvheadend.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/tvheadend:8837853a-ls288",
+  "Mounts": [
+    {
+      "Target": "/recordings",
+      "Label": "Recordings folder",
+      "Description": "Where you want the PVR to store recordings.",
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

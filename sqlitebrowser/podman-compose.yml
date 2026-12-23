@@ -1,0 +1,16 @@
+name: sqlitebrowser
+services:
+  sqlitebrowser:
+    image: lscr.io/linuxserver/sqlitebrowser:3.13.1-r1-ls232
+    container_name: sqlitebrowser
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9430:3000"
+    volumes:
+      - podme-sqlitebrowser-config:/config
+volumes:
+  podme-sqlitebrowser-config:

@@ -1,0 +1,23 @@
+{
+  "Version": "0.0.1",
+  "Description": "bookstack is a free and open source Wiki designed for creating beautiful documentation.",
+  "Port": "9313",
+  "Website": "https://codeberg.org/bookstack/bookstack",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/bookstack:v26.09.3-ls298",
+  "Requires": [
+    "mariadb"
+  ],
+  "Env": {
+    "APP_KEY": "@generate:base64-32",
+    "APP_URL": "@url",
+    "DB_DATABASE": "@stack:mariadb.database",
+    "DB_HOST": "@stack:mariadb.host",
+    "DB_PASSWORD": "@stack:mariadb.password",
+    "DB_PORT": "@stack:mariadb.port",
+    "DB_USERNAME": "@stack:mariadb.user",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

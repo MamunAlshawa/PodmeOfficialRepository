@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Chrome] is the official web browser from Google, built to be fast, secure, and customizable.",
+  "Port": "9318",
+  "Website": "https://www.google.com/chrome/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/chrome:157.0.8103.78-1-ls140",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

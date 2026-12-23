@@ -1,0 +1,21 @@
+{
+  "Version": "0.0.1",
+  "Description": "[pyLoad] is a Free and Open Source download manager written in Python and designed to be extremely lightweight,…",
+  "Port": "9412",
+  "Website": "https://pyload.net/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/pyload-ng:0.5.0b3.dev102-ls263",
+  "Mounts": [
+    {
+      "Target": "/downloads",
+      "Label": "Downloads folder",
+      "Description": "Destination of pyLoad downloads",
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

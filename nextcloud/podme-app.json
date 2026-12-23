@@ -1,0 +1,23 @@
+{
+  "Version": "0.0.1",
+  "Description": "nextcloud gives you access to all your files wherever you are.",
+  "AppNotes": "# Nextcloud\n\nPodme connects Nextcloud to the shared MariaDB service and runs the first-run\ninstall inside the container, so there is no setup wizard to complete.\n\n- **Admin user:** `admin` (pass `--env NEXTCLOUD_ADMIN_USER=owner` to install to change it)\n- **Admin password:** open **Credentials** for Nextcloud.\n- **Access:** the app domain through the proxy.\n",
+  "Port": "9120",
+  "Website": "https://nextcloud.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/nextcloud:35.0.3-ls4",
+  "Requires": [
+    "mariadb"
+  ],
+  "Env": {
+    "DB_DATABASE": "@stack:mariadb.database",
+    "DB_HOST": "@stack:mariadb.host",
+    "DB_PASSWORD": "@stack:mariadb.password",
+    "DB_PORT": "@stack:mariadb.port",
+    "DB_USERNAME": "@stack:mariadb.user",
+    "NEXTCLOUD_ADMIN_PASSWORD": "@generate:password",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

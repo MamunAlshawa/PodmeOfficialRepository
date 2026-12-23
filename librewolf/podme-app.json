@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[LibreWolf] is a custom and independent version of Firefox, with the primary goals of privacy, security and user…",
+  "Port": "9372",
+  "Website": "https://librewolf.net/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/librewolf:160.0-1-ls206",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

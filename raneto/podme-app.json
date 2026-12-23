@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "raneto - is an open source Knowledgebase platform that uses static Markdown files to power your Knowledgebase.",
+  "Port": "9414",
+  "Website": "http://raneto.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/raneto:0.18.1-ls216",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

@@ -1,0 +1,16 @@
+name: pwndrop
+services:
+  pwndrop:
+    image: lscr.io/linuxserver/pwndrop:1.0.1-ls170
+    container_name: pwndrop
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9409:8080"
+    volumes:
+      - podme-pwndrop-config:/config
+volumes:
+  podme-pwndrop-config:

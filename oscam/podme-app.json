@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "oscam is an Open Source Conditional Access Module software used for descrambling DVB transmissions using smart cards.",
+  "Port": "9399",
+  "Website": "https://git.streamboard.tv/common/oscam",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/oscam:11989-ls31",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

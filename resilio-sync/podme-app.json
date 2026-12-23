@@ -1,0 +1,26 @@
+{
+  "Version": "0.0.1",
+  "Description": "resilio-sync (formerly BitTorrent Sync) uses the BitTorrent protocol to sync files and folders between all of your…",
+  "Port": "9417",
+  "Website": "https://www.resilio.com/individuals/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/resilio-sync:3.1.2.1076-1-ls267",
+  "Mounts": [
+    {
+      "Target": "/downloads",
+      "Label": "Downloads folder",
+      "Description": "Folder for downloads/cache."
+    },
+    {
+      "Target": "/sync",
+      "Label": "Sync folder",
+      "Description": "Sync folders root.",
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

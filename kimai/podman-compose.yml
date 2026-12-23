@@ -1,0 +1,19 @@
+name: kimai
+services:
+  kimai:
+    image: lscr.io/linuxserver/kimai:2.72.0-ls214
+    container_name: kimai
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      APP_SECRET: ${APP_SECRET}
+      DATABASE_URL: ${DATABASE_URL}
+      TRUSTED_HOSTS: ${TRUSTED_HOSTS}
+    ports:
+      - "127.0.0.1:9366:80"
+    volumes:
+      - podme-kimai-config:/config
+volumes:
+  podme-kimai-config:

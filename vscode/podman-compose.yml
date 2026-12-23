@@ -1,0 +1,16 @@
+name: vscode
+services:
+  vscode:
+    image: lscr.io/linuxserver/vscode:1.145.3-ls33
+    container_name: vscode
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9443:3000"
+    volumes:
+      - podme-vscode-config:/config
+volumes:
+  podme-vscode-config:

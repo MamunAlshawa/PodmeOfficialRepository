@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[FreeCAD] is a general-purpose parametric 3D computer-aided design (CAD) modeler and a building information modeling…",
+  "Port": "9341",
+  "Website": "https://www.freecad.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/freecad:1.1.4-ls159",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

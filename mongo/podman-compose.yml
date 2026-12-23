@@ -1,0 +1,16 @@
+name: mongo
+services:
+  mongo:
+    image: docker.io/library/mongo:8.0.40-noble
+    container_name: mongo
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+    volumes:
+      - podme-mongo-db:/data/db
+volumes:
+  podme-mongo-db:

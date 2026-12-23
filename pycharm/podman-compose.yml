@@ -1,0 +1,16 @@
+name: pycharm
+services:
+  pycharm:
+    image: lscr.io/linuxserver/pycharm:2026.3-ls62
+    container_name: pycharm
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9410:3000"
+    volumes:
+      - podme-pycharm-config:/config
+volumes:
+  podme-pycharm-config:

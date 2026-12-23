@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[RetroArch] is a frontend for emulators, game engines and media players.",
+  "Port": "9418",
+  "Website": "https://retroarch.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/retroarch:1.22.2ppa1.1-1ubuntu24.04.1-ls98",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

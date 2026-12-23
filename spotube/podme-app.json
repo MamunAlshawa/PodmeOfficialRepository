@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Spotube] is an open source, cross-platform Spotify client compatible across multiple platforms utilizing Spotify's…",
+  "Port": "9429",
+  "Website": "https://spotube.krtirtho.dev/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/spotube:v6.0.0-ls29",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

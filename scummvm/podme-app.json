@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[ScummVM] is a program which allows you to run certain classic graphical adventure and role-playing games, provided…",
+  "Port": "9421",
+  "Website": "https://www.scummvm.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/scummvm:v2026.4.0-ls41",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

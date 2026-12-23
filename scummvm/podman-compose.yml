@@ -1,0 +1,16 @@
+name: scummvm
+services:
+  scummvm:
+    image: lscr.io/linuxserver/scummvm:v2026.4.0-ls41
+    container_name: scummvm
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9421:3000"
+    volumes:
+      - podme-scummvm-config:/config
+volumes:
+  podme-scummvm-config:

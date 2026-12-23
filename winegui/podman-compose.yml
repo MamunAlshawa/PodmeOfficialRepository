@@ -1,0 +1,16 @@
+name: winegui
+services:
+  winegui:
+    image: lscr.io/linuxserver/winegui:v4.5.2-ls40
+    container_name: winegui
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9451:3000"
+    volumes:
+      - podme-winegui-config:/config
+volumes:
+  podme-winegui-config:

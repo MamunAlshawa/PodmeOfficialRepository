@@ -1,0 +1,16 @@
+name: bitcoin-knots
+services:
+  bitcoin-knots:
+    image: lscr.io/linuxserver/bitcoin-knots:29.5knots20260508-resolute2-ls6
+    container_name: bitcoin-knots
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9309:3000"
+    volumes:
+      - podme-bitcoin-knots-config:/config
+volumes:
+  podme-bitcoin-knots-config:

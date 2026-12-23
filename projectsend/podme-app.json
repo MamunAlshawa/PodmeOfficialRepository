@@ -1,0 +1,32 @@
+{
+  "Version": "0.0.1",
+  "Description": "projectsend is a self-hosted application that lets you upload files and assign them to specific clients that you…",
+  "AppNotes": "# ProjectSend\n\nPodme creates the ProjectSend database in the shared MariaDB service and\nfinishes the installer with an admin account.\n\n- **Admin user:** `admin`\n- **Admin email:** `admin@example.com`\n- **Admin password:** open **Credentials** for ProjectSend.\n",
+  "Port": "9408",
+  "Website": "http://www.projectsend.org",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/projectsend:r2098-ls8",
+  "Mounts": [
+    {
+      "Target": "/data",
+      "Label": "Data folder",
+      "Description": "Where to store files to share.",
+      "Required": true
+    }
+  ],
+  "Requires": [
+    "mariadb"
+  ],
+  "Env": {
+    "DB_DATABASE": "@stack:mariadb.database",
+    "DB_HOST": "@stack:mariadb.host",
+    "DB_PASSWORD": "@stack:mariadb.password",
+    "DB_PORT": "@stack:mariadb.port",
+    "DB_USERNAME": "@stack:mariadb.user",
+    "PGID": "1000",
+    "PROJECTSEND_ADMIN_PASSWORD": "@generate:password",
+    "PROJECTSEND_ENCRYPTION_KEY": "@generate:base64-raw-32",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

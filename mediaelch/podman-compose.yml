@@ -1,0 +1,16 @@
+name: mediaelch
+services:
+  mediaelch:
+    image: lscr.io/linuxserver/mediaelch:v2.12.0-ls156
+    container_name: mediaelch
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9380:3000"
+    volumes:
+      - podme-mediaelch-config:/config
+volumes:
+  podme-mediaelch-config:

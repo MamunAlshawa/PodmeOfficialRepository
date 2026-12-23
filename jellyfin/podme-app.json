@@ -1,0 +1,22 @@
+{
+  "Version": "0.0.1",
+  "Description": "jellyfin is a Free Software Media System that puts you in control of managing and streaming your media.",
+  "Port": "9102",
+  "Website": "https://github.com/jellyfin/jellyfin",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/jellyfin:12.4ubu2604-ls61",
+  "Mounts": [
+    {
+      "Target": "/media",
+      "Label": "Media folder",
+      "Description": "Movies, shows, music and photos",
+      "ReadOnly": true,
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

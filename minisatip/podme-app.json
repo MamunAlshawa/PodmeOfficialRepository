@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "minisatip is a multi-threaded satip server version 1.2 that runs under Linux and it was tested with DVB-S, DVB-S2,…",
+  "Port": "9383",
+  "Website": "https://github.com/catalinii/minisatip",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/minisatip:v2.0.197-ls746",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

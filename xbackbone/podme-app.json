@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "xbackbone is a simple, self-hosted, lightweight PHP file manager that support the instant sharing tool ShareX and…",
+  "Port": "9454",
+  "Website": "https://github.com/SergiX44/XBackBone",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/xbackbone:3.8.2-ls249",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

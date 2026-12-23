@@ -1,0 +1,16 @@
+name: tautulli
+services:
+  tautulli:
+    image: lscr.io/linuxserver/tautulli:v2.19.1-ls253
+    container_name: tautulli
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9108:8181"
+    volumes:
+      - podme-tautulli-config:/config
+volumes:
+  podme-tautulli-config:

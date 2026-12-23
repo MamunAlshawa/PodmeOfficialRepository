@@ -1,0 +1,16 @@
+name: helium
+services:
+  helium:
+    image: lscr.io/linuxserver/helium:0.21.3.1-ls61
+    container_name: helium
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9353:3000"
+    volumes:
+      - podme-helium-config:/config
+volumes:
+  podme-helium-config:

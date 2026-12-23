@@ -1,0 +1,16 @@
+name: swag
+services:
+  swag:
+    image: lscr.io/linuxserver/swag:5.10.0-ls500
+    container_name: swag
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9432:443"
+    volumes:
+      - podme-swag-config:/config
+volumes:
+  podme-swag-config:

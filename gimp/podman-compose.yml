@@ -1,0 +1,16 @@
+name: gimp
+services:
+  gimp:
+    image: lscr.io/linuxserver/gimp:cfec26e3-ls156
+    container_name: gimp
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9343:3000"
+    volumes:
+      - podme-gimp-config:/config
+volumes:
+  podme-gimp-config:

@@ -1,0 +1,16 @@
+name: ferdium
+services:
+  ferdium:
+    image: lscr.io/linuxserver/ferdium:v7.2.3-ls167
+    container_name: ferdium
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9335:3000"
+    volumes:
+      - podme-ferdium-config:/config
+volumes:
+  podme-ferdium-config:

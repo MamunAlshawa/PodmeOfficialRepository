@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[RPCS3] is a multi-platform open-source Sony PlayStation 3 emulator and debugger written in C++ for Windows, Linux,…",
+  "Port": "9419",
+  "Website": "https://rpcs3.net/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/rpcs3:build-fb6737b1c8306ceeccb53b7fa051acfc9e641cd7-ls13",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

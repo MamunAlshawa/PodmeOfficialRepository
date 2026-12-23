@@ -1,0 +1,16 @@
+name: lollypop
+services:
+  lollypop:
+    image: lscr.io/linuxserver/lollypop:1.4.45-r1-ls88
+    container_name: lollypop
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9375:3000"
+    volumes:
+      - podme-lollypop-config:/config
+volumes:
+  podme-lollypop-config:

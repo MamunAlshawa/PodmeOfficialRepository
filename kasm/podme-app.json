@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "kasm Workspaces is a docker container streaming platform for delivering browser-based access to desktops,…",
+  "Port": "9362",
+  "Website": "https://www.kasmweb.com/?utm_campaign=LinuxServer\u0026utm_source=listing",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/kasm:1.19.0-ls158",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

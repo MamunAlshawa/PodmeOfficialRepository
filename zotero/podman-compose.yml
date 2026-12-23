@@ -1,0 +1,16 @@
+name: zotero
+services:
+  zotero:
+    image: lscr.io/linuxserver/zotero:10.0.8-ls159
+    container_name: zotero
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9459:3000"
+    volumes:
+      - podme-zotero-config:/config
+volumes:
+  podme-zotero-config:

@@ -1,0 +1,16 @@
+name: dosbox-staging
+services:
+  dosbox-staging:
+    image: lscr.io/linuxserver/dosbox-staging:v0.83.1-ls51
+    container_name: dosbox-staging
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9330:3000"
+    volumes:
+      - podme-dosbox-staging-config:/config
+volumes:
+  podme-dosbox-staging-config:

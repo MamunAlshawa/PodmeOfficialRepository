@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Opera] is a multi-platform web browser developed by its namesake company Opera.",
+  "Port": "9397",
+  "Website": "https://www.opera.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/opera:140.0.6074.18-ls304",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

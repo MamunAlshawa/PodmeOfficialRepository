@@ -1,0 +1,20 @@
+{
+  "Version": "0.0.1",
+  "Description": "apprise-api Takes advantage of [Apprise](https://github.com/caronc/apprise) through your network with a…",
+  "Port": "9302",
+  "Website": "https://github.com/caronc/apprise-api",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/apprise-api:v2.1.0-ls270",
+  "Mounts": [
+    {
+      "Target": "/attachments",
+      "Label": "Attachments folder",
+      "Description": "Temporary storage for attachments when sent with notifications."
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

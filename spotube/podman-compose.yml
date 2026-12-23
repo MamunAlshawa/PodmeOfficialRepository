@@ -1,0 +1,16 @@
+name: spotube
+services:
+  spotube:
+    image: lscr.io/linuxserver/spotube:v6.0.0-ls29
+    container_name: spotube
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9429:3000"
+    volumes:
+      - podme-spotube-config:/config
+volumes:
+  podme-spotube-config:

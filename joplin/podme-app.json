@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Joplin] is a free, open source note taking and to-do application, which can handle a large number of notes…",
+  "Port": "9360",
+  "Website": "https://joplinapp.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/joplin:v3.7.22-ls76",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

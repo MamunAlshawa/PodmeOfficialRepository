@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Wolfenstein: Blade of Agony] is a story-driven WWII shooter inspired by Wolfenstein and Doom.",
+  "Port": "9310",
+  "Website": "https://boa.realm667.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/blade-of-agony:v3.1-ls29",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

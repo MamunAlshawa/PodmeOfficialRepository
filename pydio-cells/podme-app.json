@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "pydio-cells is the nextgen file sharing platform for organizations.",
+  "Port": "9411",
+  "Website": "https://pydio.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/pydio-cells:v5.1.1-ls218",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

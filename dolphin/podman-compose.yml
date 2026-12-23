@@ -1,0 +1,16 @@
+name: dolphin
+services:
+  dolphin:
+    image: lscr.io/linuxserver/dolphin:2609b-ls90
+    container_name: dolphin
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9329:3000"
+    volumes:
+      - podme-dolphin-config:/config
+volumes:
+  podme-dolphin-config:

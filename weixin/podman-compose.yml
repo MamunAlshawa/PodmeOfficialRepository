@@ -1,0 +1,16 @@
+name: weixin
+services:
+  weixin:
+    image: lscr.io/linuxserver/weixin:80cf79b7-ls53
+    container_name: weixin
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9449:3000"
+    volumes:
+      - podme-weixin-config:/config
+volumes:
+  podme-weixin-config:

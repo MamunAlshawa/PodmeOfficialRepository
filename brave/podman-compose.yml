@@ -1,0 +1,16 @@
+name: brave
+services:
+  brave:
+    image: lscr.io/linuxserver/brave:1.99.57-ls146
+    container_name: brave
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9314:3000"
+    volumes:
+      - podme-brave-config:/config
+volumes:
+  podme-brave-config:

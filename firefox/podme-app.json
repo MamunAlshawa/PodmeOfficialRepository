@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Firefox] Browser, also known as Mozilla Firefox or simply Firefox, is a free and open-source web browser developed…",
+  "Port": "9337",
+  "Website": "https://www.mozilla.org/en-US/firefox/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/firefox:1160.0build1-1xtradeb1.2404.1-ls137",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

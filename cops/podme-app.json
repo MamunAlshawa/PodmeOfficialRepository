@@ -1,0 +1,22 @@
+{
+  "Version": "0.0.1",
+  "Description": "cops by Sébastien Lucas, now maintained by MikesPub, stands for Calibre OPDS (and HTML) Php Server.",
+  "Port": "9321",
+  "Website": "https://github.com/mikespub-org/seblucas-cops",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/cops:4.6.1-ls20",
+  "Mounts": [
+    {
+      "Target": "/books",
+      "Label": "Books folder",
+      "Description": "Calibre metadata.db location.",
+      "ReadOnly": true,
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

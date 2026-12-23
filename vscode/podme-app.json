@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[VS Code] is an integrated development environment developed by Microsoft.",
+  "Port": "9443",
+  "Website": "https://code.visualstudio.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/vscode:1.145.3-ls33",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

@@ -1,0 +1,16 @@
+name: hishtory-server
+services:
+  hishtory-server:
+    image: lscr.io/linuxserver/hishtory-server:v0.335-ls167
+    container_name: hishtory-server
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9354:8080"
+    volumes:
+      - podme-hishtory-server-config:/config
+volumes:
+  podme-hishtory-server-config:

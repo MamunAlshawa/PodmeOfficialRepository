@@ -1,0 +1,22 @@
+{
+  "Version": "0.0.1",
+  "Description": "[AudioSilo] is a self-hosted audiobook server.",
+  "Port": "9114",
+  "Website": "https://audiosilo.app",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/audiosilo:v2.6.0-ls14",
+  "Mounts": [
+    {
+      "Target": "/audiobooks",
+      "Label": "Audiobooks folder",
+      "Description": "Audiobooks location, read-only (the server never writes to your books). Add it as a library in the admin console.",
+      "ReadOnly": true,
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

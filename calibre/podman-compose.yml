@@ -1,0 +1,16 @@
+name: calibre
+services:
+  calibre:
+    image: lscr.io/linuxserver/calibre:v9.18.0-ls432
+    container_name: calibre
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9315:8080"
+    volumes:
+      - podme-calibre-config:/config
+volumes:
+  podme-calibre-config:

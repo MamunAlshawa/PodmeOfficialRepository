@@ -1,0 +1,21 @@
+{
+  "Version": "0.0.1",
+  "Description": "deluge is a lightweight, Free Software, cross-platform BitTorrent client.",
+  "Port": "9113",
+  "Website": "http://deluge-torrent.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/deluge:2.2.0-ls388",
+  "Mounts": [
+    {
+      "Target": "/downloads",
+      "Label": "Downloads folder",
+      "Description": "torrent download directory",
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

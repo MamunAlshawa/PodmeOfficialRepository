@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Kdenlive] is a powerful free and open source cross-platform video editing program made by the KDE community.",
+  "Port": "9363",
+  "Website": "https://kdenlive.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/kdenlive:26.08.3-1-ls233",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

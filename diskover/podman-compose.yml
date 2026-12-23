@@ -1,0 +1,16 @@
+name: diskover
+services:
+  diskover:
+    image: lscr.io/linuxserver/diskover:v2.3.5-ls252
+    container_name: diskover
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9326:80"
+    volumes:
+      - podme-diskover-config:/config
+volumes:
+  podme-diskover-config:

@@ -1,0 +1,16 @@
+name: dogwalk
+services:
+  dogwalk:
+    image: lscr.io/linuxserver/dogwalk:2508f138-ls60
+    container_name: dogwalk
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9327:3000"
+    volumes:
+      - podme-dogwalk-config:/config
+volumes:
+  podme-dogwalk-config:

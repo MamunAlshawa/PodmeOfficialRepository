@@ -1,0 +1,16 @@
+name: blender
+services:
+  blender:
+    image: lscr.io/linuxserver/blender:5.3.0-ls247
+    container_name: blender
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9311:3000"
+    volumes:
+      - podme-blender-config:/config
+volumes:
+  podme-blender-config:

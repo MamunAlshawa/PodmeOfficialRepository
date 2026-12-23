@@ -1,0 +1,16 @@
+name: webstation
+services:
+  webstation:
+    image: lscr.io/linuxserver/webstation:dbdfe410-ls47
+    container_name: webstation
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9447:3000"
+    volumes:
+      - podme-webstation-config:/config
+volumes:
+  podme-webstation-config:

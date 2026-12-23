@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "prowlarr is a indexer manager/proxy built on the popular arr .net/reactjs base stack to integrate with your various…",
+  "Port": "9107",
+  "Website": "https://github.com/Prowlarr/Prowlarr",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/prowlarr:3.1.0.5799-ls170",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

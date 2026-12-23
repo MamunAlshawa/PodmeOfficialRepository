@@ -1,0 +1,16 @@
+name: keepassxc
+services:
+  keepassxc:
+    image: lscr.io/linuxserver/keepassxc:2.7.12-r1-ls136
+    container_name: keepassxc
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9364:3000"
+    volumes:
+      - podme-keepassxc-config:/config
+volumes:
+  podme-keepassxc-config:

@@ -1,0 +1,16 @@
+name: telegram
+services:
+  telegram:
+    image: lscr.io/linuxserver/telegram:7.4.4-ls92
+    container_name: telegram
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9435:3000"
+    volumes:
+      - podme-telegram-config:/config
+volumes:
+  podme-telegram-config:

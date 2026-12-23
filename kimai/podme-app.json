@@ -1,0 +1,19 @@
+{
+  "Version": "0.0.1",
+  "Description": "kimai is a professional grade time-tracking application, free and open-source.",
+  "Port": "9366",
+  "Website": "https://kimai.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/kimai:2.72.0-ls214",
+  "Requires": [
+    "mariadb"
+  ],
+  "Env": {
+    "APP_SECRET": "@generate:hex64",
+    "DATABASE_URL": "@stack:mariadb.url",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TRUSTED_HOSTS": "@domain",
+    "TZ": "Etc/UTC"
+  }
+}

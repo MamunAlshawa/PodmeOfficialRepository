@@ -1,0 +1,16 @@
+name: signal
+services:
+  signal:
+    image: lscr.io/linuxserver/signal:8.35.0-ls105
+    container_name: signal
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9426:3000"
+    volumes:
+      - podme-signal-config:/config
+volumes:
+  podme-signal-config:

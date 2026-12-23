@@ -1,0 +1,23 @@
+name: bookstack
+services:
+  bookstack:
+    image: lscr.io/linuxserver/bookstack:v26.09.3-ls298
+    container_name: bookstack
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      APP_KEY: ${APP_KEY}
+      APP_URL: ${APP_URL}
+      DB_DATABASE: ${DB_DATABASE}
+      DB_HOST: ${DB_HOST}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_PORT: ${DB_PORT}
+      DB_USERNAME: ${DB_USERNAME}
+    ports:
+      - "127.0.0.1:9313:80"
+    volumes:
+      - podme-bookstack-config:/config
+volumes:
+  podme-bookstack-config:

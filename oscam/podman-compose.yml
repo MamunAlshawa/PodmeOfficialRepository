@@ -1,0 +1,16 @@
+name: oscam
+services:
+  oscam:
+    image: lscr.io/linuxserver/oscam:11989-ls31
+    container_name: oscam
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9399:8888"
+    volumes:
+      - podme-oscam-config:/config
+volumes:
+  podme-oscam-config:

@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Signal] is a messaging app with privacy at its core.",
+  "Port": "9426",
+  "Website": "https://signal.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/signal:8.35.0-ls105",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

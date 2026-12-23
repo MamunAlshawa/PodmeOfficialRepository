@@ -1,0 +1,16 @@
+name: boinc
+services:
+  boinc:
+    image: lscr.io/linuxserver/boinc:8.2.8dfsg202512070716ubuntu24.04.1-ls142
+    container_name: boinc
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9312:8080"
+    volumes:
+      - podme-boinc-config:/config
+volumes:
+  podme-boinc-config:

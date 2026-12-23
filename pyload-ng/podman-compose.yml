@@ -1,0 +1,16 @@
+name: pyload-ng
+services:
+  pyload-ng:
+    image: lscr.io/linuxserver/pyload-ng:0.5.0b3.dev102-ls263
+    container_name: pyload-ng
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9412:8000"
+    volumes:
+      - podme-pyload-ng-config:/config
+volumes:
+  podme-pyload-ng-config:

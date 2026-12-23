@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "nginx is an HTTP web server, reverse proxy, content cache, load balancer, TCP/UDP proxy server, and mail proxy server.",
+  "Port": "9390",
+  "Website": "https://nginx.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/nginx:1.30.6-r0-ls384",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Zotero] is a free, easy-to-use tool to help you collect, organize, annotate, cite, and share research.",
+  "Port": "9459",
+  "Website": "https://www.zotero.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/zotero:10.0.8-ls159",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "SWAG - Secure Web Application Gateway (formerly known as letsencrypt, no relation to Let's Encrypt™) sets up an…",
+  "Port": "9432",
+  "Website": "https://linuxserver.io",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/swag:5.10.0-ls500",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

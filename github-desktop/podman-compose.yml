@@ -1,0 +1,16 @@
+name: github-desktop
+services:
+  github-desktop:
+    image: lscr.io/linuxserver/github-desktop:release-3.4.13-linux1-ls228
+    container_name: github-desktop
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9344:3000"
+    volumes:
+      - podme-github-desktop-config:/config
+volumes:
+  podme-github-desktop-config:

@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Pidgin] is a chat program which lets you log into accounts on multiple chat networks simultaneously.",
+  "Port": "9404",
+  "Website": "https://pidgin.im/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/pidgin:2.14.14-r0-ls277",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

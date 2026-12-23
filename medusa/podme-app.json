@@ -1,0 +1,27 @@
+{
+  "Version": "0.0.1",
+  "Description": "medusa is an automatic Video Library Manager for TV Shows.",
+  "Port": "9381",
+  "Website": "https://pymedusa.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/medusa:v1.0.27-ls298",
+  "Mounts": [
+    {
+      "Target": "/downloads",
+      "Label": "Downloads folder",
+      "Description": "Download location",
+      "Required": true
+    },
+    {
+      "Target": "/tv",
+      "Label": "TV library",
+      "Description": "TV Shows location",
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

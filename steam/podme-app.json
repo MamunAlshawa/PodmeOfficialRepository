@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Steam] is the ultimate destination for playing, discussing, and creating games.",
+  "Port": "9431",
+  "Website": "https://store.steampowered.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/steam:0007b177-ls48",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

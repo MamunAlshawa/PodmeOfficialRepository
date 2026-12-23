@@ -1,0 +1,27 @@
+{
+  "Version": "0.0.1",
+  "Description": "lazylibrarian is a program to follow authors and grab metadata for all your digital reading needs.",
+  "Port": "9368",
+  "Website": "https://lazylibrarian.gitlab.io/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/lazylibrarian:c7d6bc6b-ls400",
+  "Mounts": [
+    {
+      "Target": "/downloads",
+      "Label": "Downloads folder",
+      "Description": "Download location",
+      "Required": true
+    },
+    {
+      "Target": "/books",
+      "Label": "Books folder",
+      "Description": "Books location",
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

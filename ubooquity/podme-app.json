@@ -1,0 +1,35 @@
+{
+  "Version": "0.0.1",
+  "Description": "ubooquity is a free, lightweight and easy-to-use home server for your comics and ebooks.",
+  "Port": "9438",
+  "Website": "https://vaemendis.net/ubooquity/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/ubooquity:3.1.0-ls99",
+  "Mounts": [
+    {
+      "Target": "/books",
+      "Label": "Books folder",
+      "Description": "Location of books.",
+      "ReadOnly": true,
+      "Required": true
+    },
+    {
+      "Target": "/comics",
+      "Label": "Comics folder",
+      "Description": "Location of comics.",
+      "ReadOnly": true,
+      "Required": true
+    },
+    {
+      "Target": "/files",
+      "Label": "Raw files folder",
+      "Description": "Location of raw files.",
+      "ReadOnly": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

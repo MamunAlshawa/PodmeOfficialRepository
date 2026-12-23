@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Github Desktop] is an open source Electron-based GitHub app.",
+  "Port": "9344",
+  "Website": "https://desktop.github.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/github-desktop:release-3.4.13-linux1-ls228",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "Version": "0.0.1",
+  "Description": "mstream is a personal music streaming server.",
+  "Port": "9116",
+  "Website": "https://mstream.io/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/mstream:v6.35.0-ls48",
+  "Mounts": [
+    {
+      "Target": "/music",
+      "Label": "Music library",
+      "Description": "Music location",
+      "ReadOnly": true,
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

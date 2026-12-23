@@ -1,0 +1,19 @@
+name: your-spotify
+services:
+  your-spotify:
+    image: lscr.io/linuxserver/your_spotify:1.20.0-ls172
+    container_name: your-spotify
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      APP_URL: ${APP_URL}
+      CORS: ${CORS}
+      MONGO_ENDPOINT: ${MONGO_ENDPOINT}
+    ports:
+      - "127.0.0.1:9457:80"
+    volumes:
+      - podme-your-spotify-config:/config
+volumes:
+  podme-your-spotify-config:

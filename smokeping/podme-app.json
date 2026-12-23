@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "smokeping keeps track of your network latency.",
+  "Port": "9427",
+  "Website": "https://oss.oetiker.ch/smokeping/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/smokeping:2.9.0-r0-ls190",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

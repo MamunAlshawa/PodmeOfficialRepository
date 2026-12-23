@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "thelounge (a fork of shoutIRC) is a web IRC client that you host on your own server.",
+  "Port": "9436",
+  "Website": "https://thelounge.github.io/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/thelounge:v4.5.2-ls235",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

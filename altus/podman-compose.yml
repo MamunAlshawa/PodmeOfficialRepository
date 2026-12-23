@@ -1,0 +1,16 @@
+name: altus
+services:
+  altus:
+    image: lscr.io/linuxserver/altus:5.8.2-ls162
+    container_name: altus
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9301:3000"
+    volumes:
+      - podme-altus-config:/config
+volumes:
+  podme-altus-config:

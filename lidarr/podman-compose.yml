@@ -1,0 +1,16 @@
+name: lidarr
+services:
+  lidarr:
+    image: lscr.io/linuxserver/lidarr:3.1.6.5079-ls50
+    container_name: lidarr
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9105:8686"
+    volumes:
+      - podme-lidarr-config:/config
+volumes:
+  podme-lidarr-config:

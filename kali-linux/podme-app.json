@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "kali-linux - is an Advanced Penetration Testing Linux distribution used for Penetration Testing, Ethical Hacking and…",
+  "Port": "9361",
+  "Website": "https://github.com/linuxserver/docker-kali-linux",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/kali-linux:e9bd8cdf-ls139",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Sealskin] is a self-hosted browser isolation and remote application streaming platform.",
+  "Port": "9422",
+  "Website": "https://github.com/selkies-project/sealskin/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/sealskin:0.4.2-ls70",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

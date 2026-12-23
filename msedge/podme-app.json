@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Microsoft Edge] is a cross-platform web browser developed by Microsoft and based on Chromium.",
+  "Port": "9385",
+  "Website": "https://www.microsoft.com/edge",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/msedge:157.0.4341.60-1-ls217",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

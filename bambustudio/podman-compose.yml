@@ -1,0 +1,16 @@
+name: bambustudio
+services:
+  bambustudio:
+    image: lscr.io/linuxserver/bambustudio:v02.09.01.70-ls179
+    container_name: bambustudio
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9307:3000"
+    volumes:
+      - podme-bambustudio-config:/config
+volumes:
+  podme-bambustudio-config:

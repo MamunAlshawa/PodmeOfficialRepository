@@ -1,0 +1,21 @@
+{
+  "Version": "0.0.1",
+  "Description": "[MAME] is a free and open-source emulator designed to emulate the hardware of arcade games, video game consoles, old…",
+  "Port": "9377",
+  "Website": "https://www.mamedev.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/mame:0.289dfsg1-0-ls82",
+  "Mounts": [
+    {
+      "Target": "/mame",
+      "Label": "MAME folder",
+      "Description": "MAME directory containing artwork, roms, and assets.",
+      "ReadOnly": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

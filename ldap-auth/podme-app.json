@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "ldap-auth software is for authenticating users who request protected resources from servers proxied by nginx.",
+  "Port": "9369",
+  "Website": "https://github.com/nginxinc/nginx-ldap-auth",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/ldap-auth:3.4.8-ls15",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

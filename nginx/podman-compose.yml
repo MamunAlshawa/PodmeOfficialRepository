@@ -1,0 +1,16 @@
+name: nginx
+services:
+  nginx:
+    image: lscr.io/linuxserver/nginx:1.30.6-r0-ls384
+    container_name: nginx
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9390:80"
+    volumes:
+      - podme-nginx-config:/config
+volumes:
+  podme-nginx-config:

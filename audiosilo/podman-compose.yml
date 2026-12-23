@@ -1,0 +1,16 @@
+name: audiosilo
+services:
+  audiosilo:
+    image: lscr.io/linuxserver/audiosilo:v2.6.0-ls14
+    container_name: audiosilo
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9114:8080"
+    volumes:
+      - podme-audiosilo-config:/config
+volumes:
+  podme-audiosilo-config:

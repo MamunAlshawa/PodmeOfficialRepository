@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "ombi allows you to host your own Plex Request and user management system.",
+  "Port": "9109",
+  "Website": "https://ombi.io",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/ombi:v4.53.10-ls278",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

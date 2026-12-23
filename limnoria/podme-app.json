@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "limnoria A robust, full-featured, and user/programmer-friendly Python IRC bot, with many existing plugins.",
+  "Port": "9373",
+  "Website": "https://github.com/ProgVal/limnoria",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/limnoria:2026.10.4-ls279",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

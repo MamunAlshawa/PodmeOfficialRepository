@@ -1,0 +1,16 @@
+name: airsonic-advanced
+services:
+  airsonic-advanced:
+    image: lscr.io/linuxserver/airsonic-advanced:11.1.4-ls199
+    container_name: airsonic-advanced
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9115:4040"
+    volumes:
+      - podme-airsonic-advanced-config:/config
+volumes:
+  podme-airsonic-advanced-config:

@@ -1,0 +1,16 @@
+name: openshot
+services:
+  openshot:
+    image: lscr.io/linuxserver/openshot:4.1.1dfsg21883202611021623ubuntu26.04.1-ls98
+    container_name: openshot
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9396:3000"
+    volumes:
+      - podme-openshot-config:/config
+volumes:
+  podme-openshot-config:

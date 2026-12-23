@@ -1,0 +1,16 @@
+name: shotcut
+services:
+  shotcut:
+    image: lscr.io/linuxserver/shotcut:v26.11.15-ls151
+    container_name: shotcut
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9424:3000"
+    volumes:
+      - podme-shotcut-config:/config
+volumes:
+  podme-shotcut-config:

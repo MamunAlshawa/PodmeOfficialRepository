@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "babybuddy is a buddy for babies!",
+  "Port": "9306",
+  "Website": "https://github.com/babybuddy/babybuddy",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/babybuddy:v2.11.0-ls259",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

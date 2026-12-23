@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[The Brave browser] is a fast, private and secure web browser for PC, Mac and mobile.",
+  "Port": "9314",
+  "Website": "https://brave.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/brave:1.99.57-ls146",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

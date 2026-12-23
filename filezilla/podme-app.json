@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[FIleZilla] Client is a fast and reliable cross-platform FTP, FTPS and SFTP client with lots of useful features and…",
+  "Port": "9336",
+  "Website": "https://filezilla-project.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/filezilla:3.69.6-1-ls44",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

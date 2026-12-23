@@ -1,0 +1,16 @@
+name: sabnzbd
+services:
+  sabnzbd:
+    image: lscr.io/linuxserver/sabnzbd:5.1.3-ls283
+    container_name: sabnzbd
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9111:8080"
+    volumes:
+      - podme-sabnzbd-config:/config
+volumes:
+  podme-sabnzbd-config:

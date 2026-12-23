@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[IntelliJ IDEA] helps you write code faster with tools that eliminate tedious tasks and let you focus on what…",
+  "Port": "9358",
+  "Website": "https://www.jetbrains.com/idea/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/intellij-idea:2026.3-ls43",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

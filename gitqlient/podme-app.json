@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[GitQlient] is a multi-platform Git client originally forked from QGit.",
+  "Port": "9345",
+  "Website": "https://github.com/francescmm/GitQlient",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/gitqlient:v1.6.3-ls157",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

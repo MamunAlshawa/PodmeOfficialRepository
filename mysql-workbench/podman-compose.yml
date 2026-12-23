@@ -1,0 +1,16 @@
+name: mysql-workbench
+services:
+  mysql-workbench:
+    image: lscr.io/linuxserver/mysql-workbench:8.0.47-ls90
+    container_name: mysql-workbench
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9388:3000"
+    volumes:
+      - podme-mysql-workbench-config:/config
+volumes:
+  podme-mysql-workbench-config:

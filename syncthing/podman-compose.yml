@@ -1,0 +1,16 @@
+name: syncthing
+services:
+  syncthing:
+    image: lscr.io/linuxserver/syncthing:v2.1.7-ls237
+    container_name: syncthing
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9434:8384"
+    volumes:
+      - podme-syncthing-config:/config
+volumes:
+  podme-syncthing-config:

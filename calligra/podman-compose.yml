@@ -1,0 +1,16 @@
+name: calligra
+services:
+  calligra:
+    image: lscr.io/linuxserver/calligra:3.2.1-ls138
+    container_name: calligra
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9316:3000"
+    volumes:
+      - podme-calligra-config:/config
+volumes:
+  podme-calligra-config:

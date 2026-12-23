@@ -1,0 +1,16 @@
+name: jellyfin
+services:
+  jellyfin:
+    image: lscr.io/linuxserver/jellyfin:12.4ubu2604-ls61
+    container_name: jellyfin
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9102:8096"
+    volumes:
+      - podme-jellyfin-config:/config
+volumes:
+  podme-jellyfin-config:

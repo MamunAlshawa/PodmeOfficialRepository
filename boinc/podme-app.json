@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[BOINC] is a platform for high-throughput computing on a large scale (thousands or millions of computers).",
+  "Port": "9312",
+  "Website": "https://boinc.berkeley.edu/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/boinc:8.2.8dfsg202512070716ubuntu24.04.1-ls142",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

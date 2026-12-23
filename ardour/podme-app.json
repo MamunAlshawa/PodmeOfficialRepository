@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Ardour] is an open source, collaborative effort of a worldwide team including musicians, programmers, and…",
+  "Port": "9303",
+  "Website": "https://ardour.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/ardour:2026-11-13-ls120",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

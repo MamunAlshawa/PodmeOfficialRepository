@@ -1,0 +1,16 @@
+name: filezilla
+services:
+  filezilla:
+    image: lscr.io/linuxserver/filezilla:3.69.6-1-ls44
+    container_name: filezilla
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9336:3000"
+    volumes:
+      - podme-filezilla-config:/config
+volumes:
+  podme-filezilla-config:

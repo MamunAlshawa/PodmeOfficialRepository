@@ -1,0 +1,31 @@
+{
+  "Version": "0.0.1",
+  "Description": "Linkwarden is a self-hosted, open-source collaborative bookmark manager to collect, read, annotate, and fully preserve what matters, all in one place.",
+  "Port": "9460",
+  "Website": "https://linkwarden.app/",
+  "Upstream": "linkwarden",
+  "UpstreamTag": "ghcr.io/linkwarden/linkwarden:v2.18.0",
+  "EnvFields": [
+    {
+      "Key": "ALLOW_PRIVATE_NETWORK_ACCESS",
+      "Label": "Allow private network access",
+      "Description": "Allow Linkwarden to archive URLs on private or LAN addresses.",
+      "Default": "false"
+    }
+  ],
+  "Requires": [
+    "meilisearch",
+    "postgres"
+  ],
+  "Env": {
+    "ALLOW_PRIVATE_NETWORK_ACCESS": "false",
+    "AUTH_SECRET": "@generate:hex64",
+    "AUTH_URL": "@url",
+    "DATABASE_URL": "@stack:postgres.url",
+    "MEILI_HOST": "@stack:meilisearch.url",
+    "MEILI_MASTER_KEY": "@stack:meilisearch.password",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

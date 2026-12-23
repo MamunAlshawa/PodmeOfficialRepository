@@ -1,0 +1,16 @@
+name: flycast
+services:
+  flycast:
+    image: lscr.io/linuxserver/flycast:v2.7-ls84
+    container_name: flycast
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9339:3000"
+    volumes:
+      - podme-flycast-config:/config
+volumes:
+  podme-flycast-config:

@@ -1,0 +1,16 @@
+name: xbackbone
+services:
+  xbackbone:
+    image: lscr.io/linuxserver/xbackbone:3.8.2-ls249
+    container_name: xbackbone
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9454:80"
+    volumes:
+      - podme-xbackbone-config:/config
+volumes:
+  podme-xbackbone-config:

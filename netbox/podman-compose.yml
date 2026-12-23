@@ -1,0 +1,29 @@
+name: netbox
+services:
+  netbox:
+    image: lscr.io/linuxserver/netbox:v4.7.5-ls392
+    container_name: netbox
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      ALLOWED_HOST: ${ALLOWED_HOST}
+      DB_HOST: ${DB_HOST}
+      DB_NAME: ${DB_NAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_PORT: ${DB_PORT}
+      DB_USER: ${DB_USER}
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_PORT: ${REDIS_PORT}
+      REDIS_USERNAME: ${REDIS_USERNAME}
+      SECRET_KEY: ${SECRET_KEY}
+      SUPERUSER_EMAIL: ${SUPERUSER_EMAIL}
+      SUPERUSER_PASSWORD: ${SUPERUSER_PASSWORD}
+    ports:
+      - "127.0.0.1:9389:8000"
+    volumes:
+      - podme-netbox-config:/config
+volumes:
+  podme-netbox-config:

@@ -1,0 +1,18 @@
+name: speedtest-tracker
+services:
+  speedtest-tracker:
+    image: lscr.io/linuxserver/speedtest-tracker:v1.15.1-ls181
+    container_name: speedtest-tracker
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      APP_KEY: ${APP_KEY}
+      APP_URL: ${APP_URL}
+    ports:
+      - "127.0.0.1:9428:80"
+    volumes:
+      - podme-speedtest-tracker-config:/config
+volumes:
+  podme-speedtest-tracker-config:

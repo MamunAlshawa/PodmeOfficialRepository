@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[DOGWALK] is Blender Studio's long awaited second game project, focused on creating a bite-sized interactive…",
+  "Port": "9327",
+  "Website": "https://studio.blender.org/projects/dogwalk/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/dogwalk:2508f138-ls60",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

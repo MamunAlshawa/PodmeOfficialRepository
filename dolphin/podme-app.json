@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Dolphin Emulator] lets you play GameCube and Wii games with various graphical enhancements and other features are…",
+  "Port": "9329",
+  "Website": "https://dolphin-emu.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/dolphin:2609b-ls90",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

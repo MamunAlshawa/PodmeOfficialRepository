@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[DB Browser for SQLite] is a high quality, visual, open source tool to create, design, and edit database files…",
+  "Port": "9430",
+  "Website": "https://sqlitebrowser.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/sqlitebrowser:3.13.1-r1-ls232",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

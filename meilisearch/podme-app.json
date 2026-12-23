@@ -1,0 +1,15 @@
+{
+  "Version": "0.0.1",
+  "Description": "Meilisearch is a search engine that provides fast, relevant search out of the box.",
+  "NoRoute": true,
+  "Port": "7700",
+  "Website": "https://www.meilisearch.com/",
+  "Upstream": "meilisearch",
+  "UpstreamTag": "docker.io/getmeili/meilisearch:v1.13.3",
+  "Env": {
+    "MEILI_MASTER_KEY": "@generate:password",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "Version": "0.0.1",
+  "Description": "airsonic-advanced is a free, web-based media streamer, providing ubiquitious access to your music.",
+  "Port": "9115",
+  "Website": "https://github.com/kagemomiji/airsonic-advanced",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/airsonic-advanced:11.1.4-ls199",
+  "Mounts": [
+    {
+      "Target": "/music",
+      "Label": "Music library",
+      "Description": "Location of music.",
+      "ReadOnly": true,
+      "Required": true
+    },
+    {
+      "Target": "/playlists",
+      "Label": "Playlists folder",
+      "Description": "Location for playlists to be saved to."
+    },
+    {
+      "Target": "/podcasts",
+      "Label": "Podcasts folder",
+      "Description": "Location of podcasts."
+    },
+    {
+      "Target": "/media",
+      "Label": "Media folder",
+      "Description": "Location of other media.",
+      "ReadOnly": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

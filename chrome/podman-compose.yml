@@ -1,0 +1,16 @@
+name: chrome
+services:
+  chrome:
+    image: lscr.io/linuxserver/chrome:157.0.8103.78-1-ls140
+    container_name: chrome
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9318:3000"
+    volumes:
+      - podme-chrome-config:/config
+volumes:
+  podme-chrome-config:

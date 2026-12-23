@@ -1,0 +1,15 @@
+{
+  "Version": "0.0.1",
+  "Description": "Redis is an in-memory data store used as a database, cache and message broker.",
+  "NoRoute": true,
+  "Port": "6379",
+  "Website": "https://redis.io/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "docker.io/library/redis:8.8.6-alpine",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "REDIS_PASSWORD": "@generate:password",
+    "TZ": "Etc/UTC"
+  }
+}

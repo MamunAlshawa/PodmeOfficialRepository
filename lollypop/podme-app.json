@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Lollypop] is a lightweight modern music player designed to work excellently on the GNOME desktop environment.",
+  "Port": "9375",
+  "Website": "https://wiki.gnome.org/Apps/Lollypop",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/lollypop:1.4.45-r1-ls88",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

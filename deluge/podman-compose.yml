@@ -1,0 +1,16 @@
+name: deluge
+services:
+  deluge:
+    image: lscr.io/linuxserver/deluge:2.2.0-ls388
+    container_name: deluge
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9113:8112"
+    volumes:
+      - podme-deluge-config:/config
+volumes:
+  podme-deluge-config:

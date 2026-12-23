@@ -1,0 +1,16 @@
+name: qdirstat
+services:
+  qdirstat:
+    image: lscr.io/linuxserver/qdirstat:2.0-ls250
+    container_name: qdirstat
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9413:3000"
+    volumes:
+      - podme-qdirstat-config:/config
+volumes:
+  podme-qdirstat-config:

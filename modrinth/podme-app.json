@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Modrinth App] is a unique, open source launcher that allows you to play your favorite mods, and keep them up to…",
+  "Port": "9384",
+  "Website": "https://modrinth.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/modrinth:v0.23.3-ls125",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

@@ -1,0 +1,16 @@
+name: pcsx2
+services:
+  pcsx2:
+    image: lscr.io/linuxserver/pcsx2:2.8.2-ls90
+    container_name: pcsx2
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9401:3000"
+    volumes:
+      - podme-pcsx2-config:/config
+volumes:
+  podme-pcsx2-config:

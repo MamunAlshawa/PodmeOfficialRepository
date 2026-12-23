@@ -1,0 +1,16 @@
+name: tvheadend
+services:
+  tvheadend:
+    image: lscr.io/linuxserver/tvheadend:8837853a-ls288
+    container_name: tvheadend
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9119:9981"
+    volumes:
+      - podme-tvheadend-config:/config
+volumes:
+  podme-tvheadend-config:

@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "wikijs A modern, lightweight and powerful wiki app built on NodeJS.",
+  "Port": "9450",
+  "Website": "https://github.com/Requarks/wiki",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/wikijs:v2.5.317-ls232",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

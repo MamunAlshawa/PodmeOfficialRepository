@@ -1,0 +1,16 @@
+name: handbrake
+services:
+  handbrake:
+    image: lscr.io/linuxserver/handbrake:1.11.2-ls52
+    container_name: handbrake
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9349:3000"
+    volumes:
+      - podme-handbrake-config:/config
+volumes:
+  podme-handbrake-config:

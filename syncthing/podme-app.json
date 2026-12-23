@@ -1,0 +1,21 @@
+{
+  "Version": "0.0.1",
+  "Description": "syncthing replaces proprietary sync and cloud services with something open, trustworthy and decentralized.",
+  "Port": "9434",
+  "Website": "https://syncthing.net",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/syncthing:v2.1.7-ls237",
+  "Mounts": [
+    {
+      "Target": "/data",
+      "Label": "Sync folder",
+      "Description": "Folder to sync with other devices",
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

@@ -1,0 +1,16 @@
+name: emby
+services:
+  emby:
+    image: lscr.io/linuxserver/emby:4.10.2.0-ls309
+    container_name: emby
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9101:8096"
+    volumes:
+      - podme-emby-config:/config
+volumes:
+  podme-emby-config:

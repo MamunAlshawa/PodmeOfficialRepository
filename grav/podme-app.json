@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "grav is a Fast, Simple, and Flexible, file-based Web-platform.",
+  "Port": "9346",
+  "Website": "https://github.com/getgrav/grav/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/grav:2.2.30-ls299",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

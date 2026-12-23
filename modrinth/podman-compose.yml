@@ -1,0 +1,16 @@
+name: modrinth
+services:
+  modrinth:
+    image: lscr.io/linuxserver/modrinth:v0.23.3-ls125
+    container_name: modrinth
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9384:3000"
+    volumes:
+      - podme-modrinth-config:/config
+volumes:
+  podme-modrinth-config:

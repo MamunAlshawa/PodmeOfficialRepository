@@ -1,0 +1,27 @@
+{
+  "Version": "0.0.1",
+  "Description": "lidarr is a music collection manager for Usenet and BitTorrent users.",
+  "Port": "9105",
+  "Website": "https://github.com/lidarr/Lidarr",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/lidarr:3.1.6.5079-ls50",
+  "Mounts": [
+    {
+      "Target": "/music",
+      "Label": "Music library",
+      "Description": "Music files (See note in Application setup).",
+      "Required": true
+    },
+    {
+      "Target": "/downloads",
+      "Label": "Downloads folder",
+      "Description": "Path to your download folder for music (See note in Application setup).",
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

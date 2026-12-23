@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Inkscape] is professional quality vector graphics software which runs on Linux, Mac OS X and Windows desktop computers.",
+  "Port": "9357",
+  "Website": "https://inkscape.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/inkscape:1.4.2-r8-ls109",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

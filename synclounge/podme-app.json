@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "synclounge is a third party tool that allows you to watch Plex in sync with your friends/family, wherever you are.",
+  "Port": "9433",
+  "Website": "https://github.com/samcm/synclounge",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/synclounge:5.2.35-ls183",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

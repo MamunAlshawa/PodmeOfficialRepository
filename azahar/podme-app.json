@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Azahar] is an open-source 3DS emulator based on Citra.",
+  "Port": "9305",
+  "Website": "https://azahar-emu.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/azahar:12126.2-1-ls50",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

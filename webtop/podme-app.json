@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "webtop - Alpine, Ubuntu, Fedora, and Arch based containers containing full desktop environments in officially…",
+  "Port": "9448",
+  "Website": "https://github.com/linuxserver/docker-webtop",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/webtop:2dc8aec0-ls326",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

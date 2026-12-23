@@ -1,0 +1,23 @@
+name: projectsend
+services:
+  projectsend:
+    image: lscr.io/linuxserver/projectsend:r2098-ls8
+    container_name: projectsend
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      DB_DATABASE: ${DB_DATABASE}
+      DB_HOST: ${DB_HOST}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_PORT: ${DB_PORT}
+      DB_USERNAME: ${DB_USERNAME}
+      PROJECTSEND_ADMIN_PASSWORD: ${PROJECTSEND_ADMIN_PASSWORD}
+      PROJECTSEND_ENCRYPTION_KEY: ${PROJECTSEND_ENCRYPTION_KEY}
+    ports:
+      - "127.0.0.1:9408:80"
+    volumes:
+      - podme-projectsend-config:/config
+volumes:
+  podme-projectsend-config:

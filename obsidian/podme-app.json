@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Obsidian] is a note-taking app that lets you create, link, and organize your notes on your device, with hundreds of…",
+  "Port": "9394",
+  "Website": "https://obsidian.md",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/obsidian:v1.15.1-ls153",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

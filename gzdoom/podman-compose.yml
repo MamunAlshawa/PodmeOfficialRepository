@@ -1,0 +1,16 @@
+name: gzdoom
+services:
+  gzdoom:
+    image: lscr.io/linuxserver/gzdoom:g4.14.2-ls84
+    container_name: gzdoom
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9347:3000"
+    volumes:
+      - podme-gzdoom-config:/config
+volumes:
+  podme-gzdoom-config:

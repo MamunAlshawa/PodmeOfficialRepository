@@ -1,0 +1,16 @@
+name: code-server
+services:
+  code-server:
+    image: lscr.io/linuxserver/code-server:4.145.2-ls377
+    container_name: code-server
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9320:8443"
+    volumes:
+      - podme-code-server-config:/config
+volumes:
+  podme-code-server-config:

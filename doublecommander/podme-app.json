@@ -1,0 +1,20 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Double Commander] is a free cross platform open source file manager with two panels side by side.",
+  "Port": "9331",
+  "Website": "https://doublecmd.sourceforge.io/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/doublecommander:9d9541b7-ls332",
+  "Mounts": [
+    {
+      "Target": "/data",
+      "Label": "Data folder",
+      "Description": "Host data directories, mount as many as needed."
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

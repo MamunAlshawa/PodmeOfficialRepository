@@ -1,0 +1,16 @@
+name: webtop
+services:
+  webtop:
+    image: lscr.io/linuxserver/webtop:2dc8aec0-ls326
+    container_name: webtop
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9448:3000"
+    volumes:
+      - podme-webtop-config:/config
+volumes:
+  podme-webtop-config:

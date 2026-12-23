@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[DuckStation] is a PS1 Emulator aiming for the best accuracy and game support.",
+  "Port": "9332",
+  "Website": "https://duckstation.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/duckstation:latest-ls87",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

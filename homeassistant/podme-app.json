@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Home Assistant Core] - Open source home automation that puts local control and privacy first.",
+  "Port": "9355",
+  "Website": "https://www.home-assistant.io/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/homeassistant:2026.11.2-ls266",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

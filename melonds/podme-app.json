@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[melonDS] aims at providing fast and accurate Nintendo DS emulation.",
+  "Port": "9382",
+  "Website": "https://melonds.kuribo64.net/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/melonds:1.1-ls44",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

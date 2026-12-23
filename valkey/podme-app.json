@@ -1,0 +1,15 @@
+{
+  "Version": "0.0.1",
+  "Description": "Valkey is an open source high-performance key/value store forked from Redis.",
+  "NoRoute": true,
+  "Port": "6380",
+  "Website": "https://valkey.io/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "docker.io/valkey/valkey:9.2.2-alpine",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC",
+    "VALKEY_PASSWORD": "@generate:password"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "Version": "0.0.1",
+  "Description": "flexget is a multipurpose automation tool for all of your media.",
+  "Port": "9338",
+  "Website": "http://flexget.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/flexget:v3.22.13-ls398",
+  "Mounts": [
+    {
+      "Target": "/data",
+      "Label": "Data folder",
+      "Description": "Default path for downloads."
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

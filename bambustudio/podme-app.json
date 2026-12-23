@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Bambu Studio] is an open-source, cutting-edge, feature-rich slicing software.",
+  "Port": "9307",
+  "Website": "https://bambulab.com/en/download/studio",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/bambustudio:v02.09.01.70-ls179",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

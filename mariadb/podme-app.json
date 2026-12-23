@@ -1,0 +1,15 @@
+{
+  "Version": "0.0.1",
+  "Description": "mariadb is a community-developed fork of MySQL.",
+  "NoRoute": true,
+  "Port": "3306",
+  "Website": "https://mariadb.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/mariadb:11.8.10-r0-ls242",
+  "Env": {
+    "MYSQL_ROOT_PASSWORD": "@generate:password",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

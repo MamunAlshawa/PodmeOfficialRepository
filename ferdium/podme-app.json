@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Ferdium] is a desktop app that helps you organize how you use your favourite apps by combining them into one…",
+  "Port": "9335",
+  "Website": "https://ferdium.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/ferdium:v7.2.3-ls167",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

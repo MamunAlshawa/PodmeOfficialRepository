@@ -1,0 +1,22 @@
+{
+  "Version": "0.0.1",
+  "Description": "kavita is a fast, feature rich, cross platform reading server.",
+  "Port": "9117",
+  "Website": "https://github.com/Kareadita/Kavita",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/kavita:v0.9.1.4-ls133",
+  "Mounts": [
+    {
+      "Target": "/data",
+      "Label": "Data folder",
+      "Description": "Media library containing manga, comics and books.",
+      "ReadOnly": true,
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "Version": "0.0.1",
+  "Description": "The unifi-network-application software is a powerful, enterprise wireless software engine ideal for high-density…",
+  "AppNotes": "# Unifi Network Application\n\nPodme creates the Unifi database and user in the shared MongoDB service. The\nfirst visit opens the Unifi setup wizard to create the controller admin.\n",
+  "Port": "9440",
+  "Website": "https://ui.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/unifi-network-application:10.6.109-ls154",
+  "Requires": [
+    "mongo"
+  ],
+  "Env": {
+    "MONGO_AUTHSOURCE": "@stack:mongo.authsource",
+    "MONGO_DBNAME": "@stack:mongo.database",
+    "MONGO_HOST": "@stack:mongo.host",
+    "MONGO_PASS": "@stack:mongo.password",
+    "MONGO_PORT": "@stack:mongo.port",
+    "MONGO_USER": "@stack:mongo.user",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

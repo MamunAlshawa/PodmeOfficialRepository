@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[MySQL Workbench] is a unified visual tool for database architects, developers, and DBAs.",
+  "Port": "9388",
+  "Website": "https://www.mysql.com/products/workbench/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/mysql-workbench:8.0.47-ls90",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

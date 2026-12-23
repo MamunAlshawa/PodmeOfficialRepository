@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[OpenShot] Video Editor is an award-winning free and open-source video editor for Linux, Mac, and Windows, and is…",
+  "Port": "9396",
+  "Website": "https://openshot.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/openshot:4.1.1dfsg21883202611021623ubuntu26.04.1-ls98",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

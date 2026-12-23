@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Eden] is an experimental open-source emulator for the Nintendo Switch, built with performance and stability in mind.",
+  "Port": "9334",
+  "Website": "https://eden-emu.dev/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/eden:v0.2.1-ls36",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

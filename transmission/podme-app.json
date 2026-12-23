@@ -1,0 +1,26 @@
+{
+  "Version": "0.0.1",
+  "Description": "transmission is designed for easy, powerful use.",
+  "Port": "9112",
+  "Website": "https://www.transmissionbt.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/transmission:4.1.4-r0-ls371",
+  "Mounts": [
+    {
+      "Target": "/downloads",
+      "Label": "Downloads folder",
+      "Description": "Local path for downloads.",
+      "Required": true
+    },
+    {
+      "Target": "/watch",
+      "Label": "Watch folder",
+      "Description": "Watch folder for torrent files."
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[WebCord] can be summarized as a pack of security and privacy hardenings, Discord features reimplementations,…",
+  "Port": "9446",
+  "Website": "https://github.com/SpacingBat3/WebCord",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/webcord:v4.14.0-ls210",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

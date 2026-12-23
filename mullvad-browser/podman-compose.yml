@@ -1,0 +1,16 @@
+name: mullvad-browser
+services:
+  mullvad-browser:
+    image: lscr.io/linuxserver/mullvad-browser:16.0.1-ls211
+    container_name: mullvad-browser
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9386:3000"
+    volumes:
+      - podme-mullvad-browser-config:/config
+volumes:
+  podme-mullvad-browser-config:

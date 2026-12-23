@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Krita] is a professional FREE and open source painting program.",
+  "Port": "9367",
+  "Website": "https://krita.org/en/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/krita:5.3.4.1-ls157",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

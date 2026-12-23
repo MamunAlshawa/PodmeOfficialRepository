@@ -1,0 +1,16 @@
+name: habridge
+services:
+  habridge:
+    image: lscr.io/linuxserver/habridge:v5.4.1-ls233
+    container_name: habridge
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9348:8080"
+    volumes:
+      - podme-habridge-config:/config
+volumes:
+  podme-habridge-config:

@@ -1,0 +1,22 @@
+name: unifi-network-application
+services:
+  unifi-network-application:
+    image: lscr.io/linuxserver/unifi-network-application:10.6.109-ls154
+    container_name: unifi-network-application
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      MONGO_AUTHSOURCE: ${MONGO_AUTHSOURCE}
+      MONGO_DBNAME: ${MONGO_DBNAME}
+      MONGO_HOST: ${MONGO_HOST}
+      MONGO_PASS: ${MONGO_PASS}
+      MONGO_PORT: ${MONGO_PORT}
+      MONGO_USER: ${MONGO_USER}
+    ports:
+      - "127.0.0.1:9440:8443"
+    volumes:
+      - podme-unifi-network-application-config:/config
+volumes:
+  podme-unifi-network-application-config:

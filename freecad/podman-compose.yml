@@ -1,0 +1,16 @@
+name: freecad
+services:
+  freecad:
+    image: lscr.io/linuxserver/freecad:1.1.4-ls159
+    container_name: freecad
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9341:3000"
+    volumes:
+      - podme-freecad-config:/config
+volumes:
+  podme-freecad-config:

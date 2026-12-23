@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Telegram] is a cloud-based mobile and desktop messaging app.",
+  "Port": "9435",
+  "Website": "https://telegram.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/telegram:7.4.4-ls92",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

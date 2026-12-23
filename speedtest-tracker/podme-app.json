@@ -1,0 +1,15 @@
+{
+  "Version": "0.0.1",
+  "Description": "speedtest-tracker is a self-hosted internet performance tracking application that runs speedtest checks against…",
+  "Port": "9428",
+  "Website": "https://github.com/alexjustesen/speedtest-tracker",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/speedtest-tracker:v1.15.1-ls181",
+  "Env": {
+    "APP_KEY": "@generate:base64-32",
+    "APP_URL": "@url",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

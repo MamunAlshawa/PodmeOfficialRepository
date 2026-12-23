@@ -1,0 +1,16 @@
+name: smokeping
+services:
+  smokeping:
+    image: lscr.io/linuxserver/smokeping:2.9.0-r0-ls190
+    container_name: smokeping
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9427:80"
+    volumes:
+      - podme-smokeping-config:/config
+volumes:
+  podme-smokeping-config:

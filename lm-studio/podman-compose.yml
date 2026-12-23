@@ -1,0 +1,16 @@
+name: lm-studio
+services:
+  lm-studio:
+    image: lscr.io/linuxserver/lm-studio:2026-11-13-ls52
+    container_name: lm-studio
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9374:3000"
+    volumes:
+      - podme-lm-studio-config:/config
+volumes:
+  podme-lm-studio-config:

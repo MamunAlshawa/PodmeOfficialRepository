@@ -1,0 +1,16 @@
+name: doublecommander
+services:
+  doublecommander:
+    image: lscr.io/linuxserver/doublecommander:9d9541b7-ls332
+    container_name: doublecommander
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9331:3000"
+    volumes:
+      - podme-doublecommander-config:/config
+volumes:
+  podme-doublecommander-config:

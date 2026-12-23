@@ -1,0 +1,16 @@
+name: wikijs
+services:
+  wikijs:
+    image: lscr.io/linuxserver/wikijs:v2.5.317-ls232
+    container_name: wikijs
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9450:3000"
+    volumes:
+      - podme-wikijs-config:/config
+volumes:
+  podme-wikijs-config:

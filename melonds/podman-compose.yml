@@ -1,0 +1,16 @@
+name: melonds
+services:
+  melonds:
+    image: lscr.io/linuxserver/melonds:1.1-ls44
+    container_name: melonds
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9382:3000"
+    volumes:
+      - podme-melonds-config:/config
+volumes:
+  podme-melonds-config:

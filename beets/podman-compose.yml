@@ -1,0 +1,16 @@
+name: beets
+services:
+  beets:
+    image: lscr.io/linuxserver/beets:2.14.1-ls360
+    container_name: beets
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9308:8337"
+    volumes:
+      - podme-beets-config:/config
+volumes:
+  podme-beets-config:

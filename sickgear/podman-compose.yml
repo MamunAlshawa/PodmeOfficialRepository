@@ -1,0 +1,16 @@
+name: sickgear
+services:
+  sickgear:
+    image: lscr.io/linuxserver/sickgear:release_3.36.12-ls351
+    container_name: sickgear
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9425:8081"
+    volumes:
+      - podme-sickgear-config:/config
+volumes:
+  podme-sickgear-config:

@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[digiKam]: Professional Photo Management with the Power of Open Source",
+  "Port": "9325",
+  "Website": "https://www.digikam.org/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/digikam:9.1.0-ls335",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

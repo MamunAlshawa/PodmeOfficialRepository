@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Flycast] is a multi-platform Sega Dreamcast, Naomi, Naomi 2, and Atomiswave emulator derived from reicast.",
+  "Port": "9339",
+  "Website": "https://github.com/flyinghead/flycast",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/flycast:v2.7-ls84",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

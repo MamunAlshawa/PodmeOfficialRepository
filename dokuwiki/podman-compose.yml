@@ -1,0 +1,16 @@
+name: dokuwiki
+services:
+  dokuwiki:
+    image: lscr.io/linuxserver/dokuwiki:2026-07-14c-ls334
+    container_name: dokuwiki
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9328:80"
+    volumes:
+      - podme-dokuwiki-config:/config
+volumes:
+  podme-dokuwiki-config:

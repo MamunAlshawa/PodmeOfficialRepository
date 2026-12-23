@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "[Weixin] (WeChat) is an instant messaging, social media, and mobile payment app developed by Tencent.",
+  "Port": "9449",
+  "Website": "https://weixin.qq.com/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/weixin:80cf79b7-ls53",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

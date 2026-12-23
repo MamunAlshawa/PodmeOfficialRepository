@@ -1,0 +1,16 @@
+name: vlc
+services:
+  vlc:
+    image: lscr.io/linuxserver/vlc:3.0.24-ls50
+    container_name: vlc
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9442:3000"
+    volumes:
+      - podme-vlc-config:/config
+volumes:
+  podme-vlc-config:

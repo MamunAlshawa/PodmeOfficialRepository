@@ -1,0 +1,16 @@
+name: flexget
+services:
+  flexget:
+    image: lscr.io/linuxserver/flexget:v3.22.13-ls398
+    container_name: flexget
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9338:5050"
+    volumes:
+      - podme-flexget-config:/config
+volumes:
+  podme-flexget-config:

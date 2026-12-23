@@ -1,0 +1,26 @@
+{
+  "Version": "0.0.1",
+  "Description": "beets is a music library manager and not, for the most part, a music player.",
+  "Port": "9308",
+  "Website": "http://beets.io/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/beets:2.14.1-ls360",
+  "Mounts": [
+    {
+      "Target": "/music",
+      "Label": "Music library",
+      "Description": "Music library",
+      "Required": true
+    },
+    {
+      "Target": "/downloads",
+      "Label": "Downloads folder",
+      "Description": "Non processed music"
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

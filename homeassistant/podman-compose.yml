@@ -1,0 +1,16 @@
+name: homeassistant
+services:
+  homeassistant:
+    image: lscr.io/linuxserver/homeassistant:2026.11.2-ls266
+    container_name: homeassistant
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    ports:
+      - "127.0.0.1:9355:8123"
+    volumes:
+      - podme-homeassistant-config:/config
+volumes:
+  podme-homeassistant-config:
