@@ -5,20 +5,20 @@ services:
     container_name: planka
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
-      PGID: ${PGID}
-      TZ: ${TZ}
       BASE_URL: ${BASE_URL}
       DATABASE_URL: ${DATABASE_URL}
       DEFAULT_ADMIN_EMAIL: ${DEFAULT_ADMIN_EMAIL}
       DEFAULT_ADMIN_NAME: ${DEFAULT_ADMIN_NAME}
       DEFAULT_ADMIN_PASSWORD: ${DEFAULT_ADMIN_PASSWORD}
       DEFAULT_ADMIN_USERNAME: ${DEFAULT_ADMIN_USERNAME}
+      PGID: ${PGID}
+      PUID: ${PUID}
       SECRET_KEY: ${SECRET_KEY}
       TRUST_PROXY: ${TRUST_PROXY}
+      TZ: ${TZ}
     ports:
-      - "127.0.0.1:9406:1337"
+      - 127.0.0.1:9406:1337
     volumes:
       - podme-planka-config:/config
 volumes:
-  podme-planka-config:
+  podme-planka-config: {}

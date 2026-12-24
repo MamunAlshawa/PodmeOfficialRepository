@@ -5,12 +5,12 @@ services:
     container_name: freecad
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9341:3000"
+      - 127.0.0.1:9341:3000
     volumes:
       - podme-freecad-config:/config
 volumes:
-  podme-freecad-config:
+  podme-freecad-config: {}

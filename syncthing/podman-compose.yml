@@ -5,12 +5,12 @@ services:
     container_name: syncthing
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9434:8384"
+      - 127.0.0.1:9434:8384
     volumes:
       - podme-syncthing-config:/config
 volumes:
-  podme-syncthing-config:
+  podme-syncthing-config: {}

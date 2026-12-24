@@ -5,12 +5,12 @@ services:
     container_name: ungoogled-chromium
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9439:3000"
+      - 127.0.0.1:9439:3000
     volumes:
       - podme-ungoogled-chromium-config:/config
 volumes:
-  podme-ungoogled-chromium-config:
+  podme-ungoogled-chromium-config: {}

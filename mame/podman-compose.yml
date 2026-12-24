@@ -5,12 +5,12 @@ services:
     container_name: mame
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9377:3000"
+      - 127.0.0.1:9377:3000
     volumes:
       - podme-mame-config:/config
 volumes:
-  podme-mame-config:
+  podme-mame-config: {}

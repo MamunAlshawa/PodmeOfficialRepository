@@ -5,12 +5,12 @@ services:
     container_name: emby
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9101:8096"
+      - 127.0.0.1:9101:8096
     volumes:
       - podme-emby-config:/config
 volumes:
-  podme-emby-config:
+  podme-emby-config: {}

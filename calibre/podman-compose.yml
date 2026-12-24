@@ -5,12 +5,12 @@ services:
     container_name: calibre
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9315:8080"
+      - 127.0.0.1:9315:8080
     volumes:
       - podme-calibre-config:/config
 volumes:
-  podme-calibre-config:
+  podme-calibre-config: {}

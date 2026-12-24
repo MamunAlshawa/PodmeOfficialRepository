@@ -5,12 +5,12 @@ services:
     container_name: beets
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9308:8337"
+      - 127.0.0.1:9308:8337
     volumes:
       - podme-beets-config:/config
 volumes:
-  podme-beets-config:
+  podme-beets-config: {}

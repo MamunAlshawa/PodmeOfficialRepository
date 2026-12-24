@@ -5,12 +5,12 @@ services:
     container_name: grav
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9346:80"
+      - 127.0.0.1:9346:80
     volumes:
       - podme-grav-config:/config
 volumes:
-  podme-grav-config:
+  podme-grav-config: {}

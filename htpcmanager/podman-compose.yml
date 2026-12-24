@@ -5,12 +5,12 @@ services:
     container_name: htpcmanager
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9356:8085"
+      - 127.0.0.1:9356:8085
     volumes:
       - podme-htpcmanager-config:/config
 volumes:
-  podme-htpcmanager-config:
+  podme-htpcmanager-config: {}

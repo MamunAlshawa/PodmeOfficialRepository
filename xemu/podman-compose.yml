@@ -5,12 +5,12 @@ services:
     container_name: xemu
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9455:3000"
+      - 127.0.0.1:9455:3000
     volumes:
       - podme-xemu-config:/config
 volumes:
-  podme-xemu-config:
+  podme-xemu-config: {}

@@ -5,12 +5,12 @@ services:
     container_name: ppsspp
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9407:3000"
+      - 127.0.0.1:9407:3000
     volumes:
       - podme-ppsspp-config:/config
 volumes:
-  podme-ppsspp-config:
+  podme-ppsspp-config: {}

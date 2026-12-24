@@ -5,12 +5,12 @@ services:
     container_name: diskover
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9326:80"
+      - 127.0.0.1:9326:80
     volumes:
       - podme-diskover-config:/config
 volumes:
-  podme-diskover-config:
+  podme-diskover-config: {}

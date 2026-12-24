@@ -5,12 +5,12 @@ services:
     container_name: blade-of-agony
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9310:3000"
+      - 127.0.0.1:9310:3000
     volumes:
       - podme-blade-of-agony-config:/config
 volumes:
-  podme-blade-of-agony-config:
+  podme-blade-of-agony-config: {}

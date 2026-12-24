@@ -5,12 +5,12 @@ services:
     container_name: kavita
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9117:5000"
+      - 127.0.0.1:9117:5000
     volumes:
       - podme-kavita-config:/config
 volumes:
-  podme-kavita-config:
+  podme-kavita-config: {}

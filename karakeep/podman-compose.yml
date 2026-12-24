@@ -1,37 +1,38 @@
 name: karakeep
 services:
+  chrome:
+    image: ghcr.io/karakeep-app/karakeep-chrome:151.0.7922.47-r1
+    container_name: karakeep-chrome
+    restart: unless-stopped
+    environment:
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
+    command:
+      - --disable-gpu
+      - --disable-dev-shm-usage
+      - --hide-scrollbars
+      - --disable-blink-features=AutomationControlled
+      - --window-size=1440,900
+    init: true
   karakeep:
     image: ghcr.io/karakeep-app/karakeep:0.36.0
     container_name: karakeep
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
-      PGID: ${PGID}
-      TZ: ${TZ}
       BROWSER_WEB_URL: ${BROWSER_WEB_URL}
       DATA_DIR: ${DATA_DIR}
       MEILI_ADDR: ${MEILI_ADDR}
       MEILI_MASTER_KEY: ${MEILI_MASTER_KEY}
+      MEILI_VECTOR_ADDR: ${MEILI_VECTOR_ADDR}
       NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
       NEXTAUTH_URL: ${NEXTAUTH_URL}
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
     ports:
-      - "127.0.0.1:9462:3000"
+      - 127.0.0.1:9462:3000
     volumes:
       - podme-karakeep-data:/data
-  chrome:
-    image: ghcr.io/karakeep-app/karakeep-chrome:151.0.7922.47-r1
-    container_name: karakeep-chrome
-    restart: unless-stopped
-    init: true
-    environment:
-      PUID: ${PUID}
-      PGID: ${PGID}
-      TZ: ${TZ}
-    command:
-      - "--disable-gpu"
-      - "--disable-dev-shm-usage"
-      - "--hide-scrollbars"
-      - "--disable-blink-features=AutomationControlled"
-      - "--window-size=1440,900"
 volumes:
-  podme-karakeep-data:
+  podme-karakeep-data: {}

@@ -5,12 +5,12 @@ services:
     container_name: chrome
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9318:3000"
+      - 127.0.0.1:9318:3000
     volumes:
       - podme-chrome-config:/config
 volumes:
-  podme-chrome-config:
+  podme-chrome-config: {}

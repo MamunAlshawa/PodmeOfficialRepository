@@ -5,12 +5,12 @@ services:
     container_name: darktable
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9324:3000"
+      - 127.0.0.1:9324:3000
     volumes:
       - podme-darktable-config:/config
 volumes:
-  podme-darktable-config:
+  podme-darktable-config: {}

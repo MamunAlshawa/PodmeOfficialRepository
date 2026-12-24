@@ -5,12 +5,12 @@ services:
     container_name: pidgin
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9404:3000"
+      - 127.0.0.1:9404:3000
     volumes:
       - podme-pidgin-config:/config
 volumes:
-  podme-pidgin-config:
+  podme-pidgin-config: {}

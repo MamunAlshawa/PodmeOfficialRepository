@@ -5,12 +5,12 @@ services:
     container_name: filezilla
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9336:3000"
+      - 127.0.0.1:9336:3000
     volumes:
       - podme-filezilla-config:/config
 volumes:
-  podme-filezilla-config:
+  podme-filezilla-config: {}

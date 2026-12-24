@@ -5,12 +5,12 @@ services:
     container_name: vscodium-web
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9445:8000"
+      - 127.0.0.1:9445:8000
     volumes:
       - podme-vscodium-web-config:/config
 volumes:
-  podme-vscodium-web-config:
+  podme-vscodium-web-config: {}

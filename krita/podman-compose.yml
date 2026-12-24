@@ -5,12 +5,12 @@ services:
     container_name: krita
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9367:3000"
+      - 127.0.0.1:9367:3000
     volumes:
       - podme-krita-config:/config
 volumes:
-  podme-krita-config:
+  podme-krita-config: {}

@@ -5,12 +5,12 @@ services:
     container_name: webcord
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9446:3000"
+      - 127.0.0.1:9446:3000
     volumes:
       - podme-webcord-config:/config
 volumes:
-  podme-webcord-config:
+  podme-webcord-config: {}

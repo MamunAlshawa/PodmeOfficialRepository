@@ -5,12 +5,12 @@ services:
     container_name: foldingathome
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9340:7396"
+      - 127.0.0.1:9340:7396
     volumes:
       - podme-foldingathome-config:/config
 volumes:
-  podme-foldingathome-config:
+  podme-foldingathome-config: {}

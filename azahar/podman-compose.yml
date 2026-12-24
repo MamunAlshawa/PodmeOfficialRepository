@@ -5,12 +5,12 @@ services:
     container_name: azahar
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9305:3000"
+      - 127.0.0.1:9305:3000
     volumes:
       - podme-azahar-config:/config
 volumes:
-  podme-azahar-config:
+  podme-azahar-config: {}

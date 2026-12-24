@@ -5,12 +5,12 @@ services:
     container_name: boinc
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9312:8080"
+      - 127.0.0.1:9312:8080
     volumes:
       - podme-boinc-config:/config
 volumes:
-  podme-boinc-config:
+  podme-boinc-config: {}

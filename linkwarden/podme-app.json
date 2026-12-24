@@ -17,6 +17,22 @@
     "meilisearch",
     "postgres"
   ],
+  "Meilisearch": {
+    "Indexes": [
+      "links"
+    ],
+    "Actions": [
+      "search",
+      "documents.get",
+      "documents.add",
+      "documents.delete",
+      "indexes.get",
+      "indexes.create",
+      "settings.get",
+      "settings.update",
+      "tasks.get"
+    ]
+  },
   "CustomEnv": true,
   "Env": {
     "ALLOW_PRIVATE_NETWORK_ACCESS": "false",

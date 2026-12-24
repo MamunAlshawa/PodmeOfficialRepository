@@ -5,12 +5,12 @@ services:
     container_name: mylar3
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9387:8090"
+      - 127.0.0.1:9387:8090
     volumes:
       - podme-mylar3-config:/config
 volumes:
-  podme-mylar3-config:
+  podme-mylar3-config: {}

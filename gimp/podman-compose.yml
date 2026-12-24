@@ -5,12 +5,12 @@ services:
     container_name: gimp
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9343:3000"
+      - 127.0.0.1:9343:3000
     volumes:
       - podme-gimp-config:/config
 volumes:
-  podme-gimp-config:
+  podme-gimp-config: {}

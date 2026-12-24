@@ -5,12 +5,12 @@ services:
     container_name: piwigo
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9405:80"
+      - 127.0.0.1:9405:80
     volumes:
       - podme-piwigo-config:/config
 volumes:
-  podme-piwigo-config:
+  podme-piwigo-config: {}

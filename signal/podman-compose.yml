@@ -5,12 +5,12 @@ services:
     container_name: signal
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9426:3000"
+      - 127.0.0.1:9426:3000
     volumes:
       - podme-signal-config:/config
 volumes:
-  podme-signal-config:
+  podme-signal-config: {}

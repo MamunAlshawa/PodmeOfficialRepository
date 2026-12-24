@@ -5,12 +5,12 @@ services:
     container_name: sabnzbd
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9111:8080"
+      - 127.0.0.1:9111:8080
     volumes:
       - podme-sabnzbd-config:/config
 volumes:
-  podme-sabnzbd-config:
+  podme-sabnzbd-config: {}

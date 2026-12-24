@@ -12,10 +12,10 @@
   ],
   "PostgresExtensions": [
     "vector",
+    "cube",
     "earthdistance",
     "uuid-ossp",
     "unaccent",
-    "cube",
     "pg_trgm"
   ],
   "CustomEnv": true,
@@ -29,10 +29,17 @@
     "IMMICH_CONFIG_MACHINE_LEARNING_URLS": "http://127.0.0.1:3003",
     "PGID": "1000",
     "PUID": "1000",
+    "REDIS_DBINDEX": "@stack:valkey.database",
     "REDIS_HOSTNAME": "@stack:valkey.host",
     "REDIS_PASSWORD": "@stack:valkey.password",
     "REDIS_PORT": "@stack:valkey.port",
     "REDIS_USERNAME": "@stack:valkey.user",
     "TZ": "Etc/UTC"
-  }
+  },
+  "Helpers": [
+    {
+      "Name": "machine-learning",
+      "Image": "ghcr.io/immich-app/immich-machine-learning:v4.0.1"
+    }
+  ]
 }

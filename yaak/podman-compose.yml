@@ -5,12 +5,12 @@ services:
     container_name: yaak
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9456:3000"
+      - 127.0.0.1:9456:3000
     volumes:
       - podme-yaak-config:/config
 volumes:
-  podme-yaak-config:
+  podme-yaak-config: {}

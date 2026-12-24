@@ -5,12 +5,12 @@ services:
     container_name: jackett
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9359:9117"
+      - 127.0.0.1:9359:9117
     volumes:
       - podme-jackett-config:/config
 volumes:
-  podme-jackett-config:
+  podme-jackett-config: {}

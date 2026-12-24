@@ -5,15 +5,15 @@ services:
     container_name: kimai
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
-      PGID: ${PGID}
-      TZ: ${TZ}
       APP_SECRET: ${APP_SECRET}
       DATABASE_URL: ${DATABASE_URL}
+      PGID: ${PGID}
+      PUID: ${PUID}
       TRUSTED_HOSTS: ${TRUSTED_HOSTS}
+      TZ: ${TZ}
     ports:
-      - "127.0.0.1:9366:80"
+      - 127.0.0.1:9366:80
     volumes:
       - podme-kimai-config:/config
 volumes:
-  podme-kimai-config:
+  podme-kimai-config: {}

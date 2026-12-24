@@ -5,12 +5,12 @@ services:
     container_name: cura
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9323:3000"
+      - 127.0.0.1:9323:3000
     volumes:
       - podme-cura-config:/config
 volumes:
-  podme-cura-config:
+  podme-cura-config: {}

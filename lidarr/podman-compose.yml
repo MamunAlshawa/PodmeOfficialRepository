@@ -5,12 +5,12 @@ services:
     container_name: lidarr
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9105:8686"
+      - 127.0.0.1:9105:8686
     volumes:
       - podme-lidarr-config:/config
 volumes:
-  podme-lidarr-config:
+  podme-lidarr-config: {}

@@ -5,12 +5,12 @@ services:
     container_name: mysql-workbench
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9388:3000"
+      - 127.0.0.1:9388:3000
     volumes:
       - podme-mysql-workbench-config:/config
 volumes:
-  podme-mysql-workbench-config:
+  podme-mysql-workbench-config: {}

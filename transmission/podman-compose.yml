@@ -5,12 +5,12 @@ services:
     container_name: transmission
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9112:9091"
+      - 127.0.0.1:9112:9091
     volumes:
       - podme-transmission-config:/config
 volumes:
-  podme-transmission-config:
+  podme-transmission-config: {}

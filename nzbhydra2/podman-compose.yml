@@ -5,12 +5,12 @@ services:
     container_name: nzbhydra2
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9393:5076"
+      - 127.0.0.1:9393:5076
     volumes:
       - podme-nzbhydra2-config:/config
 volumes:
-  podme-nzbhydra2-config:
+  podme-nzbhydra2-config: {}

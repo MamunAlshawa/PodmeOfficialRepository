@@ -5,12 +5,12 @@ services:
     container_name: webstation
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9447:3000"
+      - 127.0.0.1:9447:3000
     volumes:
       - podme-webstation-config:/config
 volumes:
-  podme-webstation-config:
+  podme-webstation-config: {}

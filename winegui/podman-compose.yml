@@ -5,12 +5,12 @@ services:
     container_name: winegui
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9451:3000"
+      - 127.0.0.1:9451:3000
     volumes:
       - podme-winegui-config:/config
 volumes:
-  podme-winegui-config:
+  podme-winegui-config: {}

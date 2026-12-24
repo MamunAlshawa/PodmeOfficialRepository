@@ -5,12 +5,12 @@ services:
     container_name: meilisearch
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
-      PGID: ${PGID}
-      TZ: ${TZ}
       MEILI_MASTER_KEY: ${MEILI_MASTER_KEY}
       MEILI_NO_ANALYTICS: ${MEILI_NO_ANALYTICS}
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
     volumes:
       - podme-meilisearch-meili_data:/meili_data
 volumes:
-  podme-meilisearch-meili_data:
+  podme-meilisearch-meili_data: {}

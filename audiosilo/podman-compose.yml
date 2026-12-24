@@ -5,12 +5,12 @@ services:
     container_name: audiosilo
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9114:8080"
+      - 127.0.0.1:9114:8080
     volumes:
       - podme-audiosilo-config:/config
 volumes:
-  podme-audiosilo-config:
+  podme-audiosilo-config: {}

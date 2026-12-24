@@ -5,12 +5,12 @@ services:
     container_name: sickgear
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9425:8081"
+      - 127.0.0.1:9425:8081
     volumes:
       - podme-sickgear-config:/config
 volumes:
-  podme-sickgear-config:
+  podme-sickgear-config: {}

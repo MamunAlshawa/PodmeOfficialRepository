@@ -5,9 +5,6 @@ services:
     container_name: lychee
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
-      PGID: ${PGID}
-      TZ: ${TZ}
       APP_URL: ${APP_URL}
       DB_CONNECTION: ${DB_CONNECTION}
       DB_DATABASE: ${DB_DATABASE}
@@ -15,9 +12,12 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       DB_PORT: ${DB_PORT}
       DB_USERNAME: ${DB_USERNAME}
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
     ports:
-      - "127.0.0.1:9376:80"
+      - 127.0.0.1:9376:80
     volumes:
       - podme-lychee-config:/config
 volumes:
-  podme-lychee-config:
+  podme-lychee-config: {}

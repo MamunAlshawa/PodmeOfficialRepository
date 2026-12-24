@@ -5,18 +5,18 @@ services:
     container_name: hedgedoc
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
-      PGID: ${PGID}
-      TZ: ${TZ}
       CMD_DOMAIN: ${CMD_DOMAIN}
       DB_HOST: ${DB_HOST}
       DB_NAME: ${DB_NAME}
       DB_PASS: ${DB_PASS}
       DB_PORT: ${DB_PORT}
       DB_USER: ${DB_USER}
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
     ports:
-      - "127.0.0.1:9351:3000"
+      - 127.0.0.1:9351:3000
     volumes:
       - podme-hedgedoc-config:/config
 volumes:
-  podme-hedgedoc-config:
+  podme-hedgedoc-config: {}

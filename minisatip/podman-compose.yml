@@ -5,12 +5,12 @@ services:
     container_name: minisatip
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9383:8875"
+      - 127.0.0.1:9383:8875
     volumes:
       - podme-minisatip-config:/config
 volumes:
-  podme-minisatip-config:
+  podme-minisatip-config: {}

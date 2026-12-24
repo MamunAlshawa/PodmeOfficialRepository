@@ -5,12 +5,12 @@ services:
     container_name: pydio-cells
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9411:8080"
+      - 127.0.0.1:9411:8080
     volumes:
       - podme-pydio-cells-config:/config
 volumes:
-  podme-pydio-cells-config:
+  podme-pydio-cells-config: {}

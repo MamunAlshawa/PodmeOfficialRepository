@@ -5,12 +5,12 @@ services:
     container_name: onlyoffice
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9395:3000"
+      - 127.0.0.1:9395:3000
     volumes:
       - podme-onlyoffice-config:/config
 volumes:
-  podme-onlyoffice-config:
+  podme-onlyoffice-config: {}

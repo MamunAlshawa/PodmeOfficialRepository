@@ -5,12 +5,12 @@ services:
     container_name: spotube
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9429:3000"
+      - 127.0.0.1:9429:3000
     volumes:
       - podme-spotube-config:/config
 volumes:
-  podme-spotube-config:
+  podme-spotube-config: {}

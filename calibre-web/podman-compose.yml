@@ -5,12 +5,12 @@ services:
     container_name: calibre-web
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9118:8083"
+      - 127.0.0.1:9118:8083
     volumes:
       - podme-calibre-web-config:/config
 volumes:
-  podme-calibre-web-config:
+  podme-calibre-web-config: {}

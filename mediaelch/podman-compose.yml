@@ -5,12 +5,12 @@ services:
     container_name: mediaelch
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9380:3000"
+      - 127.0.0.1:9380:3000
     volumes:
       - podme-mediaelch-config:/config
 volumes:
-  podme-mediaelch-config:
+  podme-mediaelch-config: {}

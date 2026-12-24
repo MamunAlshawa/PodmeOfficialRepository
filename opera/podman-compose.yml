@@ -5,12 +5,12 @@ services:
     container_name: opera
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9397:3000"
+      - 127.0.0.1:9397:3000
     volumes:
       - podme-opera-config:/config
 volumes:
-  podme-opera-config:
+  podme-opera-config: {}

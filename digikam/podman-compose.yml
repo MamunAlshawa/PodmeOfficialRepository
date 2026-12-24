@@ -5,12 +5,12 @@ services:
     container_name: digikam
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9325:3000"
+      - 127.0.0.1:9325:3000
     volumes:
       - podme-digikam-config:/config
 volumes:
-  podme-digikam-config:
+  podme-digikam-config: {}

@@ -5,12 +5,12 @@ services:
     container_name: sqlitebrowser
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9430:3000"
+      - 127.0.0.1:9430:3000
     volumes:
       - podme-sqlitebrowser-config:/config
 volumes:
-  podme-sqlitebrowser-config:
+  podme-sqlitebrowser-config: {}

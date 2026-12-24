@@ -5,12 +5,12 @@ services:
     container_name: airsonic-advanced
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9115:4040"
+      - 127.0.0.1:9115:4040
     volumes:
       - podme-airsonic-advanced-config:/config
 volumes:
-  podme-airsonic-advanced-config:
+  podme-airsonic-advanced-config: {}

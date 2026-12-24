@@ -1,7 +1,7 @@
 {
   "Version": "0.0.1",
   "Description": "Karakeep is a self-hostable bookmark-everything app with AI tagging and full-text search.",
-  "AppNotes": "# Karakeep\n\nPodme runs Karakeep with its hidden headless Chrome helper and the shared\nMeilisearch service. Karakeep keeps its SQLite database and assets in\n`podme-karakeep-data`.\n\n- **First visit:** create the admin account in the Karakeep web UI.\n- **AI features:** optional OpenAI or Ollama settings are configured in the\n  web UI; no API key is required to start.\n",
+  "AppNotes": "# Karakeep\n\nPodme runs Karakeep with its hidden headless Chrome helper and the shared\nMeilisearch service. Karakeep keeps its SQLite database and assets in\n`podme-karakeep-data`.\n\n- **First visit:** create the admin account in the Karakeep web UI.\n- **AI features:** optional OpenAI or Ollama settings are configured in the\n  web UI; no API key is required to start.\n- **Search:** full-text search uses the shared Meilisearch index. The optional\n  vector store is disabled because a per-app index-scoped Meilisearch key\n  cannot call the global `/version` endpoint.\n",
   "Port": "9462",
   "Website": "https://karakeep.app/",
   "Upstream": "karakeep",
@@ -9,16 +9,38 @@
   "Requires": [
     "meilisearch"
   ],
+  "Meilisearch": {
+    "Indexes": [
+      "bookmarks"
+    ],
+    "Actions": [
+      "search",
+      "documents.add",
+      "documents.delete",
+      "indexes.get",
+      "indexes.create",
+      "settings.get",
+      "settings.update",
+      "tasks.get"
+    ]
+  },
   "CustomEnv": true,
   "Env": {
     "BROWSER_WEB_URL": "http://127.0.0.1:9222",
     "DATA_DIR": "/data",
     "MEILI_ADDR": "@stack:meilisearch.url",
     "MEILI_MASTER_KEY": "@stack:meilisearch.password",
+    "MEILI_VECTOR_ADDR": "",
     "NEXTAUTH_SECRET": "@generate:hex64",
     "NEXTAUTH_URL": "@url",
     "PGID": "1000",
     "PUID": "1000",
     "TZ": "Etc/UTC"
-  }
+  },
+  "Helpers": [
+    {
+      "Name": "chrome",
+      "Image": "ghcr.io/karakeep-app/karakeep-chrome:151.0.7922.47-r1"
+    }
+  ]
 }

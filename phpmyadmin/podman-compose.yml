@@ -5,17 +5,17 @@ services:
     container_name: phpmyadmin
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
-      PGID: ${PGID}
-      TZ: ${TZ}
       DB_DATABASE: ${DB_DATABASE}
       DB_PASSWORD: ${DB_PASSWORD}
       DB_USERNAME: ${DB_USERNAME}
+      PGID: ${PGID}
       PMA_HOST: ${PMA_HOST}
       PMA_PORT: ${PMA_PORT}
+      PUID: ${PUID}
+      TZ: ${TZ}
     ports:
-      - "127.0.0.1:9403:80"
+      - 127.0.0.1:9403:80
     volumes:
       - podme-phpmyadmin-config:/config
 volumes:
-  podme-phpmyadmin-config:
+  podme-phpmyadmin-config: {}

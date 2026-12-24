@@ -5,12 +5,12 @@ services:
     container_name: librewolf
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9372:3000"
+      - 127.0.0.1:9372:3000
     volumes:
       - podme-librewolf-config:/config
 volumes:
-  podme-librewolf-config:
+  podme-librewolf-config: {}

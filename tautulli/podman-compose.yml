@@ -5,12 +5,12 @@ services:
     container_name: tautulli
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9108:8181"
+      - 127.0.0.1:9108:8181
     volumes:
       - podme-tautulli-config:/config
 volumes:
-  podme-tautulli-config:
+  podme-tautulli-config: {}

@@ -5,12 +5,12 @@ services:
     container_name: modrinth
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9384:3000"
+      - 127.0.0.1:9384:3000
     volumes:
       - podme-modrinth-config:/config
 volumes:
-  podme-modrinth-config:
+  podme-modrinth-config: {}

@@ -5,12 +5,12 @@ services:
     container_name: rpcs3
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9419:3000"
+      - 127.0.0.1:9419:3000
     volumes:
       - podme-rpcs3-config:/config
 volumes:
-  podme-rpcs3-config:
+  podme-rpcs3-config: {}

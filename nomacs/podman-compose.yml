@@ -5,12 +5,12 @@ services:
     container_name: nomacs
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9391:3000"
+      - 127.0.0.1:9391:3000
     volumes:
       - podme-nomacs-config:/config
 volumes:
-  podme-nomacs-config:
+  podme-nomacs-config: {}

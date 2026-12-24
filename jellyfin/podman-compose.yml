@@ -5,12 +5,12 @@ services:
     container_name: jellyfin
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9102:8096"
+      - 127.0.0.1:9102:8096
     volumes:
       - podme-jellyfin-config:/config
 volumes:
-  podme-jellyfin-config:
+  podme-jellyfin-config: {}

@@ -5,12 +5,12 @@ services:
     container_name: dogwalk
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9327:3000"
+      - 127.0.0.1:9327:3000
     volumes:
       - podme-dogwalk-config:/config
 volumes:
-  podme-dogwalk-config:
+  podme-dogwalk-config: {}

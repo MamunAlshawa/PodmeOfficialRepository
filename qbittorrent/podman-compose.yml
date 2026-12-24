@@ -5,12 +5,12 @@ services:
     container_name: qbittorrent
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9110:8080"
+      - 127.0.0.1:9110:8080
     volumes:
       - podme-qbittorrent-config:/config
 volumes:
-  podme-qbittorrent-config:
+  podme-qbittorrent-config: {}

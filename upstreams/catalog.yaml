@@ -367,23 +367,6 @@ apps:
     env:
       MONGO_INITDB_ROOT_USERNAME: root
       MONGO_INITDB_ROOT_PASSWORD: "@generate:password"
-  - name: redis
-    image: docker.io/library/redis
-    tag: 8.8.6-alpine
-    ref: 8.8.6-alpine
-    port: 6379
-    containerPort: 6379
-    noRoute: true
-    website: https://redis.io/
-    description: "Redis is an in-memory data store used as a database, cache and message broker."
-    volumePaths:
-      - /data
-    env:
-      REDIS_PASSWORD: "@generate:password"
-    command:
-      - "sh"
-      - "-c"
-      - 'umask 077; if [ ! -s /data/users.acl ]; then hash=$(echo -n "$REDIS_PASSWORD" | sha256sum | cut -d" " -f1); echo "user default on #$hash ~* &* +@all" > /data/users.acl; fi; echo "aclfile /data/users.acl" > /data/redis.conf; chmod 600 /data/users.acl /data/redis.conf; unset REDIS_PASSWORD; exec redis-server /data/redis.conf'
   - name: valkey
     image: docker.io/valkey/valkey
     tag: 9.2.2-alpine
@@ -400,7 +383,7 @@ apps:
     command:
       - "sh"
       - "-c"
-      - 'umask 077; if [ ! -s /data/users.acl ]; then hash=$(echo -n "$VALKEY_PASSWORD" | sha256sum | cut -d" " -f1); echo "user default on #$hash ~* &* +@all" > /data/users.acl; fi; echo "aclfile /data/users.acl" > /data/valkey.conf; chmod 600 /data/users.acl /data/valkey.conf; unset VALKEY_PASSWORD; exec valkey-server /data/valkey.conf'
+      - 'umask 077; if [ ! -s /data/users.acl ]; then hash=$(echo -n "$VALKEY_PASSWORD" | sha256sum | cut -d" " -f1); echo "user default on #$hash ~* &* +@all" > /data/users.acl; fi; printf "aclfile /data/users.acl\ndatabases 64\n" > /data/valkey.conf; chmod 600 /data/users.acl /data/valkey.conf; unset VALKEY_PASSWORD; exec valkey-server /data/valkey.conf'
   - name: meilisearch
     image: docker.io/getmeili/meilisearch
     upstream: meilisearch
@@ -679,7 +662,7 @@ apps:
         label: "Data folder"
         description: "Host data directories, mount as many as needed."
   - name: duckstation
-    tag: latest-ls87
+    tag: v0.1-11752-ls77
     port: 9332
     containerPort: 3000
     website: "https://duckstation.org/"
@@ -1084,7 +1067,7 @@ apps:
       DB_USER: "@stack:postgres.user"
       DB_NAME: "@stack:postgres.database"
       DB_PASS: "@stack:postgres.password"
-      REDIS_URL: "@stack:redis.url"
+      REDIS_URL: "@stack:valkey.url"
       SECRET_KEY_BASE: "@generate:hex128"
       OTP_SECRET: "@generate:base32"
       ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY: "@generate:base64-raw-32"
@@ -1186,10 +1169,12 @@ apps:
       DB_PASSWORD: "@stack:postgres.password"
       DB_HOST: "@stack:postgres.host"
       DB_PORT: "@stack:postgres.port"
-      REDIS_HOST: "@stack:redis.host"
-      REDIS_PORT: "@stack:redis.port"
-      REDIS_USERNAME: "@stack:redis.user"
-      REDIS_PASSWORD: "@stack:redis.password"
+      REDIS_HOST: "@stack:valkey.host"
+      REDIS_PORT: "@stack:valkey.port"
+      REDIS_USERNAME: "@stack:valkey.user"
+      REDIS_PASSWORD: "@stack:valkey.password"
+      REDIS_DB_TASK: "@stack:valkey.database"
+      REDIS_DB_CACHE: "@stack:valkey.database2"
       SECRET_KEY: "@generate:hex128"
       SUPERUSER_EMAIL: "admin@example.com"
       SUPERUSER_PASSWORD: "@generate:password"
@@ -1356,7 +1341,6 @@ apps:
     containerPort: 80
     website: "http://www.projectsend.org"
     description: "projectsend is a self-hosted application that lets you upload files and assign them to specific clients that you…"
-    logo: http://www.projectsend.org/wp-content/themes/projectsend/img/screenshots.png
     mounts:
       - target: /data
         label: "Data folder"
@@ -1813,6 +1797,19 @@ apps:
       MEILI_HOST: "@stack:meilisearch.url"
       MEILI_MASTER_KEY: "@stack:meilisearch.password"
       ALLOW_PRIVATE_NETWORK_ACCESS: "false"
+    meilisearch:
+      indexes:
+        - links
+      actions:
+        - search
+        - documents.get
+        - documents.add
+        - documents.delete
+        - indexes.get
+        - indexes.create
+        - settings.get
+        - settings.update
+        - tasks.get
     envFields:
       - key: ALLOW_PRIVATE_NETWORK_ACCESS
         label: Allow private network access
@@ -1833,10 +1830,10 @@ apps:
       - /cache
     postgresExtensions:
       - vector
+      - cube
       - earthdistance
       - uuid-ossp
       - unaccent
-      - cube
       - pg_trgm
     env:
       DB_HOSTNAME: "@stack:postgres.host"
@@ -1849,6 +1846,7 @@ apps:
       REDIS_PORT: "@stack:valkey.port"
       REDIS_USERNAME: "@stack:valkey.user"
       REDIS_PASSWORD: "@stack:valkey.password"
+      REDIS_DBINDEX: "@stack:valkey.database"
       IMMICH_CONFIG_MACHINE_LEARNING_URLS: "http://127.0.0.1:3003"
     helpers:
       - name: machine-learning
@@ -1875,7 +1873,23 @@ apps:
       NEXTAUTH_SECRET: "@generate:hex64"
       MEILI_ADDR: "@stack:meilisearch.url"
       MEILI_MASTER_KEY: "@stack:meilisearch.password"
+      # Empty disables Karakeep's optional vector store: index-scoped keys
+      # cannot call the global Meilisearch /version endpoint. Full-text search
+      # keeps using MEILI_ADDR/MEILI_MASTER_KEY.
+      MEILI_VECTOR_ADDR: ""
       BROWSER_WEB_URL: "http://127.0.0.1:9222"
+    meilisearch:
+      indexes:
+        - bookmarks
+      actions:
+        - search
+        - documents.add
+        - documents.delete
+        - indexes.get
+        - indexes.create
+        - settings.get
+        - settings.update
+        - tasks.get
     helpers:
       - name: chrome
         image: ghcr.io/karakeep-app/karakeep-chrome

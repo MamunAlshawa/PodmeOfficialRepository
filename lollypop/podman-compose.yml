@@ -5,12 +5,12 @@ services:
     container_name: lollypop
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9375:3000"
+      - 127.0.0.1:9375:3000
     volumes:
       - podme-lollypop-config:/config
 volumes:
-  podme-lollypop-config:
+  podme-lollypop-config: {}

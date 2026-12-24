@@ -5,12 +5,12 @@ services:
     container_name: wireshark
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9452:3000"
+      - 127.0.0.1:9452:3000
     volumes:
       - podme-wireshark-config:/config
 volumes:
-  podme-wireshark-config:
+  podme-wireshark-config: {}

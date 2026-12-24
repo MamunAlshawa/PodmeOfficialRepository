@@ -5,12 +5,12 @@ services:
     container_name: ldap-auth
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9369:9000"
+      - 127.0.0.1:9369:9000
     volumes:
       - podme-ldap-auth-config:/config
 volumes:
-  podme-ldap-auth-config:
+  podme-ldap-auth-config: {}

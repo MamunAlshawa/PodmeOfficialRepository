@@ -5,12 +5,12 @@ services:
     container_name: mullvad-browser
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9386:3000"
+      - 127.0.0.1:9386:3000
     volumes:
       - podme-mullvad-browser-config:/config
 volumes:
-  podme-mullvad-browser-config:
+  podme-mullvad-browser-config: {}

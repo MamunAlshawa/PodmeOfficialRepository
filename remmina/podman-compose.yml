@@ -5,12 +5,12 @@ services:
     container_name: remmina
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9416:3000"
+      - 127.0.0.1:9416:3000
     volumes:
       - podme-remmina-config:/config
 volumes:
-  podme-remmina-config:
+  podme-remmina-config: {}

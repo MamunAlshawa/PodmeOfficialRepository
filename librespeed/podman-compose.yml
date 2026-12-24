@@ -5,12 +5,12 @@ services:
     container_name: librespeed
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9371:80"
+      - 127.0.0.1:9371:80
     volumes:
       - podme-librespeed-config:/config
 volumes:
-  podme-librespeed-config:
+  podme-librespeed-config: {}

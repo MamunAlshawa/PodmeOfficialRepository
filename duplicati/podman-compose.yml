@@ -5,12 +5,12 @@ services:
     container_name: duplicati
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9333:8200"
+      - 127.0.0.1:9333:8200
     volumes:
       - podme-duplicati-config:/config
 volumes:
-  podme-duplicati-config:
+  podme-duplicati-config: {}

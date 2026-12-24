@@ -5,12 +5,12 @@ services:
     container_name: smokeping
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9427:80"
+      - 127.0.0.1:9427:80
     volumes:
       - podme-smokeping-config:/config
 volumes:
-  podme-smokeping-config:
+  podme-smokeping-config: {}

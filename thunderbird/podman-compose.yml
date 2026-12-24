@@ -5,12 +5,12 @@ services:
     container_name: thunderbird
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9437:3000"
+      - 127.0.0.1:9437:3000
     volumes:
       - podme-thunderbird-config:/config
 volumes:
-  podme-thunderbird-config:
+  podme-thunderbird-config: {}

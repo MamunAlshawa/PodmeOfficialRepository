@@ -5,9 +5,6 @@ services:
     container_name: immich
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
-      PGID: ${PGID}
-      TZ: ${TZ}
       DB_DATABASE_NAME: ${DB_DATABASE_NAME}
       DB_HOSTNAME: ${DB_HOSTNAME}
       DB_PASSWORD: ${DB_PASSWORD}
@@ -15,12 +12,16 @@ services:
       DB_USERNAME: ${DB_USERNAME}
       DB_VECTOR_EXTENSION: ${DB_VECTOR_EXTENSION}
       IMMICH_CONFIG_MACHINE_LEARNING_URLS: ${IMMICH_CONFIG_MACHINE_LEARNING_URLS}
+      PGID: ${PGID}
+      PUID: ${PUID}
+      REDIS_DBINDEX: ${REDIS_DBINDEX}
       REDIS_HOSTNAME: ${REDIS_HOSTNAME}
       REDIS_PASSWORD: ${REDIS_PASSWORD}
       REDIS_PORT: ${REDIS_PORT}
       REDIS_USERNAME: ${REDIS_USERNAME}
+      TZ: ${TZ}
     ports:
-      - "127.0.0.1:9461:2283"
+      - 127.0.0.1:9461:2283
     volumes:
       - podme-immich-data:/data
       - podme-immich-cache:/cache
@@ -29,12 +30,12 @@ services:
     container_name: immich-machine-learning
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     volumes:
       - podme-immich-machine-learning-cache:/cache
 volumes:
-  podme-immich-data:
-  podme-immich-cache:
-  podme-immich-machine-learning-cache:
+  podme-immich-cache: {}
+  podme-immich-data: {}
+  podme-immich-machine-learning-cache: {}

@@ -5,12 +5,12 @@ services:
     container_name: cops
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9321:80"
+      - 127.0.0.1:9321:80
     volumes:
       - podme-cops-config:/config
 volumes:
-  podme-cops-config:
+  podme-cops-config: {}

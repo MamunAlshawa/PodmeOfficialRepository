@@ -5,12 +5,12 @@ services:
     container_name: limnoria
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9373:8080"
+      - 127.0.0.1:9373:8080
     volumes:
       - podme-limnoria-config:/config
 volumes:
-  podme-limnoria-config:
+  podme-limnoria-config: {}

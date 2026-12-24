@@ -5,12 +5,12 @@ services:
     container_name: retroarch
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9418:3000"
+      - 127.0.0.1:9418:3000
     volumes:
       - podme-retroarch-config:/config
 volumes:
-  podme-retroarch-config:
+  podme-retroarch-config: {}

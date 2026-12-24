@@ -5,12 +5,12 @@ services:
     container_name: pyload-ng
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9412:8000"
+      - 127.0.0.1:9412:8000
     volumes:
       - podme-pyload-ng-config:/config
 volumes:
-  podme-pyload-ng-config:
+  podme-pyload-ng-config: {}

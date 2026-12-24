@@ -5,12 +5,12 @@ services:
     container_name: sonarr
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9103:8989"
+      - 127.0.0.1:9103:8989
     volumes:
       - podme-sonarr-config:/config
 volumes:
-  podme-sonarr-config:
+  podme-sonarr-config: {}

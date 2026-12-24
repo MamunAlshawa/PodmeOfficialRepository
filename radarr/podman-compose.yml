@@ -5,12 +5,12 @@ services:
     container_name: radarr
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9104:7878"
+      - 127.0.0.1:9104:7878
     volumes:
       - podme-radarr-config:/config
 volumes:
-  podme-radarr-config:
+  podme-radarr-config: {}

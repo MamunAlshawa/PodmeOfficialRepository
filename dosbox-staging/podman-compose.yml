@@ -5,12 +5,12 @@ services:
     container_name: dosbox-staging
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9330:3000"
+      - 127.0.0.1:9330:3000
     volumes:
       - podme-dosbox-staging-config:/config
 volumes:
-  podme-dosbox-staging-config:
+  podme-dosbox-staging-config: {}

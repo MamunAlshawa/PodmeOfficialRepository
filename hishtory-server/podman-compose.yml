@@ -5,12 +5,12 @@ services:
     container_name: hishtory-server
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9354:8080"
+      - 127.0.0.1:9354:8080
     volumes:
       - podme-hishtory-server-config:/config
 volumes:
-  podme-hishtory-server-config:
+  podme-hishtory-server-config: {}

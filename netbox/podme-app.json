@@ -1,14 +1,14 @@
 {
   "Version": "0.0.1",
   "Description": "netbox is an IP address management (IPAM) and data center infrastructure management (DCIM) tool.",
-  "AppNotes": "# NetBox\n\nPodme creates the NetBox database in the shared PostgreSQL service and gives it\na user on the shared Redis service. Migrations and the superuser are applied on\nfirst start.\n\n- **Admin user:** `admin`\n- **Admin email:** `admin@example.com`\n- **Admin password:** open **Credentials** for NetBox.\n",
+  "AppNotes": "# NetBox\n\nPodme creates the NetBox database in the shared PostgreSQL service and gives it\na user with two logical databases (tasks and cache) in the shared Valkey\nservice. Migrations and the superuser are applied on first start. If an older\nNetBox install migrated from Redis, remove its saved\n`/config/configuration.py` before reinstalling so it is regenerated with the\nnew Valkey settings.\n\n- **Admin user:** `admin`\n- **Admin email:** `admin@example.com`\n- **Admin password:** open **Credentials** for NetBox.\n",
   "Port": "9389",
   "Website": "https://github.com/netbox-community/netbox",
   "Upstream": "linuxserver",
   "UpstreamTag": "lscr.io/linuxserver/netbox:v4.7.5-ls392",
   "Requires": [
     "postgres",
-    "redis"
+    "valkey"
   ],
   "Env": {
     "ALLOWED_HOST": "@domain",
@@ -19,10 +19,12 @@
     "DB_USER": "@stack:postgres.user",
     "PGID": "1000",
     "PUID": "1000",
-    "REDIS_HOST": "@stack:redis.host",
-    "REDIS_PASSWORD": "@stack:redis.password",
-    "REDIS_PORT": "@stack:redis.port",
-    "REDIS_USERNAME": "@stack:redis.user",
+    "REDIS_DB_CACHE": "@stack:valkey.database2",
+    "REDIS_DB_TASK": "@stack:valkey.database",
+    "REDIS_HOST": "@stack:valkey.host",
+    "REDIS_PASSWORD": "@stack:valkey.password",
+    "REDIS_PORT": "@stack:valkey.port",
+    "REDIS_USERNAME": "@stack:valkey.user",
     "SECRET_KEY": "@generate:hex128",
     "SUPERUSER_EMAIL": "admin@example.com",
     "SUPERUSER_PASSWORD": "@generate:password",

@@ -5,15 +5,16 @@ services:
     container_name: netbox
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
-      PGID: ${PGID}
-      TZ: ${TZ}
       ALLOWED_HOST: ${ALLOWED_HOST}
       DB_HOST: ${DB_HOST}
       DB_NAME: ${DB_NAME}
       DB_PASSWORD: ${DB_PASSWORD}
       DB_PORT: ${DB_PORT}
       DB_USER: ${DB_USER}
+      PGID: ${PGID}
+      PUID: ${PUID}
+      REDIS_DB_CACHE: ${REDIS_DB_CACHE}
+      REDIS_DB_TASK: ${REDIS_DB_TASK}
       REDIS_HOST: ${REDIS_HOST}
       REDIS_PASSWORD: ${REDIS_PASSWORD}
       REDIS_PORT: ${REDIS_PORT}
@@ -21,9 +22,10 @@ services:
       SECRET_KEY: ${SECRET_KEY}
       SUPERUSER_EMAIL: ${SUPERUSER_EMAIL}
       SUPERUSER_PASSWORD: ${SUPERUSER_PASSWORD}
+      TZ: ${TZ}
     ports:
-      - "127.0.0.1:9389:8000"
+      - 127.0.0.1:9389:8000
     volumes:
       - podme-netbox-config:/config
 volumes:
-  podme-netbox-config:
+  podme-netbox-config: {}

@@ -5,12 +5,12 @@ services:
     container_name: heimdall
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9352:80"
+      - 127.0.0.1:9352:80
     volumes:
       - podme-heimdall-config:/config
 volumes:
-  podme-heimdall-config:
+  podme-heimdall-config: {}

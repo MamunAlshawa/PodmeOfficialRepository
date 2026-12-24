@@ -5,12 +5,12 @@ services:
     container_name: webtop
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9448:3000"
+      - 127.0.0.1:9448:3000
     volumes:
       - podme-webtop-config:/config
 volumes:
-  podme-webtop-config:
+  podme-webtop-config: {}

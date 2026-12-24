@@ -5,12 +5,12 @@ services:
     container_name: ubooquity
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9438:2203"
+      - 127.0.0.1:9438:2203
     volumes:
       - podme-ubooquity-config:/config
 volumes:
-  podme-ubooquity-config:
+  podme-ubooquity-config: {}

@@ -5,12 +5,12 @@ services:
     container_name: kasm
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9362:3000"
+      - 127.0.0.1:9362:3000
     volumes:
       - podme-kasm-config:/config
 volumes:
-  podme-kasm-config:
+  podme-kasm-config: {}

@@ -5,12 +5,12 @@ services:
     container_name: healthchecks
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9350:8000"
+      - 127.0.0.1:9350:8000
     volumes:
       - podme-healthchecks-config:/config
 volumes:
-  podme-healthchecks-config:
+  podme-healthchecks-config: {}

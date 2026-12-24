@@ -5,12 +5,12 @@ services:
     container_name: swag
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9432:443"
+      - 127.0.0.1:9432:443
     volumes:
       - podme-swag-config:/config
 volumes:
-  podme-swag-config:
+  podme-swag-config: {}

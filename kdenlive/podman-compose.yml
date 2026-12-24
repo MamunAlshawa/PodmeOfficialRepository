@@ -5,12 +5,12 @@ services:
     container_name: kdenlive
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9363:3000"
+      - 127.0.0.1:9363:3000
     volumes:
       - podme-kdenlive-config:/config
 volumes:
-  podme-kdenlive-config:
+  podme-kdenlive-config: {}

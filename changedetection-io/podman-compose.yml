@@ -5,12 +5,12 @@ services:
     container_name: changedetection-io
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9317:5000"
+      - 127.0.0.1:9317:5000
     volumes:
       - podme-changedetection-io-config:/config
 volumes:
-  podme-changedetection-io-config:
+  podme-changedetection-io-config: {}

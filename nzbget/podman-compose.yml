@@ -5,12 +5,12 @@ services:
     container_name: nzbget
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9392:6789"
+      - 127.0.0.1:9392:6789
     volumes:
       - podme-nzbget-config:/config
 volumes:
-  podme-nzbget-config:
+  podme-nzbget-config: {}

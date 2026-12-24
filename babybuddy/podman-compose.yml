@@ -5,12 +5,12 @@ services:
     container_name: babybuddy
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9306:8000"
+      - 127.0.0.1:9306:8000
     volumes:
       - podme-babybuddy-config:/config
 volumes:
-  podme-babybuddy-config:
+  podme-babybuddy-config: {}

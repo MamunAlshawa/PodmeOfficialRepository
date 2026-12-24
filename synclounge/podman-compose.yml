@@ -5,12 +5,12 @@ services:
     container_name: synclounge
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9433:8088"
+      - 127.0.0.1:9433:8088
     volumes:
       - podme-synclounge-config:/config
 volumes:
-  podme-synclounge-config:
+  podme-synclounge-config: {}

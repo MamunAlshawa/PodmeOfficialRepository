@@ -5,12 +5,12 @@ services:
     container_name: dolphin
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9329:3000"
+      - 127.0.0.1:9329:3000
     volumes:
       - podme-dolphin-config:/config
 volumes:
-  podme-dolphin-config:
+  podme-dolphin-config: {}

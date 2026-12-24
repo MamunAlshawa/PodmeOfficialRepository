@@ -5,14 +5,14 @@ services:
     container_name: speedtest-tracker
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
-      PGID: ${PGID}
-      TZ: ${TZ}
       APP_KEY: ${APP_KEY}
       APP_URL: ${APP_URL}
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
     ports:
-      - "127.0.0.1:9428:80"
+      - 127.0.0.1:9428:80
     volumes:
       - podme-speedtest-tracker-config:/config
 volumes:
-  podme-speedtest-tracker-config:
+  podme-speedtest-tracker-config: {}

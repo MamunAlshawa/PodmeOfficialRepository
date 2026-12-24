@@ -5,12 +5,12 @@ services:
     container_name: xbackbone
     restart: unless-stopped
     environment:
-      PUID: ${PUID}
       PGID: ${PGID}
+      PUID: ${PUID}
       TZ: ${TZ}
     ports:
-      - "127.0.0.1:9454:80"
+      - 127.0.0.1:9454:80
     volumes:
       - podme-xbackbone-config:/config
 volumes:
-  podme-xbackbone-config:
+  podme-xbackbone-config: {}

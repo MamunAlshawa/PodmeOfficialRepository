@@ -35,7 +35,7 @@ podmecli store gen --image linuxserver/sonarr --store .
 The store carries stable, non-deprecated LinuxServer.io apps that expose a web
 UI, plus pinned official upstream apps such as Linkwarden. Headless LinuxServer
 images are left out because they have no page to publish. Shared service apps
-(`mariadb`, `postgres`, `mongo`, `redis`, `valkey`, `meilisearch`) have
+(`mariadb`, `postgres`, `mongo`, `valkey`, `meilisearch`) have
 `noRoute: true` and are installed automatically when a dependent app needs
 them.
 
@@ -54,10 +54,27 @@ by Podme automatically.
 - One user-facing app entry, one pod, one published port. Never duplicate an app
   for an internal helper service.
 - Volumes are named `podme-<app>-<slug>` so `remove --all` and `purge` collect
-  them.
-- Images are registry-qualified and pinned. `Version` in `podme-app.json` is
-  the catalogue version `podmecli update` compares (upstream tags are not
-  always semver); the image tag is recorded in `UpstreamTag`.
+  them. Generated app/helper volumes and container names must be unique
+  catalog-wide; collisions are rejected, never renamed.
+- Images are registry-qualified and pinned to immutable tags (or digests);
+  moving tags such as `latest`, `latest-*`, `main`, `nightly` and similar are
+  rejected. Shared services must use their exact allowlisted repository
+  (`lscr.io/linuxserver/mariadb`, `docker.io/pgvector/pgvector`,
+  `docker.io/library/mongo`, `docker.io/valkey/valkey`,
+  `docker.io/getmeili/meilisearch`). `Version` in `podme-app.json` is the
+  catalogue version `podmecli update` compares (upstream tags are not always
+  semver); the image tag is recorded in `UpstreamTag`.
+- Every manifest scalar is validated as single-line text without control
+  characters or Unicode line/paragraph separators. Compose is generated from
+  typed YAML and revalidated at runtime against a strict allowlist (services,
+  images, env keys, loopback ports, named volumes, declared binds).
+- `postgresExtensions` is restricted to the vetted allowlist (`cube`,
+  `earthdistance`, `pg_trgm`, `unaccent`, `uuid-ossp`, `vector`); dependencies
+  are installed in order without `CASCADE`.
+- Meilisearch apps must declare exact `meilisearch: {indexes, actions}` scopes;
+  index names are unique catalog-wide. Karakeep disables its optional vector
+  store (`MEILI_VECTOR_ADDR: ""`) because index-scoped keys cannot call the
+  global `/version` endpoint; its key only covers `bookmarks`.
 - `PUID`, `PGID`, and `TZ` live in the `Env` map of `podme-app.json`, along
   with any app env tokens. The CLI resolves each `${VAR}` placeholder from that
   map at install; `TZ` is overridden from the host timezone without regenerating
@@ -66,13 +83,14 @@ by Podme automatically.
   plain text inputs; automatic values are never exposed.
 - A database or search service is a separate shared app, not a companion
   container per app. Shared service apps set `noRoute: true` and publish no host
-  ports; Podme attaches them and dependent apps to its dedicated `podme` Podman
-  network, where they reach each other by service DNS alias
-  (`mariadb:3306`, `postgres:5432`, `mongo:27017`, `redis:6379`,
-  `valkey:6379`, `meilisearch:7700`).
-- Icons are the upstream logos stored as `icon.png`; only PNG is served (SVG is
+  ports; every app pod joins its own `podme-<app>` network with
+  `isolate=strict`, and shared services attach live only to networks of apps
+  that require them (DNS aliases `mariadb:3306`, `postgres:5432`,
+  `mongo:27017`, `valkey:6379`, `meilisearch:7700`).
+- Icons are the upstream logos stored as `icon.png`; only PNG is accepted
+  (downloads must be public HTTPS PNGs within the size cap) and served (SVG is
   rejected as active content), and the UI falls back to a generic icon when an
-  app has none.
+  app has none. Older non-PNG icons were removed.
 - `PUID`/`PGID` default to `1000`; apps that need different IDs override them
   in the manifest.
 
