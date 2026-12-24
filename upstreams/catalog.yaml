@@ -61,7 +61,7 @@ apps:
         readOnly: true
         required: true
   - name: sonarr
-    tag: 4.0.20.3014-ls6
+    tag: 4.0.20.3014-ls329
     ref: 4.0.20.3014-ls329
     port: 9103
     containerPort: 8989
@@ -314,12 +314,17 @@ apps:
     description: "nextcloud gives you access to all your files wherever you are."
     logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/nextcloud-icon.png
     env:
+      NEXTCLOUD_ADMIN_USER: admin
       NEXTCLOUD_ADMIN_PASSWORD: "@generate:password"
       DB_HOST: "@stack:mariadb.host"
       DB_PORT: "@stack:mariadb.port"
       DB_USERNAME: "@stack:mariadb.user"
       DB_PASSWORD: "@stack:mariadb.password"
       DB_DATABASE: "@stack:mariadb.database"
+    envFields:
+      - key: NEXTCLOUD_ADMIN_USER
+        label: Admin user
+        description: Nextcloud administrator username created during first-run setup.
     volumePaths:
       - /config
       - /data
@@ -811,7 +816,7 @@ apps:
     port: 9351
     containerPort: 3000
     website: "https://hedgedoc.org/"
-    description: "[HedgeDoc] gives you access to all your files wherever you are."
+    description: "HedgeDoc is a real-time collaborative markdown editor."
     logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/hedgedoc-banner.png
     env:
       DB_HOST: "@stack:mariadb.host"
@@ -1758,10 +1763,20 @@ apps:
     website: "https://github.com/Yooooomi/your_spotify"
     description: "your_spotify is a self-hosted application that tracks what you listen and offers you a dashboard to explore…"
     logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/your_spotify-logo.png
+    customEnv: true
     env:
       APP_URL: "@url"
       CORS: "@url"
       MONGO_ENDPOINT: "@stack:mongo.url"
+      SPOTIFY_PUBLIC: ""
+      SPOTIFY_SECRET: ""
+    envFields:
+      - key: SPOTIFY_PUBLIC
+        label: Spotify client ID
+        description: Public client ID from a Spotify developer application.
+      - key: SPOTIFY_SECRET
+        label: Spotify client secret
+        description: Client secret from the same Spotify developer application.
 
   - name: zen
     tag: 1.24.2b-ls90

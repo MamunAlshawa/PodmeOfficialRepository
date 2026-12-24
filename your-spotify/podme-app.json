@@ -6,15 +6,30 @@
   "Website": "https://github.com/Yooooomi/your_spotify",
   "Upstream": "linuxserver",
   "UpstreamTag": "lscr.io/linuxserver/your_spotify:1.20.0-ls172",
+  "EnvFields": [
+    {
+      "Key": "SPOTIFY_PUBLIC",
+      "Label": "Spotify client ID",
+      "Description": "Public client ID from a Spotify developer application."
+    },
+    {
+      "Key": "SPOTIFY_SECRET",
+      "Label": "Spotify client secret",
+      "Description": "Client secret from the same Spotify developer application."
+    }
+  ],
   "Requires": [
     "mongo"
   ],
+  "CustomEnv": true,
   "Env": {
     "APP_URL": "@url",
     "CORS": "@url",
     "MONGO_ENDPOINT": "@stack:mongo.url",
     "PGID": "1000",
     "PUID": "1000",
+    "SPOTIFY_PUBLIC": "",
+    "SPOTIFY_SECRET": "",
     "TZ": "Etc/UTC"
   }
 }

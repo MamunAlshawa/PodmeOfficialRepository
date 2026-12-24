@@ -6,6 +6,14 @@
   "Website": "https://nextcloud.com/",
   "Upstream": "linuxserver",
   "UpstreamTag": "lscr.io/linuxserver/nextcloud:35.0.3-ls4",
+  "EnvFields": [
+    {
+      "Key": "NEXTCLOUD_ADMIN_USER",
+      "Label": "Admin user",
+      "Description": "Nextcloud administrator username created during first-run setup.",
+      "Default": "admin"
+    }
+  ],
   "Requires": [
     "mariadb"
   ],
@@ -16,6 +24,7 @@
     "DB_PORT": "@stack:mariadb.port",
     "DB_USERNAME": "@stack:mariadb.user",
     "NEXTCLOUD_ADMIN_PASSWORD": "@generate:password",
+    "NEXTCLOUD_ADMIN_USER": "admin",
     "PGID": "1000",
     "PUID": "1000",
     "TZ": "Etc/UTC"

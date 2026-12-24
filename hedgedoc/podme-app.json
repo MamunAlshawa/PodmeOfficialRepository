@@ -1,6 +1,6 @@
 {
   "Version": "0.0.1",
-  "Description": "[HedgeDoc] gives you access to all your files wherever you are.",
+  "Description": "HedgeDoc is a real-time collaborative markdown editor.",
   "Port": "9351",
   "Website": "https://hedgedoc.org/",
   "Upstream": "linuxserver",
