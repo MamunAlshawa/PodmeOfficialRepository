@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "A web app for encryption, encoding, compression, and data analysis.",
+  "Port": "9466",
+  "Website": "https://gchq.github.io/CyberChef/",
+  "Upstream": "cyberchef",
+  "UpstreamTag": "ghcr.io/gchq/cyberchef:11.7.0",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

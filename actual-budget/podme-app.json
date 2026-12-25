@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "A local-first personal finance app with envelope budgeting and multi-device sync.",
+  "Port": "9469",
+  "Website": "https://actualbudget.org/",
+  "Upstream": "actual-budget",
+  "UpstreamTag": "docker.io/actualbudget/actual-server:26.12.0",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

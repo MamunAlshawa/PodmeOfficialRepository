@@ -1,0 +1,18 @@
+name: vaultwarden
+services:
+  vaultwarden:
+    image: docker.io/vaultwarden/server:1.38.0
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
+      WEBSOCKET_ENABLED: ${WEBSOCKET_ENABLED}
+    ports:
+      - 127.0.0.1:9470:80
+    volumes:
+      - podme-vaultwarden-data:/data
+volumes:
+  podme-vaultwarden-data: {}

@@ -1916,3 +1916,134 @@ apps:
           - --hide-scrollbars
           - --disable-blink-features=AutomationControlled
           - --window-size=1440,900
+  - name: grocy
+    tag: v4.8.0-ls355
+    port: 9463
+    containerPort: 80
+    website: https://grocy.info/
+    description: "grocy is an ERP system for your kitchen: manage purchases, food waste, chores, and batteries."
+    logo: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/grocy-logo.png
+  - name: uptime-kuma
+    image: docker.io/louislam/uptime-kuma
+    upstream: uptime-kuma
+    tag: 2.5.13
+    port: 9464
+    containerPort: 3001
+    website: https://uptime.kuma.pet/
+    description: "A fancy self-hosted monitoring tool for websites, services, and network devices."
+    logo: https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/master/uptime-kuma/icon.png
+    volumePaths:
+      - /app/data
+  - name: memos
+    image: docker.io/neosmemo/memos
+    upstream: memos
+    tag: 26.11.3
+    port: 9465
+    containerPort: 5230
+    website: https://www.usememos.com/
+    description: "A lightweight, self-hosted memo hub for quick notes and personal knowledge management."
+    logo: https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/master/memos/icon.png
+    volumePaths:
+      - /var/opt/memos
+    env:
+      MEMOS_MODE: "prod"
+      MEMOS_PORT: "5230"
+  - name: cyberchef
+    image: ghcr.io/gchq/cyberchef
+    upstream: cyberchef
+    tag: 11.7.0
+    port: 9466
+    containerPort: 8080
+    website: https://gchq.github.io/CyberChef/
+    description: "A web app for encryption, encoding, compression, and data analysis."
+    logo: https://raw.githubusercontent.com/gchq/CyberChef/master/src/web/static/images/logo/cyberchef_512.png
+  - name: bentopdf
+    image: ghcr.io/alam00000/bentopdf
+    upstream: bentopdf
+    tag: v2.8.12
+    port: 9467
+    containerPort: 8080
+    website: https://bentopdf.com/
+    description: "Privacy-first PDF tools for editing, signing, converting, and redacting files in the browser."
+    logo: https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/master/bentopdf/icon.png
+  - name: metube
+    image: ghcr.io/alexta69/metube
+    upstream: metube
+    tag: 2026.12.24
+    port: 9468
+    containerPort: 8081
+    website: https://github.com/alexta69/metube
+    description: "Web GUI for yt-dlp with support for video downloads and playlists."
+    logo: https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/master/metube/icon.png
+    mounts:
+      - target: /downloads
+        label: "Downloads folder"
+        description: "Where downloaded videos and audio are saved."
+        required: true
+  - name: actual-budget
+    image: docker.io/actualbudget/actual-server
+    upstream: actual-budget
+    tag: 26.12.0
+    port: 9469
+    containerPort: 5006
+    website: https://actualbudget.org/
+    description: "A local-first personal finance app with envelope budgeting and multi-device sync."
+    logo: https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/master/actual/icon.png
+    volumePaths:
+      - /data
+  - name: vaultwarden
+    image: docker.io/vaultwarden/server
+    upstream: vaultwarden
+    tag: 1.38.0
+    port: 9470
+    containerPort: 80
+    website: https://github.com/dani-garcia/vaultwarden
+    description: "A self-hosted Bitwarden-compatible password manager server."
+    logo: https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/master/vaultwarden/icon.png
+    volumePaths:
+      - /data
+    customEnv: true
+    env:
+      DOMAIN: "@url"
+      WEBSOCKET_ENABLED: "true"
+  - name: pingvin-share
+    image: docker.io/stonith404/pingvin-share
+    upstream: pingvin-share
+    tag: v1.13.0
+    port: 9471
+    containerPort: 3000
+    website: https://github.com/stonith404/pingvin-share
+    description: "A self-hosted file sharing platform with links, expiration, and password protection."
+    logo: https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/master/pingvin-share/icon.png
+    volumePaths:
+      - /opt/app/backend/data
+      - /opt/app/frontend/public/img
+  - name: convertx
+    image: docker.io/c4illin/convertx
+    upstream: convertx
+    tag: v0.20.0
+    port: 9472
+    containerPort: 3000
+    website: https://github.com/C4illin/ConvertX
+    description: "A self-hosted file converter supporting over 1,000 formats."
+    logo: https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/master/convertx/icon.png
+    volumePaths:
+      - /app/data
+    env:
+      HTTP_ALLOWED: "true"
+      ACCOUNT_REGISTRATION: "true"
+  - name: mealie
+    image: ghcr.io/mealie-recipes/mealie
+    upstream: mealie
+    tag: v3.33.0
+    port: 9473
+    containerPort: 9000
+    website: https://mealie.io/
+    description: "A self-hosted recipe manager and meal planner with recipe import and sharing."
+    logo: https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/master/mealie/icon.png
+    volumePaths:
+      - /app/data
+    env:
+      ALLOW_SIGNUP: "true"
+      MAX_WORKERS: "1"
+      WEB_CONCURRENCY: "1"

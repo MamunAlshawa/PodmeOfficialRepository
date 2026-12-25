@@ -1,0 +1,18 @@
+name: memos
+services:
+  memos:
+    image: docker.io/neosmemo/memos:26.11.3
+    container_name: memos
+    restart: unless-stopped
+    environment:
+      MEMOS_MODE: ${MEMOS_MODE}
+      MEMOS_PORT: ${MEMOS_PORT}
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
+    ports:
+      - 127.0.0.1:9465:5230
+    volumes:
+      - podme-memos-var-opt-memos:/var/opt/memos
+volumes:
+  podme-memos-var-opt-memos: {}

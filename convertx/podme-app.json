@@ -1,0 +1,15 @@
+{
+  "Version": "0.0.1",
+  "Description": "A self-hosted file converter supporting over 1,000 formats.",
+  "Port": "9472",
+  "Website": "https://github.com/C4illin/ConvertX",
+  "Upstream": "convertx",
+  "UpstreamTag": "docker.io/c4illin/convertx:v0.20.0",
+  "Env": {
+    "ACCOUNT_REGISTRATION": "true",
+    "HTTP_ALLOWED": "true",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

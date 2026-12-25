@@ -1,0 +1,16 @@
+name: bentopdf
+services:
+  bentopdf:
+    image: ghcr.io/alam00000/bentopdf:v2.8.12
+    container_name: bentopdf
+    restart: unless-stopped
+    environment:
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
+    ports:
+      - 127.0.0.1:9467:8080
+    volumes:
+      - podme-bentopdf-config:/config
+volumes:
+  podme-bentopdf-config: {}

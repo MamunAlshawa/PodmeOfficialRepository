@@ -1,0 +1,17 @@
+{
+  "Version": "0.0.1",
+  "Description": "A self-hosted Bitwarden-compatible password manager server.",
+  "AppNotes": "# Vaultwarden\n\nVaultwarden runs with a Podme volume at `/data` and receives its public app URL\nin `DOMAIN`. Create the first account in the web UI.\n",
+  "Port": "9470",
+  "Website": "https://github.com/dani-garcia/vaultwarden",
+  "Upstream": "vaultwarden",
+  "UpstreamTag": "docker.io/vaultwarden/server:1.38.0",
+  "CustomEnv": true,
+  "Env": {
+    "DOMAIN": "@url",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC",
+    "WEBSOCKET_ENABLED": "true"
+  }
+}

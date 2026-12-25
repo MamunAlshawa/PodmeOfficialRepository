@@ -1,0 +1,18 @@
+name: pingvin-share
+services:
+  pingvin-share:
+    image: docker.io/stonith404/pingvin-share:v1.13.0
+    container_name: pingvin-share
+    restart: unless-stopped
+    environment:
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
+    ports:
+      - 127.0.0.1:9471:3000
+    volumes:
+      - podme-pingvin-share-opt-app-backend-data:/opt/app/backend/data
+      - podme-pingvin-share-opt-app-frontend-public-img:/opt/app/frontend/public/img
+volumes:
+  podme-pingvin-share-opt-app-backend-data: {}
+  podme-pingvin-share-opt-app-frontend-public-img: {}

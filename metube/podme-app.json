@@ -1,0 +1,21 @@
+{
+  "Version": "0.0.1",
+  "Description": "Web GUI for yt-dlp with support for video downloads and playlists.",
+  "Port": "9468",
+  "Website": "https://github.com/alexta69/metube",
+  "Upstream": "metube",
+  "UpstreamTag": "ghcr.io/alexta69/metube:2026.12.24",
+  "Mounts": [
+    {
+      "Target": "/downloads",
+      "Label": "Downloads folder",
+      "Description": "Where downloaded videos and audio are saved.",
+      "Required": true
+    }
+  ],
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

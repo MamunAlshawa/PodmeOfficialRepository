@@ -1,0 +1,16 @@
+name: cyberchef
+services:
+  cyberchef:
+    image: ghcr.io/gchq/cyberchef:11.7.0
+    container_name: cyberchef
+    restart: unless-stopped
+    environment:
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
+    ports:
+      - 127.0.0.1:9466:8080
+    volumes:
+      - podme-cyberchef-config:/config
+volumes:
+  podme-cyberchef-config: {}

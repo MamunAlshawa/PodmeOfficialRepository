@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "A self-hosted file sharing platform with links, expiration, and password protection.",
+  "Port": "9471",
+  "Website": "https://github.com/stonith404/pingvin-share",
+  "Upstream": "pingvin-share",
+  "UpstreamTag": "docker.io/stonith404/pingvin-share:v1.13.0",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

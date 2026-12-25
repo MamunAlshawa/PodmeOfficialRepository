@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "grocy is an ERP system for your kitchen: manage purchases, food waste, chores, and batteries.",
+  "Port": "9463",
+  "Website": "https://grocy.info/",
+  "Upstream": "linuxserver",
+  "UpstreamTag": "lscr.io/linuxserver/grocy:v4.8.0-ls355",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

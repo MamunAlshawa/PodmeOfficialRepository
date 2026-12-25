@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "Privacy-first PDF tools for editing, signing, converting, and redacting files in the browser.",
+  "Port": "9467",
+  "Website": "https://bentopdf.com/",
+  "Upstream": "bentopdf",
+  "UpstreamTag": "ghcr.io/alam00000/bentopdf:v2.8.12",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

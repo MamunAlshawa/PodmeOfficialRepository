@@ -1,0 +1,13 @@
+{
+  "Version": "0.0.1",
+  "Description": "A fancy self-hosted monitoring tool for websites, services, and network devices.",
+  "Port": "9464",
+  "Website": "https://uptime.kuma.pet/",
+  "Upstream": "uptime-kuma",
+  "UpstreamTag": "docker.io/louislam/uptime-kuma:2.5.13",
+  "Env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

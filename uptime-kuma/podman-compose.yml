@@ -1,0 +1,16 @@
+name: uptime-kuma
+services:
+  uptime-kuma:
+    image: docker.io/louislam/uptime-kuma:2.5.13
+    container_name: uptime-kuma
+    restart: unless-stopped
+    environment:
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
+    ports:
+      - 127.0.0.1:9464:3001
+    volumes:
+      - podme-uptime-kuma-app-data:/app/data
+volumes:
+  podme-uptime-kuma-app-data: {}

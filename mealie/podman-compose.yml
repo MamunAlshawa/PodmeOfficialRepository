@@ -1,0 +1,19 @@
+name: mealie
+services:
+  mealie:
+    image: ghcr.io/mealie-recipes/mealie:v3.33.0
+    container_name: mealie
+    restart: unless-stopped
+    environment:
+      ALLOW_SIGNUP: ${ALLOW_SIGNUP}
+      MAX_WORKERS: ${MAX_WORKERS}
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY}
+    ports:
+      - 127.0.0.1:9473:9000
+    volumes:
+      - podme-mealie-app-data:/app/data
+volumes:
+  podme-mealie-app-data: {}

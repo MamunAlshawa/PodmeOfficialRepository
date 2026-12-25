@@ -1,0 +1,15 @@
+{
+  "Version": "0.0.1",
+  "Description": "A lightweight, self-hosted memo hub for quick notes and personal knowledge management.",
+  "Port": "9465",
+  "Website": "https://www.usememos.com/",
+  "Upstream": "memos",
+  "UpstreamTag": "docker.io/neosmemo/memos:26.11.3",
+  "Env": {
+    "MEMOS_MODE": "prod",
+    "MEMOS_PORT": "5230",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC"
+  }
+}

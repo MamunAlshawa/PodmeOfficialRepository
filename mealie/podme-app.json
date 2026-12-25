@@ -1,0 +1,16 @@
+{
+  "Version": "0.0.1",
+  "Description": "A self-hosted recipe manager and meal planner with recipe import and sharing.",
+  "Port": "9473",
+  "Website": "https://mealie.io/",
+  "Upstream": "mealie",
+  "UpstreamTag": "ghcr.io/mealie-recipes/mealie:v3.33.0",
+  "Env": {
+    "ALLOW_SIGNUP": "true",
+    "MAX_WORKERS": "1",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Etc/UTC",
+    "WEB_CONCURRENCY": "1"
+  }
+}

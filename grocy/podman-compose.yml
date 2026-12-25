@@ -1,0 +1,16 @@
+name: grocy
+services:
+  grocy:
+    image: lscr.io/linuxserver/grocy:v4.8.0-ls355
+    container_name: grocy
+    restart: unless-stopped
+    environment:
+      PGID: ${PGID}
+      PUID: ${PUID}
+      TZ: ${TZ}
+    ports:
+      - 127.0.0.1:9463:80
+    volumes:
+      - podme-grocy-config:/config
+volumes:
+  podme-grocy-config: {}
